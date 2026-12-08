@@ -1,0 +1,50 @@
+#V|1|Gancho
+p01|La reforma a los seguros de gastos médicos mayores aún no es ley. Los diputados la aprobaron por unanimidad el uno de diciembre. Pero el siete de diciembre, el Senado aplazó su discusión. Si tienes un seguro médico, esto puede cambiar lo que pagas. ¿Qué propone, y qué falta?
+#V|2|Qué pasó
+p03|Lo que necesitas saber: un seguro de gastos médicos mayores paga las cuentas grandes de hospital, como una cirugía. En los últimos años, muchos usuarios se quejaron de aumentos muy altos al renovar su póliza.
+p04|La reforma pide que las aseguradoras justifiquen cada aumento. Que puedas elegir médico y hospital. Y que los hospitales publiquen sus precios. Hoy está aprobada por los diputados y pendiente en el Senado.
+#V|3|Cómo funciona
+p06|La clave es la prima, que es lo que pagas cada año por tu seguro. Funciona como una cooperación: muchos ponen poco, y ese dinero cubre a los pocos que se enferman.
+p07|Las aseguradoras tienen una red médica, que son hospitales con descuento por convenio. La asociación que las agrupa dice que elegir cualquier hospital quitaría esos descuentos. Y estima alzas de veinticuatro a cincuenta y dos por ciento si la reforma pasa sin cambios.
+p08|Un ejemplo simplificado, con números redondos: una prima de veinte mil pesos al año. Con veinticuatro por ciento más, pagarías veinticuatro mil ochocientos. Con cincuenta y dos por ciento, treinta mil cuatrocientos.
+#V|4|Dos posturas
+p10|Quienes votaron la reforma dicen que frena abusos. Buscan que nadie reciba un aumento sin explicación, ni un cobro sorpresa en el hospital.
+p11|Las aseguradoras dicen que, sin cambios, las pólizas subirían y algunas personas se quedarían sin seguro. Piden revisar la libre elección de hospital y quién las vigila.
+p12|La presidenta llamó legítimas las quejas de los usuarios, y pidió escuchar también a las aseguradoras. Según el coordinador de Morena en el Senado, el límite es el jueves diez de diciembre. Si el Senado cambia la reforma, regresa a los diputados.
+#V|5|Lo que te llevas
+p14|Uno: la reforma está aprobada por los diputados, pero aún no es ley. Dos: tu prima depende del costo de atender a todos los asegurados. Tres: el Senado decide si la cambia, y el límite mencionado es el diez de diciembre.
+p15|Síguenos en El Foco.
+#H|1|Gancho
+p01|La reforma a los seguros de gastos médicos mayores aún no es ley. Los diputados la aprobaron por unanimidad el uno de diciembre. Pero el siete de diciembre, el Senado aplazó su discusión. Si tienes un seguro médico, esto puede cambiar lo que pagas. ¿Qué propone, y qué falta?
+p02|En este video te explicamos qué es una prima y por qué las aseguradoras dicen que subiría. También, qué responden quienes votaron la reforma. Y qué se sabe, qué se discute y qué no se sabe todavía. Te lo contamos sin tomar partido.
+#H|2|Qué pasó
+p03|Lo que necesitas saber: un seguro de gastos médicos mayores paga las cuentas grandes de hospital, como una cirugía. En los últimos años, muchos usuarios se quejaron de aumentos muy altos al renovar su póliza.
+p05|Según un diputado de Morena, unos quince millones de personas tienen hoy este tipo de seguro. Muchas lo reciben como prestación en su trabajo. Otras lo pagan por su cuenta, y el precio suele subir con la edad.
+p33|Las quejas llegaron al Congreso. Según el presidente de la Cámara de Diputados, la reforma se trabajó durante dos años.
+p16|El uno de diciembre, la Cámara de Diputados aprobó la reforma por unanimidad, según el Canal del Congreso. Toca cinco leyes, entre ellas la del contrato de seguro y la de protección al consumidor.
+p17|Primero, pide que las aseguradoras justifiquen cada aumento al renovar. Segundo, que puedas elegir médico y hospital, aunque no estén en su lista. Tercero, que los hospitales privados publiquen sus precios.
+p18|También permitiría cambiar de aseguradora sin perder tu antigüedad. A eso se le llama portabilidad. Y obligaría a los hospitales a darte un estado de cuenta cada día que estés internado. Para mayores de sesenta años, crearía un seguro que respete su antigüedad.
+p34|Además, crearía un trámite especial ante la Condusef, la comisión que defiende a los usuarios de bancos y seguros. La idea es resolver más rápido las quejas sobre atención médica.
+p19|Después la reforma pasó al Senado. El dos de diciembre, la presidenta pidió escuchar a las aseguradoras antes de votar. El siete de diciembre, las comisiones del Senado aplazaron la discusión. Hoy está aprobada por los diputados y pendiente en el Senado.
+#H|3|Cómo funciona
+p06|La clave es la prima, que es lo que pagas cada año por tu seguro. Funciona como una cooperación: muchos ponen poco, y ese dinero cubre a los pocos que se enferman.
+p20|Piensa en una cooperación entre vecinos para reparar el edificio. Si las reparaciones salen más caras, la cooperación de todos sube. Con el seguro pasa algo parecido: si atender a los enfermos cuesta más, la prima sube. Nadie decide solo cuánto cuesta: depende de lo que gaste todo el grupo.
+p21|Por eso importa la red médica. Son hospitales y médicos que tienen convenio con la aseguradora. A cambio de recibir muchos pacientes, le cobran más barato. Es como comprar al mayoreo: si compras mucho, te hacen mejor precio.
+p22|La asociación que agrupa a las aseguradoras dice que elegir cualquier hospital quitaría parte de esos descuentos. Y estima alzas de veinticuatro a cincuenta y dos por ciento si la reforma pasa sin cambios. Es una estimación de la industria, no una cifra oficial.
+p08|Un ejemplo simplificado, con números redondos: una prima de veinte mil pesos al año. Con veinticuatro por ciento más, pagarías veinticuatro mil ochocientos. Con cincuenta y dos por ciento, treinta mil cuatrocientos.
+p37|Ese ejemplo usa la estimación de la industria. No encontramos una estimación oficial del gobierno o del Congreso para comparar. Por eso conviene leerla como el cálculo de una de las partes.
+p23|Pero el precio también depende de otras cosas. Por ejemplo, los costos de los hospitales y la edad de los asegurados. También la inflación médica, que es cuánto suben los precios de la salud. Por eso nadie puede decir hoy cuánto pagarás tú.
+#H|4|Dos posturas y qué sigue
+p24|Primera postura. Quienes votaron la reforma dicen que frena abusos de aseguradoras y hospitales. Buscan que nadie reciba un aumento sin explicación, ni un cobro sorpresa al salir del hospital.
+p25|Recuerdan que la votación fue unánime, con todos los partidos a favor. Y dicen que la portabilidad daría más competencia, porque podrías cambiarte de aseguradora sin perder lo que ya tenías.
+p35|Un diputado del Partido del Trabajo añadió que la reforma regula contratos privados, sin usar dinero público. Y un diputado del PAN dijo que podría ayudar a repartir mejor los costos.
+p26|Segunda postura. Las aseguradoras dicen que, sin cambios, las pólizas subirían y algunas personas se quedarían sin seguro. Su asociación estima que entre uno punto dos y dos punto tres millones podrían perderlo.
+p27|También dicen que tendrían tres vigilantes a la vez, y que eso sube los costos. Piden revisar la libre elección de hospital y el papel de la Procuraduría Federal del Consumidor. Y advierten que, si muchos dejan su seguro, más personas irían a hospitales públicos.
+p28|Lo que se sabe: la reforma pasó en la Cámara de Diputados y está pendiente en el Senado. Lo que se discute: si conviene cambiarla antes de votarla. Lo que no se sabe: qué cambios habría, ni cuánto subirían o bajarían las primas. Tampoco se sabe si la votación será esta semana o en el siguiente periodo.
+p29|Lo que sigue. Según el coordinador de Morena en el Senado, el límite es el jueves diez de diciembre. Es el último día del periodo de sesiones. Él dijo que habría cambios para fortalecerla, sin decir cuáles. La presidenta aclaró que la reforma no salió de su gobierno, y que no ha decidido frenarla.
+p30|Si el Senado la aprueba tal cual, pasa a la presidenta para publicarse. Si la cambia, regresa a los diputados. El presidente de la Cámara de Diputados dijo que ve difícil aprobar cambios de fondo. Por eso los próximos días son clave para saber en qué termina.
+#H|5|Lo que te llevas
+p31|Uno: la reforma a los seguros médicos está aprobada por los diputados, pero aún no es ley. Dos: tu prima depende del costo de atender a todos los asegurados. Y también de los descuentos de la red de hospitales en convenio.
+p32|Tres: hay dos lecturas serias. Una dice que frena abusos, otra que encarecería las pólizas. Las dos se apoyan en problemas reales: aumentos altos y costos de atención que suben.
+p36|Lo que falta es la decisión del Senado, y el límite mencionado es el diez de diciembre. Si la cambia, los diputados tendrían que votarla otra vez. Mientras tanto, tu póliza sigue con las reglas de hoy.
+p15|Síguenos en El Foco.
