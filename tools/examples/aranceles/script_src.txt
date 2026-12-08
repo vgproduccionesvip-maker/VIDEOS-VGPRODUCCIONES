@@ -1,0 +1,23 @@
+#V|1|Gancho
+p01|México y Estados Unidos negocian bajar los aranceles a autos, acero y aluminio. Se menciona el catorce de diciembre como fecha posible. Pero hoy no hay texto publicado. ¿Qué se negocia, y qué falta?
+#V|2|Qué pasó
+p03|El dos de diciembre, el secretario de Economía regresó de Washington. Se reunió con el representante comercial y con el secretario de Comercio de Estados Unidos. El tres de diciembre, la presidenta dijo que pide bajar los aranceles de autos, acero y sus derivados. Se dijo muy optimista, pero no adelantó qué acuerdo sería.
+#V|3|Cómo funciona
+p09|Un arancel es un impuesto que paga quien importa. Según Reuters, hoy es de veinticinco por ciento para autos y de cincuenta por ciento para acero y aluminio.
+p12|Un ejemplo simplificado, con números redondos: un auto con valor de cien pesos, con treinta de contenido estadounidense. Con el tratado comercial, el arancel de veinticinco por ciento se cobra sobre los otros setenta pesos. Son diecisiete pesos con cincuenta centavos.
+p14|Si bajara a quince por ciento, estimación de Barclays y no cifra oficial, serían diez pesos con cincuenta centavos.
+#V|4|Dos posturas
+p16|Una columna de El Financiero dice que las probabilidades de un acuerdo son hoy mayores que en todo el año. México quedó fuera, por ahora, de los nuevos aranceles propuestos. La presidenta y el embajador se dicen optimistas.
+p17|La misma columna pide cautela. Un anuncio no es un texto ni una entrada en vigor. Y Washington no se ha comprometido a mantener ninguna tasa.
+p21|El G veinte en Miami es el catorce y el quince de diciembre. Un acuerdo bilateral no sustituiría la revisión del tratado comercial.
+#V|5|Lo que te llevas
+p23|Uno: un arancel es un impuesto de frontera que paga quien importa. Dos: negociación, anuncio, texto y entrada en vigor son momentos distintos. Tres: un acuerdo bilateral no sustituye la revisión del tratado.
+p25|Síguenos en El Foco.
+#H|1|Gancho
+p01|México y Estados Unidos negocian bajar los aranceles a autos, acero y aluminio. Se menciona el catorce de diciembre como fecha posible. Pero hoy no hay texto publicado. ¿Qué se negocia, y qué falta?
+#H|3|Cómo funciona
+p09|Un arancel es un impuesto que paga quien importa. Según Reuters, hoy es de veinticinco por ciento para autos y de cincuenta por ciento para acero y aluminio.
+p12|Un ejemplo simplificado, con números redondos: un auto con valor de cien pesos, con treinta de contenido estadounidense. Con el tratado comercial, el arancel de veinticinco por ciento se cobra sobre los otros setenta pesos. Son diecisiete pesos con cincuenta centavos.
+p14|Si bajara a quince por ciento, estimación de Barclays y no cifra oficial, serían diez pesos con cincuenta centavos.
+p23|Uno: un arancel es un impuesto de frontera que paga quien importa. Dos: negociación, anuncio, texto y entrada en vigor son momentos distintos. Tres: un acuerdo bilateral no sustituye la revisión del tratado.
+p25|Síguenos en El Foco.

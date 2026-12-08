@@ -1,0 +1,108 @@
+# Motor de El Foco (estilo cuaderno)
+
+Código fijo que usa la tarea diaria. **No se reescribe cada día**: cada ejecución solo escribe el guion
+(`script_src.txt`) y las escenas (`scenes.json`). Si algo del motor falla, se corrige aquí con un commit aparte.
+
+Requisitos: Python 3 con numpy, scipy, pillow, soundfile y pyloudnorm
+(`pip install --break-system-packages scipy soundfile pyloudnorm`), Node 18+ con Playwright
+(`require('playwright')`; si no está: `npm i -g playwright-core`), Chromium o Google Chrome, ffmpeg.
+Las fuentes (Crimson Pro, Nunito), rough.js, el logo y los íconos de redes ya están en `tools/vendor` y `tools/brand`.
+
+## Flujo por formato (`v` vertical, `h` horizontal)
+
+```bash
+T=<repo>/tools; D=<carpeta del día>
+# 0. Antes de gastar voz: revisar escenas y anclas con una voz simulada
+python3 $T/fake_timeline.py --script $D/data/script_src.txt --format v --out $D/vertical/timeline_fake.json
+python3 $T/build.py video --scenes $D/data/scenes.json --timeline $D/vertical/timeline_fake.json --format v --art $D/art --out $D/vertical/v_fake.html
+node $T/render.js verify --html $D/vertical/v_fake.html --out $D/vertical/logs/fake     # hoja de contacto → Read
+# 1. Voz maestra (f1.mp3… de ElevenLabs y, si hay, words_f1.json… de Scribe en vertical/audio/)
+python3 $T/master.py --script $D/data/script_src.txt --format v --audio $D/vertical/audio --out $D/vertical
+# 2. HTML con los tiempos reales + verificación del motor (código 0 = sin problemas)
+python3 $T/build.py video --scenes $D/data/scenes.json --timeline $D/vertical/timeline.json --format v --art $D/art --out $D/vertical/v.html
+node $T/render.js verify --html $D/vertical/v.html --out $D/vertical/logs
+# 3. Render (bloques de 60 s, se pueden retomar), mezcla y verificación final
+node $T/render.js video --html $D/vertical/v.html --out $D/vertical/out/v_noaudio.mp4 --jobs 2
+python3 $T/mix.py --voice $D/vertical/voz.wav --events $D/vertical/v.html.events.json --video $D/vertical/out/v_noaudio.mp4 --out $D/vertical/out/El_Foco_<fecha>_<tema>_vertical.mp4
+python3 $T/verify.py --mp4 $D/vertical/out/El_Foco_<fecha>_<tema>_vertical.mp4 --timeline $D/vertical/timeline.json --voice $D/vertical/voz.wav --format v --out $D/vertical/logs/verify
+# 4. Miniaturas
+python3 $T/build.py thumb --scenes $D/data/scenes.json --format thumb_v --art $D/art --out $D/thumbs/thumb_v.html
+node $T/render.js thumb --html $D/thumbs/thumb_v.html --out $D/out/El_Foco_<fecha>_<tema>_miniatura_vertical.jpg
+```
+
+Tiempos medidos (4 CPU): un vertical de 2:15 se renderiza en 1 minuto con `--jobs 3`.
+
+## script_src.txt
+
+```
+#V|1|Gancho
+p01|Texto de la narración del párrafo, frases cortas. ¿Pregunta final?
+#V|2|Qué pasó
+p03|…
+#H|1|Gancho
+p01|…
+```
+Un audio de ElevenLabs por fase (`fN.mp3`, N = número de fase). Los ids se comparten entre formatos cuando el
+párrafo cuenta lo mismo; así una sola escena sirve a los dos videos.
+
+## scenes.json
+
+```json
+{
+ "cover": {"title": "Aranceles: México y EE. UU. *negocian*", "line": "Aranceles · México y EE. UU. · corte 7 dic 2026, 05:40", "picto": "car", "image": null},
+ "close": {"line": "Negociar no es *tener* un acuerdo.", "sources": "Fuentes: Reuters (3 dic 2026), …", "disclaimer": true},
+ "scenes": [
+  {"pid": "p09", "at": "^", "headline": "Un arancel es un *impuesto*", "headline_v": "versión corta opcional",
+   "headline_states": [{"at": "según reuters", "text": "Hoy: *25 %* y *50 %*"}],
+   "chip": "14 dic: fecha posible", "chip_at": "catorce de diciembre",
+   "note": "Fuente: Reuters, diciembre de 2026.",
+   "visual": {"type": "bars", "at": "según reuters", "values": [
+      {"label": "Autos", "value": 25, "display": "25 %", "style": "amber", "at": "veinticinco"},
+      {"label": "Acero y aluminio", "value": 50, "display": "50 %", "style": "ref", "at": "cincuenta"}]}}
+ ],
+ "thumb": {
+  "h": {"text": "Aranceles: aún se *negocia*", "big": "14 dic", "sub": "México · EE. UU.", "picto": "car", "theme": "ink"},
+  "v": {"text": "Aún sin *acuerdo*", "big": "14 dic", "sub": "México · EE. UU.", "picto": "car", "theme": "ink"}
+ }
+}
+```
+
+- `*palabra*` = itálica carmesí. Usa espacio duro (` `) dentro de una cifra para que no se parta.
+- **Anclas** (`at`): frase corta tal como está en la narración (sin importar acentos ni mayúsculas), dentro del
+  párrafo de la escena; `p12:frase` para otro párrafo; `^` inicio y `$` final del párrafo; alternativas con `|`;
+  prefijo `?` = opcional (si no aparece en ese formato, el elemento no se muestra); un número = segundos desde el
+  inicio del párrafo. Una escena empieza en su `at` (por defecto, el inicio del párrafo). Las escenas de párrafos
+  que no existen en un formato se omiten solas. `"only": "h"` o `"v"` limita una escena a un formato.
+- **Cada escena lleva un `visual`** (la verificación falla si no). Las escenas con datos (`bars`, `counter`,
+  `stat`, `dots`, `timeline`) llevan `note` con fuente y fecha.
+- Tipos de `visual`:
+  - `bars`: `values[{label, value, display, style, at}]`; style `amber` (protagonista), `ref` (referencia o «antes»), `crimson`, `teal`, `grey`. Valores negativos van hacia abajo.
+  - `counter`: `{value, from, decimals, prefix, suffix, label, color}` (cuenta en 0.7 s y termina exacto en el valor).
+  - `stat`: `{text, label}` cifra o frase grande con subrayado ámbar.
+  - `timeline`: `points[{label, sub, at}]` (columna en el vertical, fila en el horizontal).
+  - `boxes`: `items[{title, lines[], style, at}]`, `mode` `compare` (2 cajas) o `flow` (3 pasos con flechas).
+  - `list`: `items[{text, at}]` numerada (lecciones, etapas).
+  - `picto`: `{name, label, scale}`; nombres: car, factory, coins, bill, calendar, document, cart, house, globe,
+    scale, up, down, bank, ship, handshake, question, phone, oil, people, plane, chip, percent, coffee.
+  - `image`: `{src}` archivo de `art/` (ilustración a lápiz preparada con `prep_art.py`).
+  - `dots`: `{n, total, label}` matriz de 100 puntos con n en carmesí.
+- Miniaturas: `theme` `ink` (fondo tinta, por defecto), `crimson` (pérdidas, alertas), `teal` (crecimiento),
+  `amber`, `paper` (cuaderno claro). `text` de 2 a 4 palabras, `big` una cifra o fecha corta, `picto` o `image`.
+
+## Reglas que el motor ya cumple (no hay que programarlas)
+
+- Cuadro 0 = portada completa con título, etiqueta «El Foco» y línea gris; dura hasta 3 s o el final de la primera frase.
+- Transiciones sin encimar: la escena que sale se va en 0.15 s y la nueva entra después.
+- Vertical: titular arriba, visual a lo ancho hasta y ≈ 1260, nota de fuente y **subtítulos por frase**
+  (palabra activa en carmesí) en la banda y 1370-1500; nada debajo de y = 1500.
+- Titulares, cajas y etiquetas se achican solos para caber; si aun así no caben, `verify` lo reporta.
+- Cierre «Síguenos en El Foco» con logo, anillo ámbar y los íconos de YouTube, TikTok, Instagram y Facebook.
+- Sonido: lápiz en barras, cajas y trazos; seis tics en contadores; música marimba a 96 BPM que baja 7 dB con voz;
+  mezcla a −16 LUFS y pico ≤ −1 dBTP.
+
+## Verificaciones
+
+- `render.js verify`: anclas, huecos sin cambio visual (> 5.5 s vertical, > 6.5 s horizontal), escenas sin visual,
+  datos sin nota, textos desbordados, zonas seguras, fuentes cargadas. Deja `cuadro0.png` y hojas de contacto.
+- `verify.py`: duración audio/video, rango de duración del encargo, sonoridad, cuadro 0 no blanco, sincronía al
+  inicio de cada frase (< 40 ms, correlación ≥ 0.9) y cuadros de la tarjeta de cierre para revisar con Read.

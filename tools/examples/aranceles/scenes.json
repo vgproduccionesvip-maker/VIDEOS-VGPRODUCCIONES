@@ -1,0 +1,248 @@
+{
+ "cover": {
+  "title": "Aranceles: México y EE. UU. *negocian*",
+  "line": "Aranceles · México y EE. UU. · corte 7 dic 2026, 05:40",
+  "picto": "car"
+ },
+ "close": {
+  "line": "Negociar no es *tener* un acuerdo.",
+  "sources": "Fuentes: Reuters (3 dic 2026), Politico (2 dic 2026), El Financiero (4 dic 2026), mañanera del 3 dic 2026."
+ },
+ "scenes": [
+  {
+   "pid": "p01",
+   "at": "se menciona",
+   "headline": "¿Qué se negocia y qué *falta*?",
+   "chip": "14 dic: fecha posible",
+   "chip_at": "catorce de diciembre",
+   "visual": {
+    "type": "boxes",
+    "at": "pero hoy",
+    "items": [
+     {
+      "title": "Hay",
+      "lines": [
+       "Reuniones",
+       "Peticiones"
+      ],
+      "style": "teal",
+      "at": "pero hoy"
+     },
+     {
+      "title": "No hay",
+      "lines": [
+       "Texto publicado",
+       "Tasas ni plazos"
+      ],
+      "style": "crimson",
+      "at": "qué falta"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p03",
+   "headline": "Un viaje a *Washington*",
+   "headline_states": [
+    {
+     "at": "el tres de diciembre",
+     "text": "La presidenta *pide* bajarlos"
+    }
+   ],
+   "note": "Fuente: cobertura de prensa del 2 y 3 de diciembre de 2026.",
+   "visual": {
+    "type": "timeline",
+    "at": "el dos de diciembre",
+    "points": [
+     {
+      "label": "2 dic",
+      "sub": "Economía regresa de Washington",
+      "at": "el dos de diciembre"
+     },
+     {
+      "label": "3 dic",
+      "sub": "La presidenta pide bajar aranceles",
+      "at": "el tres de diciembre"
+     },
+     {
+      "label": "14 dic",
+      "sub": "G20 en Miami: fecha mencionada",
+      "at": "no adelantó"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p09",
+   "headline": "Un arancel es un *impuesto*",
+   "headline_states": [
+    {
+     "at": "según reuters",
+     "text": "Hoy: *25 %* y *50 %*"
+    }
+   ],
+   "note": "Fuente: Reuters, diciembre de 2026. Tasas generales de la Sección 232; hay excepciones.",
+   "visual": {
+    "type": "bars",
+    "at": "según reuters",
+    "values": [
+     {
+      "label": "Autos",
+      "value": 25,
+      "display": "25 %",
+      "style": "amber",
+      "at": "veinticinco"
+     },
+     {
+      "label": "Acero y aluminio",
+      "value": 50,
+      "display": "50 %",
+      "style": "ref",
+      "at": "cincuenta"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p12",
+   "headline": "Un auto de *100* pesos",
+   "note": "Ejemplo simplificado con números redondos.",
+   "visual": {
+    "type": "boxes",
+    "mode": "flow",
+    "at": "un auto",
+    "items": [
+     {
+      "title": "Auto: 100 pesos",
+      "lines": [
+       "30 de contenido de EE. UU."
+      ],
+      "at": "un auto"
+     },
+     {
+      "title": "Arancel sobre 70",
+      "lines": [
+       "25 % de 70 pesos"
+      ],
+      "style": "amber",
+      "at": "con el tratado"
+     },
+     {
+      "title": "17.50 pesos",
+      "lines": [
+       "de arancel"
+      ],
+      "style": "crimson",
+      "at": "son diecisiete"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p14",
+   "headline": "Con *15 %*: 10.50 pesos",
+   "note": "Estimación del 15 % atribuida a Barclays; no es una cifra oficial.",
+   "visual": {
+    "type": "bars",
+    "at": "^",
+    "values": [
+     {
+      "label": "Con 25 %",
+      "value": 17.5,
+      "display": "17.50",
+      "style": "ref",
+      "at": "^"
+     },
+     {
+      "label": "Con 15 % (estimación)",
+      "value": 10.5,
+      "display": "10.50",
+      "style": "amber",
+      "at": "serían"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p16",
+   "headline": "Lectura *optimista*",
+   "visual": {
+    "type": "picto",
+    "name": "up",
+    "label": "«Probabilidades mayores que en todo el año»"
+   }
+  },
+  {
+   "pid": "p17",
+   "headline": "Lectura *cauta*",
+   "visual": {
+    "type": "list",
+    "items": [
+     {
+      "text": "Negociación",
+      "at": "^"
+     },
+     {
+      "text": "Anuncio",
+      "at": "un anuncio"
+     },
+     {
+      "text": "Texto publicado",
+      "at": "un texto"
+     },
+     {
+      "text": "Entrada en *vigor*",
+      "at": "entrada en vigor"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p21",
+   "headline": "El *G20* en Miami",
+   "note": "Fuente: cobertura de prensa del 3 al 5 de diciembre de 2026.",
+   "visual": {
+    "type": "picto",
+    "name": "calendar",
+    "label": "14 y 15 de diciembre"
+   }
+  },
+  {
+   "pid": "p23",
+   "headline": "Tres *ideas*",
+   "visual": {
+    "type": "list",
+    "items": [
+     {
+      "text": "Arancel = impuesto de *frontera*",
+      "at": "uno"
+     },
+     {
+      "text": "Negociar no es tener *acuerdo*",
+      "at": "dos"
+     },
+     {
+      "text": "No sustituye la *revisión*",
+      "at": "tres"
+     }
+    ]
+   }
+  }
+ ],
+ "thumb": {
+  "h": {
+   "text": "Aranceles: ¿*negocian* o ya hay acuerdo?",
+   "big": "14 dic",
+   "sub": "México · EE. UU. · autos, acero y aluminio",
+   "picto": "car",
+   "theme": "ink"
+  },
+  "v": {
+   "text": "Aranceles: aún se *negocia*",
+   "big": "14 dic",
+   "sub": "México · EE. UU.",
+   "picto": "car",
+   "theme": "ink"
+  }
+ }
+}
