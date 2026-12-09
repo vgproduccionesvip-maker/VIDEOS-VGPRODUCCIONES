@@ -16,8 +16,9 @@ VENDOR = os.path.join(HERE, 'vendor')
 BRAND = os.path.join(HERE, 'brand')
 
 COVER_MAX = 3.0      # la portada dura hasta 3 s o el final de la primera frase, lo primero que ocurra
-CLOSE_GAP = 0.3      # el cierre entra 0.3 s después de la última palabra
-CLOSE_LEN = 4.5      # duración de la tarjeta de cierre
+CLOSE_GAP = 0.3      # el cierre entra 0.3 s después de la última palabra (si el guion no termina con «Síguenos en El Foco»)
+CLOSE_LEN = 4.5      # duración de la tarjeta de cierre en ese caso
+CLOSE_TAIL = 1.6     # v10: la tarjeta entra al decir «Síguenos en El Foco» y dura 1.6 s después de la última palabra
 
 
 def norm(s):
@@ -80,7 +81,7 @@ class Resolver:
         return None
 
 
-def subtitles(tl, max_words=5, max_chars=30):
+def subtitles(tl, max_words=4, max_chars=26):
     chunks, cur = [], []
     words = tl['words']
     for i, w in enumerate(words):
@@ -197,6 +198,10 @@ def build_video(a):
     last_word_end = words[-1]['e']
     close_start = round(last_word_end + CLOSE_GAP, 3)
     dur = round(close_start + CLOSE_LEN, 3)
+    # v10: si la última frase es «Síguenos en El Foco», la tarjeta de cierre entra con ella (menos tiempo muerto al final)
+    if sents and ' '.join(norm(sents[-1].get('text', ''))) == 'siguenos en el foco':
+        close_start = round(sents[-1]['t'], 3)
+        dur = round(last_word_end + CLOSE_TAIL, 3)
     if tl.get('voice_dur') and tl['voice_dur'] > dur - 0.2:
         dur = round(tl['voice_dur'] + 0.2, 3)
 
@@ -237,6 +242,11 @@ def build_video(a):
                         if t is None and str(it['at']).startswith('?'):
                             continue        # ancla opcional ausente: el elemento no se muestra
                         it['at'] = round(max(t if t is not None else v['at'], v['at']), 3)
+                    if isinstance(it, dict) and it.get('lines'):   # v10: líneas de caja con su propia ancla
+                        for ln in it['lines']:
+                            if isinstance(ln, dict) and 'at' in ln:
+                                t = R.anchor(ln['at'], pid, ctx)
+                                ln['at'] = round(max(t, it.get('at', v['at'])), 3) if t is not None else it.get('at', v['at'])
                     kept.append(it)
                 if key in v:
                     v[key] = kept
@@ -266,6 +276,7 @@ def build_video(a):
         'format': fmt, 'dur': dur, 'cover_end': cover_end, 'close_start': close_start,
         'cover': scenes.get('cover', {}), 'close': scenes.get('close', {}), 'scenes': dedup,
         'subtitles': subtitles(tl) if show_subs else [], 'show_subtitles': show_subs,
+        'thumb': (scenes.get('thumb') or {}).get(fmt),   # v10: la portada «golpe» reutiliza la miniatura del formato
     }
     images = collect_images(scenes, a.art)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)

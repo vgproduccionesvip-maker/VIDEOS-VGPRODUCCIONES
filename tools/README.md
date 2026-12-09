@@ -32,6 +32,23 @@ node $T/render.js thumb --html $D/thumbs/thumb_v.html --out $D/out/El_Foco_<fech
 
 Tiempos medidos (4 CPU): un vertical de 2:15 se renderiza en 1 minuto con `--jobs 3`.
 
+## Novedades v10 (9 dic 2026, encargo v10)
+
+- **Una sola narración de ≤ 90 s para los dos formatos.** Las secciones `#V` y `#H` de `script_src.txt` llevan el mismo
+  texto; la voz se genera una vez y los mismos `fN.mp3` y `words_fN.json` se copian a `vertical/audio` y `horizontal/audio`.
+  `verify.py` exige 80-89 s (tope duro 90 s) en los dos formatos. La voz arranca en el cuadro 0 (pausa inicial 0.05 s).
+- **Palabras sin Scribe:** `creative_get_flow_run_status` ya devuelve `words` (text, start, end) por fase; se guardan tal cual
+  como `words_fN.json` (`{"words": [...]}`).
+- **Portada «golpe»:** `"cover": {"hook": true, …}` pinta desde el cuadro 0 hasta el fin de la primera frase (máx. 3 s) la
+  tarjeta de alto contraste de la miniatura del formato (`thumb.v` o `thumb.h`), con un acercamiento leve y sin subtítulos.
+  También acepta un objeto propio: `"hook": {"text", "big", "sub", "picto", "theme"}`.
+- **Cierre corto:** si la última frase es «Síguenos en El Foco.», la tarjeta entra con esa frase y dura 1.6 s después de la
+  última palabra (antes, 4.5 s tras la voz). Sin subtítulos encima de la tarjeta.
+- **Subtítulos más grandes** (60 px, bloques de hasta 4 palabras) y visual del vertical hasta y = 1220.
+- **Ritmo:** `verify` marca huecos sin cambio visual de más de 4.5 s (vertical) o 5.5 s (horizontal).
+- **Líneas de caja con ancla propia:** en `boxes`, `lines` acepta `{"text": "…", "at": "frase"}`.
+- Ejemplo completo: `tools/examples/salario-minimo-v10/`.
+
 ## script_src.txt
 
 ```
