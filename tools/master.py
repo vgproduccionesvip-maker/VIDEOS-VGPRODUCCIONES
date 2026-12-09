@@ -17,9 +17,10 @@ from elfoco_script import parse
 
 SR = 44100
 TEMPO = 1.25   # FIJO por decisión del dueño (4 dic 2026). Ni más ni menos.
-PAUSES = {   # segundos (v8): inicio, entre frases, entre párrafos, entre fases, final
-    'h': {'start': 0.25, 'phrase': 0.30, 'para': 0.45, 'phase': 0.80, 'end': 0.40},
-    'v': {'start': 0.20, 'phrase': 0.18, 'para': 0.30, 'phase': 0.50, 'end': 0.40},
+PAUSES = {   # segundos (v10): inicio, entre frases, entre párrafos, entre fases, final.
+    # v10: una sola narración de ≤ 90 s para los dos formatos; la voz arranca en el cuadro 0 (sin silencio inicial).
+    'h': {'start': 0.05, 'phrase': 0.18, 'para': 0.30, 'phase': 0.45, 'end': 0.30},
+    'v': {'start': 0.05, 'phrase': 0.18, 'para': 0.30, 'phase': 0.45, 'end': 0.30},
 }
 
 
