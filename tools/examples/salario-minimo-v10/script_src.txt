@@ -1,0 +1,28 @@
+#V|1|Gancho
+p01|Se anunció: desde enero, el salario mínimo sube diez punto cinco por ciento. Pero eso no quiere decir que vayas a vivir diez por ciento mejor. Al final te dejo tres preguntas para saber si a ti te alcanza.
+#V|2|Qué pasó
+p03|El salario mínimo es el piso: lo menos que te pueden pagar por un día de trabajo. Pasa de trescientos quince a trescientos cuarenta y ocho pesos diarios. Y por primera vez, al mes, supera los diez mil pesos.
+#V|3|Cómo funciona
+p06|Aquí está el truco. Una cosa son los pesos que recibes. Otra, lo que esos pesos pueden comprar.
+p07|Imagina que ganas cien pesos y una torta cuesta diez. Compras diez tortas. Te suben a ciento diez, pero la torta sube a once. Sigues comprando diez tortas. Subió tu sueldo, pero no tu vida.
+p08|Para dos mil veintisiete, los analistas esperan una inflación cercana a cuatro por ciento. Si tu sueldo sube diez punto cinco, te alcanzaría para cerca de seis por ciento más. Es una cuenta aproximada.
+#V|4|A quién le toca
+p12|Ojo: no a todos les llega igual. Si tienes contrato y ganas el mínimo, el aumento es obligatorio. Si ya ganas más, nadie está obligado a subirte.
+p13|Y según México, ¿cómo vamos?, siete de cada diez trabajadores sin contrato ganan menos que el mínimo. A ellos el aumento no les llega directo. Y para muchos negocios pequeños, contratar con todas las de la ley cuesta más.
+#V|5|Lo que te llevas
+p14|Entonces, antes de festejar, hazte tres preguntas. ¿Mi sueldo sube más que los precios? ¿Me toca a mí? ¿Y alcanza para lo que necesito? ¿Tú qué respondes? Te leo en comentarios.
+p15|Síguenos en El Foco.
+#H|1|Gancho
+p01|Se anunció: desde enero, el salario mínimo sube diez punto cinco por ciento. Pero eso no quiere decir que vayas a vivir diez por ciento mejor. Al final te dejo tres preguntas para saber si a ti te alcanza.
+#H|2|Qué pasó
+p03|El salario mínimo es el piso: lo menos que te pueden pagar por un día de trabajo. Pasa de trescientos quince a trescientos cuarenta y ocho pesos diarios. Y por primera vez, al mes, supera los diez mil pesos.
+#H|3|Cómo funciona
+p06|Aquí está el truco. Una cosa son los pesos que recibes. Otra, lo que esos pesos pueden comprar.
+p07|Imagina que ganas cien pesos y una torta cuesta diez. Compras diez tortas. Te suben a ciento diez, pero la torta sube a once. Sigues comprando diez tortas. Subió tu sueldo, pero no tu vida.
+p08|Para dos mil veintisiete, los analistas esperan una inflación cercana a cuatro por ciento. Si tu sueldo sube diez punto cinco, te alcanzaría para cerca de seis por ciento más. Es una cuenta aproximada.
+#H|4|A quién le toca
+p12|Ojo: no a todos les llega igual. Si tienes contrato y ganas el mínimo, el aumento es obligatorio. Si ya ganas más, nadie está obligado a subirte.
+p13|Y según México, ¿cómo vamos?, siete de cada diez trabajadores sin contrato ganan menos que el mínimo. A ellos el aumento no les llega directo. Y para muchos negocios pequeños, contratar con todas las de la ley cuesta más.
+#H|5|Lo que te llevas
+p14|Entonces, antes de festejar, hazte tres preguntas. ¿Mi sueldo sube más que los precios? ¿Me toca a mí? ¿Y alcanza para lo que necesito? ¿Tú qué respondes? Te leo en comentarios.
+p15|Síguenos en El Foco.

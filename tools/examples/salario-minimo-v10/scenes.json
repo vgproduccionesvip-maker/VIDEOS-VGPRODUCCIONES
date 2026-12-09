@@ -1,0 +1,283 @@
+{
+ "cover": {
+  "hook": true,
+  "title": "Salario mínimo: ¿vives *mejor*?",
+  "line": "Salario mínimo 2027 · se anunció +10.5 % · corte 8 dic 2026",
+  "picto": "coins"
+ },
+ "close": {
+  "line": "Más pesos no siempre es *vivir mejor*.",
+  "sources": "Fuentes: Expansión (7 dic 2026), El Financiero (8 dic 2026), México, ¿cómo vamos? (dic 2026), encuesta de analistas vía El CEO (1 dic 2026).",
+  "disclaimer": true
+ },
+ "scenes": [
+  {
+   "pid": "p01",
+   "headline": "Desde enero: *+10.5 %*",
+   "headline_states": [
+    {
+     "at": "no quiere decir",
+     "text": "¿10 % *mejor*?"
+    }
+   ],
+   "chip": "Al final: 3 preguntas",
+   "chip_at": "al final",
+   "note": "Salario mínimo general 2027; anunciado el 7 dic 2026 (Expansión).",
+   "visual": {
+    "type": "counter",
+    "at": "^",
+    "value": 10.5,
+    "from": 0,
+    "decimals": 1,
+    "prefix": "+",
+    "suffix": " %",
+    "label": "aumento al salario mínimo"
+   }
+  },
+  {
+   "pid": "p03",
+   "headline": "¿Qué es el *mínimo*?",
+   "headline_states": [
+    {
+     "at": "lo menos que",
+     "text": "El *piso* de tu sueldo"
+    },
+    {
+     "at": "por primera vez",
+     "text": "Más de *10 mil* al mes"
+    }
+   ],
+   "note": "Pesos diarios, salario mínimo general. Fuente: Expansión (7 dic 2026), El Financiero (8 dic 2026).",
+   "visual": {
+    "type": "bars",
+    "at": "pasa de",
+    "values": [
+     {
+      "label": "Hoy",
+      "value": 315,
+      "display": "$315",
+      "style": "ref",
+      "at": "trescientos quince"
+     },
+     {
+      "label": "Desde enero",
+      "value": 348,
+      "display": "$348",
+      "style": "amber",
+      "at": "trescientos cuarenta"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p06",
+   "headline": "Pesos *≠* lo que compras",
+   "visual": {
+    "type": "boxes",
+    "mode": "compare",
+    "at": "^",
+    "items": [
+     {
+      "title": "Lo que recibes",
+      "lines": [
+       "los pesos de tu sueldo"
+      ],
+      "style": "ref",
+      "at": "pesos que recibes"
+     },
+     {
+      "title": "Lo que compras",
+      "lines": [
+       "lo que de verdad alcanza"
+      ],
+      "style": "amber",
+      "at": "pueden comprar"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p07",
+   "headline": "El ejemplo de la *torta*",
+   "headline_states": [
+    {
+     "at": "subió tu sueldo",
+     "text": "Sube el sueldo, *no tu vida*"
+    }
+   ],
+   "visual": {
+    "type": "boxes",
+    "mode": "compare",
+    "at": "^",
+    "items": [
+     {
+      "title": "Antes",
+      "lines": [
+       "Ganas $100",
+       "Torta $10",
+       {
+        "text": "= 10 tortas",
+        "at": "compras diez tortas"
+       }
+      ],
+      "style": "ref",
+      "at": "imagina"
+     },
+     {
+      "title": "Después",
+      "lines": [
+       "Ganas $110",
+       {
+        "text": "Torta $11",
+        "at": "la torta sube a once"
+       },
+       {
+        "text": "= 10 tortas",
+        "at": "sigues comprando"
+       }
+      ],
+      "style": "crimson",
+      "at": "te suben"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p08",
+   "headline": "Sueldo vs. *precios*",
+   "headline_states": [
+    {
+     "at": "te alcanzaría",
+     "text": "Te alcanza ≈ *6 %* más"
+    }
+   ],
+   "note": "Inflación esperada 2027: encuesta de analistas vía El CEO (1 dic 2026). Cuenta aproximada.",
+   "visual": {
+    "type": "bars",
+    "at": "para dos mil",
+    "values": [
+     {
+      "label": "Precios (esperado)",
+      "value": 4,
+      "display": "≈4 %",
+      "style": "crimson",
+      "at": "cuatro por ciento"
+     },
+     {
+      "label": "Salario mínimo",
+      "value": 10.5,
+      "display": "+10.5 %",
+      "style": "amber",
+      "at": "si tu sueldo"
+     }
+    ]
+   },
+   "chip": "Cuenta aproximada",
+   "chip_at": "es una cuenta"
+  },
+  {
+   "pid": "p12",
+   "headline": "¿A quién le *toca*?",
+   "visual": {
+    "type": "boxes",
+    "mode": "compare",
+    "at": "^",
+    "items": [
+     {
+      "title": "Con contrato, en el mínimo",
+      "lines": [
+       "aumento obligatorio"
+      ],
+      "style": "teal",
+      "at": "si tienes contrato"
+     },
+     {
+      "title": "Ya ganas más",
+      "lines": [
+       "nadie está obligado",
+       "a subirte"
+      ],
+      "style": "ref",
+      "at": "si ya ganas"
+     }
+    ]
+   },
+   "chip": "No a todos igual",
+   "chip_at": "^"
+  },
+  {
+   "pid": "p13",
+   "headline": "*7 de 10* sin contrato",
+   "headline_states": [
+    {
+     "at": "a ellos",
+     "text": "Sin contrato, *no llega*"
+    },
+    {
+     "at": "y para muchos",
+     "text": "¿Y los *negocios*?"
+    },
+    {
+     "at": "cuesta mas",
+     "text": "Contratar *cuesta más*"
+    }
+   ],
+   "chip": "No les llega directo",
+   "chip_at": "no les llega",
+   "note": "Fuente: México, ¿cómo vamos? (dic 2026).",
+   "visual": {
+    "type": "dots",
+    "at": "siete de cada diez",
+    "n": 70,
+    "total": 100,
+    "label": "7 de cada 10 sin contrato ganan menos que el mínimo"
+   }
+  },
+  {
+   "pid": "p14",
+   "headline": "Antes de *festejar*",
+   "headline_states": [
+    {
+     "at": "tu que respondes",
+     "text": "¿Tú qué *respondes*?"
+    }
+   ],
+   "visual": {
+    "type": "list",
+    "at": "hazte tres",
+    "items": [
+     {
+      "text": "¿Sube más que los precios?",
+      "at": "mi sueldo sube"
+     },
+     {
+      "text": "¿Me toca a mí?",
+      "at": "me toca"
+     },
+     {
+      "text": "¿Alcanza para lo que necesito?",
+      "at": "y alcanza"
+     }
+    ]
+   },
+   "chip": "Las 3 preguntas",
+   "chip_at": "^"
+  }
+ ],
+ "thumb": {
+  "v": {
+   "text": "Salario mínimo: ¿vives *mejor*?",
+   "big": "+10.5 %",
+   "sub": "Desde enero 2027 · en pesos",
+   "picto": "coins",
+   "theme": "ink"
+  },
+  "h": {
+   "text": "Salario mínimo: ¿vives *mejor*?",
+   "big": "+10.5 %",
+   "sub": "Desde enero 2027 · en pesos",
+   "picto": "coins",
+   "theme": "ink"
+  }
+ }
+}

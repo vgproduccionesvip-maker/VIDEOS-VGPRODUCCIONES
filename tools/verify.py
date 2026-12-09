@@ -10,7 +10,7 @@ y extrae cuadros de la tarjeta de cierre para revisarlos con Read. Sale con cód
 import argparse, json, os, subprocess, sys
 import numpy as np
 
-RANGES = {'v': (110, 117, 120), 'h': (340, 355, 360)}   # meta mínima, meta máxima, tope duro (s)
+RANGES = {'v': (80, 89, 90), 'h': (80, 89, 90)}   # v10 (9 dic 2026): meta 80-89 s, tope duro 90 s en los dos formatos
 
 
 def probe(path, stream):

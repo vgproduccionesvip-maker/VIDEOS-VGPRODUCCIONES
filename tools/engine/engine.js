@@ -14,8 +14,8 @@
   const SERIF = '"Crimson Pro"', SANS = '"Nunito"';
   const L = IS_V ? {   // retícula vertical: usa todo el lienzo hasta y = 1500 (debajo, zona de la interfaz de TikTok/Reels)
     mx: 72, label: [72, 120], headTop: 236, headW: 936, headSize: 100, headMin: 70, headLines: 3,
-    vis: { x: 72, y: 660, w: 936, h: 600 }, wide: { x: 72, y: 660, w: 936, h: 600 },
-    noteY: 1296, noteW: 936, noteSize: 24, subY: 1372, subSize: 50, safeBottom: 1500, safeRight: 1008
+    vis: { x: 72, y: 660, w: 936, h: 560 }, wide: { x: 72, y: 660, w: 936, h: 560 },
+    noteY: 1248, noteW: 936, noteSize: 24, subY: 1318, subSize: 60, safeBottom: 1500, safeRight: 1008
   } : {
     mx: 120, label: [120, 56], headTop: 150, headW: 820, headSize: 80, headMin: 60, headLines: 3,
     vis: { x: 1000, y: 200, w: 820, h: 700 }, wide: { x: 120, y: 520, w: 1700, h: 400 },
@@ -440,7 +440,12 @@
   function frame(t) {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.textAlign = 'left';
     paper();
-    if (t < coverEnd + FADE_OUT) {   // portada: al 100 % desde el cuadro 0
+    const hook = P.cover && P.cover.hook ? (typeof P.cover.hook === 'object' ? P.cover.hook : P.thumb) : null;
+    if (hook && t < coverEnd) {      // v10: portada «golpe» de alto contraste, completa desde el cuadro 0, con un acercamiento leve
+      const z = 1 + 0.035 * ease(clamp(t / Math.max(coverEnd, 0.5)));
+      ctx.save(); ctx.translate(W / 2, H * 0.42); ctx.scale(z, z); ctx.translate(-W / 2, -H * 0.42); drawCard(hook, true); ctx.restore();
+      return;                        // sin subtítulos encima: la tarjeta ya dice el gancho
+    } else if (!hook && t < coverEnd + FADE_OUT) {   // portada clásica: al 100 % desde el cuadro 0
       const a = t < coverEnd ? 1 : 1 - clamp((t - coverEnd) / FADE_OUT);
       alpha(a, () => drawCover(t));
     } else if (t >= closeStart) {
@@ -449,14 +454,16 @@
       label(L.label[0], L.label[1], IS_V ? 30 : 28, false);
       for (let i = 0; i < SC.length; i++) { const a = sceneAlpha(i, t); if (a > 0) alpha(a, () => drawScene(SC[i], t, i)); }
     }
-    if (P.show_subtitles) drawSubs(t);
+    if (P.show_subtitles && !(P.cover && P.cover.hook && t >= closeStart)) drawSubs(t);   // v10: la tarjeta de cierre va sin subtítulos encima
   }
 
   // ---------- miniaturas ----------
   const TH = { ink: ['#16181D', '#F7FCFB', C.amber], crimson: ['#8A0A1E', '#FFFFFF', C.amberFill], amber: [C.amber, C.ink, '#8A0A1E'], teal: ['#1F6E6C', '#FFFFFF', C.amberFill], paper: [C.paper, C.ink, C.crimson] };
-  function thumb() {
-    const T = P.thumb || {}; const [bg, fg, em] = TH[T.theme || 'ink'] || TH.ink;
-    ctx.setTransform(1, 0, 0, 1, 0, 0); paper(bg);
+  function thumb() { ctx.setTransform(1, 0, 0, 1, 0, 0); drawCard(P.thumb || {}, false); }
+  // v10: la misma tarjeta de alto contraste sirve de miniatura y de portada «golpe» (cuadro 0 a fin de la primera frase)
+  function drawCard(T, isCover) {
+    const [bg, fg, em] = TH[T.theme || 'ink'] || TH.ink;
+    paper(bg);
     if (bg !== C.paper) { ctx.fillStyle = 'rgba(255,255,255,0.05)'; for (let y = 44; y < H; y += 44) ctx.fillRect(0, y, W, 2); }
     if (IS_V) {
       label(72, 150, 40, false);
@@ -468,7 +475,7 @@
       y += rowH;
       if (T.sub) { const sl = wrapPlain(T.sub, 'sansB', 44, 936); y = drawRich(sl, 72, Math.min(y + 40, 1300), { color: fg === C.ink ? C.note : 'rgba(255,255,255,0.75)' }); }
       if (y > 1350) issue('overflow', 'La miniatura vertical baja de y = 1350');
-      if (IMG.__logo) { ctx.save(); ctx.beginPath(); ctx.arc(130, 1420, 58, 0, 7); ctx.clip(); ctx.drawImage(IMG.__logo, 72, 1362, 116, 116); ctx.restore(); font('serifB', 52); ctx.fillStyle = fg; ctx.textBaseline = 'middle'; ctx.fillText('El Foco', 205, 1422); ctx.textBaseline = 'alphabetic'; }
+      if (IMG.__logo && !isCover) { ctx.save(); ctx.beginPath(); ctx.arc(130, 1420, 58, 0, 7); ctx.clip(); ctx.drawImage(IMG.__logo, 72, 1362, 116, 116); ctx.restore(); font('serifB', 52); ctx.fillStyle = fg; ctx.textBaseline = 'middle'; ctx.fillText('El Foco', 205, 1422); ctx.textBaseline = 'alphabetic'; }
     } else {
       label(90, 60, 38, false);
       const tl = fitRich(T.text || '', 170, 110, 1080, 3, 'serif', 'miniatura');
@@ -476,20 +483,20 @@
       if (T.big) { y += 30; const bs = fitRich(T.big, 150, 90, 1000, 1, 'serif', 'miniatura cifra'); ctx.save(); font('serifB', bs.size); const bw = ctx.measureText(T.big.replace(/\*/g, '')).width; ctx.fillStyle = C.amber; ctx.fillRect(75, y, bw + 40, bs.size * 1.12); ctx.restore(); drawRich(Object.assign(bs, { kind: 'serifB' }), 95, y + 6, { color: C.ink }); y += bs.size * 1.12; }
       if (T.sub) { const sl = wrapPlain(T.sub, 'sansB', 36, 1000); drawRich(sl, 90, Math.min(y + 30, 960), { color: fg === C.ink ? C.note : 'rgba(255,255,255,0.75)' }); }
       if (T.picto) drawPicto(T.picto, 1220, 220, 620, 1, 'thumb', bg === C.paper ? null : fg);
-      if (IMG.__logo) { ctx.save(); ctx.beginPath(); ctx.arc(1780, 960, 60, 0, 7); ctx.clip(); ctx.drawImage(IMG.__logo, 1720, 900, 120, 120); ctx.restore(); }
+      if (IMG.__logo && !isCover) { ctx.save(); ctx.beginPath(); ctx.arc(1780, 960, 60, 0, 7); ctx.clip(); ctx.drawImage(IMG.__logo, 1720, 900, 120, 120); ctx.restore(); }
     }
   }
 
   // ---------- verificación ----------
   function verify() {
     const out = { format: FMT, issues: [], gaps: [], scenes: SC.length };
-    const thr = IS_V ? 5.5 : 6.5;
+    const thr = IS_V ? 4.5 : 5.5;   // v10: cambio visual cada 2-4 s
     SC.forEach(s => {
       if (!s.visual) out.issues.push({ k: 'empty', msg: `La escena ${s.pid} («${s.headline}») no tiene visual: cada escena necesita uno` });
       if (s.visual && DATA_TYPES.has(s.visual.type) && !s.note) out.issues.push({ k: 'note', msg: `La escena ${s.pid} tiene datos y no tiene nota de fuente` });
     });
     // cambios visuales
-    const ev = [coverEnd, closeStart]; SC.forEach(s => { ev.push(s.start); (s.headline_states || []).forEach(h => ev.push(h.at)); const v = s.visual || {}; [v.at].concat((v.values || v.items || v.points || []).map(x => x && x.at)).forEach(a => a != null && ev.push(a)); if (s.chip_at != null) ev.push(s.chip_at); });
+    const ev = [coverEnd, closeStart]; SC.forEach(s => { ev.push(s.start); (s.headline_states || []).forEach(h => ev.push(h.at)); const v = s.visual || {}; [v.at].concat((v.values || v.items || v.points || []).map(x => x && x.at)).forEach(a => a != null && ev.push(a)); (v.items || []).forEach(it => (it && it.lines || []).forEach(ln => ln && typeof ln === 'object' && ln.at != null && ev.push(ln.at))); if (s.chip_at != null) ev.push(s.chip_at); });
     const evs = [...new Set(ev.filter(x => x != null).map(x => +x.toFixed(2)))].sort((a, b) => a - b);
     for (let i = 1; i < evs.length; i++) { const g = evs[i] - evs[i - 1]; if (g > thr && evs[i - 1] >= coverEnd && evs[i] <= closeStart) out.gaps.push({ from: evs[i - 1], to: evs[i], gap: +g.toFixed(2) }); }
     // pintar el último cuadro de cada escena y el primero, para detectar desbordes
