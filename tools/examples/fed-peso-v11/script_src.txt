@@ -1,0 +1,28 @@
+#V|1|Gancho
+p01|La Reserva Federal subió su tasa, y el dólar ya te cuesta más. Pero no fue por algo de México: se achicó una ventaja que protegía al peso. Al final, tres cosas que revisar antes de comprar en dólares.
+#V|2|Qué pasó
+p03|La Reserva Federal es el banco central de Estados Unidos. Este miércoles subió su tasa un cuarto de punto, a entre cuatro y cuatro punto veinticinco por ciento. Así quedó más cerca de la del Banco de México: seis punto veinticinco.
+#V|3|Cómo te afecta
+p06|Aquí está el truco. Esa diferencia funciona como un premio: el dinero en pesos gana más intereses que en dólares. Ese premio atrae dinero a México y sostiene al peso.
+p07|Con el alza, el premio se achicó a unos dos puntos. Y el peso perdió terreno: el tipo de cambio oficial pasó de diecinueve setenta y seis el miércoles a diecinueve ochenta y siete el jueves.
+p08|Un ejemplo simplificado, con números redondos. Quinientos dólares para un viaje costaban el miércoles unos nueve mil ochocientos ochenta pesos. El jueves, cincuenta y cinco pesos más.
+#V|4|Las dos caras
+p12|Ojo: no a todos les cuesta. A quien recibe dólares, como las familias con remesas o los exportadores, hoy le rinden más pesos.
+p13|A quien compra, viaja o paga deudas en dólares, le sale más caro. Lo que no se sabe: el Banco de México decide su tasa el diecisiete de diciembre. Antes del alza, según la Encuesta Citi, todos los analistas esperaban que la dejara igual.
+#V|5|Lo que te llevas
+p14|Entonces, antes de comprar en dólares, revisa tres cosas. Cuánto es en pesos el día que pagas. Si tu tarjeta cobra comisión por pagar en dólares. Y, si debes en dólares, cuánto subió tu pago. ¿Tú compras algo en dólares este mes? Te leo en comentarios.
+p15|Síguenos en El Foco.
+#H|1|Gancho
+p01|La Reserva Federal subió su tasa, y el dólar ya te cuesta más. Pero no fue por algo de México: se achicó una ventaja que protegía al peso. Al final, tres cosas que revisar antes de comprar en dólares.
+#H|2|Qué pasó
+p03|La Reserva Federal es el banco central de Estados Unidos. Este miércoles subió su tasa un cuarto de punto, a entre cuatro y cuatro punto veinticinco por ciento. Así quedó más cerca de la del Banco de México: seis punto veinticinco.
+#H|3|Cómo te afecta
+p06|Aquí está el truco. Esa diferencia funciona como un premio: el dinero en pesos gana más intereses que en dólares. Ese premio atrae dinero a México y sostiene al peso.
+p07|Con el alza, el premio se achicó a unos dos puntos. Y el peso perdió terreno: el tipo de cambio oficial pasó de diecinueve setenta y seis el miércoles a diecinueve ochenta y siete el jueves.
+p08|Un ejemplo simplificado, con números redondos. Quinientos dólares para un viaje costaban el miércoles unos nueve mil ochocientos ochenta pesos. El jueves, cincuenta y cinco pesos más.
+#H|4|Las dos caras
+p12|Ojo: no a todos les cuesta. A quien recibe dólares, como las familias con remesas o los exportadores, hoy le rinden más pesos.
+p13|A quien compra, viaja o paga deudas en dólares, le sale más caro. Lo que no se sabe: el Banco de México decide su tasa el diecisiete de diciembre. Antes del alza, según la Encuesta Citi, todos los analistas esperaban que la dejara igual.
+#H|5|Lo que te llevas
+p14|Entonces, antes de comprar en dólares, revisa tres cosas. Cuánto es en pesos el día que pagas. Si tu tarjeta cobra comisión por pagar en dólares. Y, si debes en dólares, cuánto subió tu pago. ¿Tú compras algo en dólares este mes? Te leo en comentarios.
+p15|Síguenos en El Foco.
