@@ -76,6 +76,73 @@ Por qué v12 (plan del dueño, 15 dic 2026): las metas de cada plataforma son di
 - Lo que solo puede hacer el dueño en las apps (el resumen se lo lista en 2-3 minutos): fijar en el Short un comentario con el enlace al video largo cuando salga (18:00) y ponerlo como «video relacionado» del Short en YouTube Studio; agregar el video a su lista por serie si Metricool no lo hizo; responder comentarios en la primera hora de cada publicación.
 - En YouTube (A y B) usa `firstCommentText` de Metricool con la pregunta para comentarios; si da error, programa UNA vez sin él.
 
+### 0b.8 Estructura del guion por tipo de video (15 dic 2026; cumple los tiempos de 0b.2)
+Todos los tipos usan el mismo esquema de fases: 1-4 compartidas, 5 solo del vertical, 6-7 solo del horizontal. Tiempos con la voz a 1.25x (vertical) y 1.15x (horizontal); los rangos de palabras ya cuentan las pausas. **Vertical: 250-300 palabras en total (75-95 s). Horizontal: 480-700 palabras en total (150-240 s).** Si la suma de una estructura no cae en esos rangos, ajusta las fases 3, 4 y 6, nunca el gancho.
+
+**NOTICIA** (lunes a jueves; estructuras E1 a E4)
+| Fase | Formato | Qué lleva | Palabras |
+|---|---|---|---|
+| 1 Gancho | ambos | El conflicto en la primera frase (cifra o cambio + etapa real + «tú»), la paradoja o el giro y la promesa. | 30-40 |
+| 2 Qué pasó | ambos | Qué es el asunto en una frase y 1-2 datos con fuente y fecha. | 40-50 |
+| 3 Cómo te afecta | ambos | Re-gancho, el mecanismo con una comparación cotidiana y «La cuenta del Foco» en pesos. | 75-90 |
+| 4 Las dos caras | ambos | «Ojo:», a quién le conviene y a quién le cuesta, con el mismo peso; lo que no se sabe. | 50-65 |
+| 5 Gancho abierto | vertical | Lo esencial de lo que te llevas en una idea, la frase que se comparte, el gancho a la versión larga y «Síguenos en El Foco.». | 40-50 |
+| 6 A fondo | horizontal | Antecedente o contexto, un dato más con su fuente, qué sigue y cuándo, y «La lectura del Foco». | 200-320 |
+| 7 Lo que te llevas | horizontal | La promesa cumplida completa (tres cosas, la regla o la cuenta), la frase que se comparte, la pregunta para comentarios y «Síguenos en El Foco.». | 60-90 |
+
+**EXPLICADOR de finanzas personales** (viernes; estructuras E2 o E3)
+| Fase | Formato | Qué lleva | Palabras |
+|---|---|---|---|
+| 1 Gancho | ambos | La pregunta que la gente se hace y el mito o la cifra que sorprende («Casi todos creen que…»), con la promesa («al final sabrás cuánto te toca»). | 30-40 |
+| 2 Qué es | ambos | Definición en una frase sin tecnicismos y una comparación cotidiana; si la semana trajo una noticia que lo toca, una frase la ancla. | 40-50 |
+| 3 Cómo funciona | ambos | Tres pasos con números redondos, vividos por Lupita o Don Beto; regla y cifras vigentes con año y fuente oficial. | 75-90 |
+| 4 Lo que no te dicen | ambos | El error común o la letra chica, y quién sale ganando o perdiendo con cada opción. | 50-65 |
+| 5 Gancho abierto | vertical | La idea que te llevas, la frase que se comparte, «la cuenta completa con tu sueldo está en la versión larga» y «Síguenos en El Foco.». | 40-50 |
+| 6 Tu caso | horizontal | 2 o 3 ejemplos por nivel de ingreso o situación, qué cambia en el año, dónde consultarlo en el sitio oficial y «La lectura del Foco». | 200-320 |
+| 7 Lo que te llevas | horizontal | Lista de 3 pasos para revisar lo tuyo, la frase que se comparte, la pregunta y «Síguenos en El Foco.». Nunca recomienda un producto ni una institución financiera. | 60-90 |
+
+**HISTORIA DE EMPRESA** (sábado, y el segundo video de 0b.10; estructura E5 crónica)
+| Fase | Formato | Qué lleva | Palabras |
+|---|---|---|---|
+| 1 El momento | ambos | Lo más dramático primero, con año y cifra («En 2010, la aerolínea más antigua de México dejó de volar de un día para otro.»), y la pregunta que el video contesta. | 30-40 |
+| 2 Cómo empezó | ambos | Origen breve y cómo ganaba dinero (el modelo de negocio en una frase). | 40-50 |
+| 3 La decisión | ambos | El cambio, la apuesta o el golpe externo que lo movió todo, con cifras y fuentes; decisiones atribuidas, sin culpar a personas. | 75-90 |
+| 4 Qué pasó después | ambos | Consecuencias para clientes, empleados o el mercado, con cifras. | 50-65 |
+| 5 Gancho abierto | vertical | La lección para tu bolsillo en una frase que se comparte, «el final de la historia está en la versión larga» y «Síguenos en El Foco.». | 40-50 |
+| 6 Lo que no se contó | horizontal | El contexto del mercado y de la época, las dos lecturas de lo que pasó (atribuidas), dónde está hoy la empresa o su marca, y «La lectura del Foco». | 200-320 |
+| 7 La lección | horizontal | Qué aprende quien ve (como cliente, ahorrador o emprendedor), la frase que se comparte, la pregunta y «Síguenos en El Foco.». | 60-90 |
+
+**HISTORIA ECONÓMICA** (domingo; estructura E5 crónica)
+| Fase | Formato | Qué lleva | Palabras |
+|---|---|---|---|
+| 1 El momento | ambos | La fecha y la cifra del golpe («El 20 de diciembre de 1994…») y la pregunta. | 30-40 |
+| 2 El antes | ambos | Cómo estaba la economía y por qué nadie lo esperaba (o quién lo advirtió, atribuido). | 40-50 |
+| 3 Qué se decidió | ambos | La decisión o el detonante y el mecanismo, explicado con una comparación cotidiana. | 75-90 |
+| 4 El bolsillo de entonces | ambos | Precios, sueldos, tasas o deudas de la época con cifras de fuente y su equivalencia hoy si la fuente la permite. | 50-65 |
+| 5 Gancho abierto | vertical | La lección de hoy en una frase que se comparte, «¿podría pasar otra vez? Lo vemos en la versión larga» y «Síguenos en El Foco.». | 40-50 |
+| 6 ¿Podría pasar hoy? | horizontal | Qué cambió desde entonces (reglas, instituciones, datos actuales con fuente y fecha), qué sigue igual, y «La lectura del Foco». | 200-320 |
+| 7 La lección | horizontal | Qué hacer con tu dinero ante algo parecido (sin recomendar productos), la frase que se comparte, la pregunta y «Síguenos en El Foco.». | 60-90 |
+
+En los cuatro tipos: si cabe en la fase 5, el vertical también lleva la pregunta para comentarios (ayuda en TikTok). La fase 1 es la misma en los dos formatos y coincide con la portada «golpe»; la frase que se comparte es `close.line`; escenas: vertical 8-11, horizontal 14-22 (las de las fases 6 y 7 con `"only": "h"`, las de la fase 5 con `"only": "v"`); capítulos de YouTube con los inicios reales de cada fase del horizontal.
+
+### 0b.9 Distintivo de portada y miniatura por tipo (15 dic 2026)
+Cada tarjeta de `thumb.v`, `thumb.h` y `thumb_alt` lleva `"kind"`, y el motor pone el sello y los rasgos del tipo; la portada «golpe» (cover.hook) usa la misma tarjeta, así que el distintivo se ve desde el cuadro 0:
+| kind | Sello | Rasgos | `big` |
+|---|---|---|---|
+| `noticia` | LA NOTICIA (carmesí) | Tema por asunto: `ink` por defecto, `crimson` para pérdidas o alertas, `teal` para crecimiento. | La cifra del día. `sub` con la fecha. |
+| `explicador` | EXPLICADO (verde azulado) | Tema `teal`; el `text` es la pregunta («¿Cómo funciona tu *Infonavit*?»). | La cifra clave de la regla. |
+| `empresa` | HISTORIA DE EMPRESA (ámbar) | Papel claro con marco de archivo; `picto` del giro (avión, tienda, fábrica…), nunca logotipos. | El año del momento clave o la cifra del golpe. |
+| `historia` | HISTORIA DEL DINERO (sepia) | Fondo sepia con marco de archivo. | El año. `sub` con el hecho en una frase. |
+- `"badge"` cambia el texto del sello solo cuando hace falta (máximo 22 caracteres; p. ej. «HISTORIA DE BANXICO» para una institución). Las variantes 2 y 3 conservan el `kind` y cambian pregunta, cifra o color dentro de lo permitido.
+- No repitas el mismo `picto` dos días seguidos; dentro de un tipo, varía la cifra y la pregunta.
+
+### 0b.10 Segundo video del día: la historia de la empresa o institución de la noticia (15 dic 2026)
+- **Cuándo**: solo en día de NOTICIA, cuando la noticia del día gira en torno a una empresa o institución con una historia documentada que suma (al menos 2 fuentes, un momento dramático con año y cifra) y que no está en el registro. Máximo 2 por semana y nunca en días seguidos. Antes, el video principal tiene que estar listo y programado.
+- **Créditos**: solo si después de generarlo quedan al menos (días hasta el próximo reinicio × 2,300) + 2,500 caracteres.
+- **Qué es**: estructura HISTORIA DE EMPRESA (0b.8), con la fase 1 anclada a la noticia («Hoy X anunció… pero no es la primera vez: en 1998…»), `kind` `empresa` (o `historia` con `badge` para una institución), su propia tanda de voz, mismas duraciones, verificaciones y puerta 8.2. Va en el registro como su propia línea con tipo «historia de empresa (segundo video)».
+- **Aviso y permiso (decisión del dueño)**: en cuanto decidas hacerlo, avisa al dueño con la herramienta de mensajes disponible (post_message o SendUserMessage) con el tema, por qué ayuda a crecer y la hora de publicación. **Si no contesta, se publica**: el dueño autorizó publicarlo sin respuesta cuando ayuda a sumar vistas y seguidores hacia la monetización. Si contesta que no, no se programa (o se borra lo programado). Va en la lista de revisión.
+- **Horas**: vertical a las 16:30 en YouTube Short, TikTok, Instagram y Facebook (cumple la regla de 90 minutos con 14:00, 18:00 y 20:30); horizontal al día siguiente a las 12:00 en YouTube.
+
 ### 0b.7 Datos
 La tarea semanal «El Foco - informe semanal» (lunes) lee Metricool y Buffer y entrega los 5 mejores y 5 peores videos por retención, clics y suscriptores ganados, comparados por tipo, segmento, estructura, horario y velocidad, con el avance hacia las metas de YouTube y TikTok. Por eso el registro debe traer tipo, segmento, estructura y horario de cada día.
 
@@ -176,7 +243,7 @@ Lee `registro/temas.md` del repositorio (fuente única) y contrasta con getSched
 ### 4.2 Elegir la noticia
 - Búsquedas en paralelo con la fecha real, en dos bloques: **México** (economía, empresas, mercados, política económica, comercio exterior) e **internacional con efecto en México** (Reserva Federal y otros bancos centrales, datos de EE. UU., aranceles y comercio, petróleo, China, mercados globales, grandes empresas extranjeras). Fuentes de partida: Reuters, AP, Bloomberg, Bloomberg Línea, CNBC, Financial Times, El Economista, El Financiero, Expansión, Banxico, INEGI, SHCP, DOF, Conasami, Reserva Federal, SEC, comunicados de empresas.
 - **Vigencia**: del día anterior (horario CDMX) o de las últimas 24 h; 48 h si sigue en desarrollo. El buscador mezcla años: abre cada nota y confirma día, mes Y año en la página. Descarta páginas sin fecha o de otro año.
-- Terna de 6 a 10 candidatas de al menos cuatro medios, con **al menos 2 internacionales** si las hubo ese día (sección 4.2b), calificadas de 1 a 5 en: vigencia, efecto en el bolsillo, relevancia para México, datos verificables, dos caras serias, explicable en 85 segundos y **promocionable** (se cuenta sin la lista roja de 4.0; vale doble). Gana la de mayor puntaje; en empate, la que tenga documento primario.
+- Terna de 6 a 10 candidatas de al menos cuatro medios, con **al menos 2 internacionales** si las hubo ese día (sección 4.2b), calificadas de 1 a 5 en: vigencia, efecto en el bolsillo, relevancia para México, datos verificables, dos caras serias, explicable en 75-95 s y con material para la versión larga (0b.2) y **promocionable** (se cuenta sin la lista roja de 4.0; vale doble). Gana la de mayor puntaje; en empate, la que tenga documento primario.
 - Descarta: delitos, tragedias, acusaciones contra personas, rumores, notas de una sola fuente, deportes, encuestas electorales, salud, el precio del dólar o la bolsa «del día» como tema central (como efecto de otra noticia sí entra, con cifra y hora de la fuente), y audiencias, comparecencias o declaraciones de funcionarios como tema central.
 - Rigor: dos fuentes independientes como mínimo, una primaria u oficial leída completa. Cada cifra, fecha y nombre con fuente; si no se confirma, no se usa. Si dos fuentes discrepan, usa una, atribúyela y anota la otra. Si la primaria no abre (error del sitio o bloqueo del proxy), vale la regla «Publicar sin esperar permiso» de 8.2: dos agencias o medios confiables e independientes que coincidan, con la fuente dicha en voz y texto.
 
@@ -217,7 +284,7 @@ c. Chequeo de jerga: términos usados, frase que explica cada uno y párrafo.
 d. Lectura de no experto: ¿qué pasó?, ¿en qué etapa está?, ¿por qué me importa?, ¿qué significa el término clave?, ¿qué no se sabe?, ¿qué sigue y cuándo? Lo que falte se agrega.
 e. Regenerar voz cuesta créditos: corrige todo antes.
 
-### 4.7 Estructura (v12: fases 1-4 compartidas, 5 solo del vertical, 6-7 solo del horizontal; ver 0b.2)
+### 4.7 Estructura (v12: la de cada tipo está en 0b.8; lo de abajo detalla la NOTICIA)
 Las fases 1 a 4 de abajo son las compartidas. La «Fase 5 · Lo que te llevas» de abajo se reparte: en el vertical es la fase 5 «Gancho abierto» (0b.2) y en el horizontal va completa en la fase 7, después de «A fondo». La estructura E1-E5 del día (0b.4) cambia cómo se cuentan las fases 1 a 3.
 - **Fase 1 · Gancho** (8-12 s, 30-40 palabras): primera frase ≤ 12 palabras con la cifra o el cambio, su etapa («se anunció», «se negocia») y el «tú»; segunda frase con la paradoja o el giro (4.0b); tercera con la promesa que se cumple al final. Ejemplo (muestra del 9 dic): «Se anunció: desde enero, el salario mínimo sube diez punto cinco por ciento. Pero eso no quiere decir que vayas a vivir diez por ciento mejor. Al final te dejo tres preguntas para saber si a ti te alcanza.»
 - **Fase 2 · Qué pasó** (≈ 12 s, 35-45 palabras): qué es el asunto en una frase y los 1-2 datos clave. Termina con la etapa real si no quedó clara en el gancho.
@@ -228,8 +295,7 @@ Las fases 1 a 4 de abajo son las compartidas. La «Fase 5 · Lo que te llevas» 
 
 ### 4.8 Presupuesto de palabras (v11; en v12 manda 0b.2)
 Medido el 9 dic 2026 (muestra v10): 266 palabras → voz maestra de 79.9 s → video de 81.2 s (3.33 palabras/s a 1.25x con pausas). Recalibra cada día con la ejecución anterior.
-- Meta: **255-280 palabras**, 28-32 frases, 9-11 párrafos, ≈ 1,450-1,650 caracteres de voz.
-- Tras la voz: si el video pasa de 89 s, recorta una frase y regenera SOLO esa fase; si pasa de 90 s, es obligatorio. Si queda en menos de 78 s, anótalo (no regeneres para alargar).
+- Desde v12 las metas y lo que se hace tras la voz están en 0b.2 y 0b.8 (vertical 250-300 palabras, horizontal 480-700). Recalibra con la corrida anterior.
 
 ### 4.9 Texto para ElevenLabs
 Español neutro con naturalidad mexicana, tono analítico y ágil. Sin paréntesis, acotaciones, emojis ni abreviaturas. Cifras grandes y decimales en palabras («diecisiete pesos con cincuenta centavos»); los años pueden ir en número. «Billón» = millón de millones. Las frases que disparan un elemento visual contienen la palabra que lo nombra (será el ancla).
@@ -244,7 +310,7 @@ Opcionales: el motor trae pictogramas a mano (lista en `tools/README.md`). Gener
 ## 6. Escenas (scenes.json)
 
 El esquema completo está en `tools/README.md`. Reglas de contenido:
-1. **Una idea y una cifra por escena** (v11): una escena por párrafo, dos si el párrafo trae dos ideas (separadas con `at`); 7 a 10 escenas por video. Cambio visual cada 2-4 s (el motor marca huecos de más de 4.5 s en el vertical y 5.5 s en el horizontal): usa `headline_states`, elementos con su propia ancla (`values[].at`, `items[].at`, `points[].at`, `states[].at`, `to_at`, `needle_at`, `draw_at`) y `chip`.
+1. **Una idea y una cifra por escena** (v11): una escena por párrafo, dos si el párrafo trae dos ideas (separadas con `at`); 8 a 11 escenas en el vertical y 14 a 22 en el horizontal (0b.8). Cambio visual cada 2-4 s (el motor marca huecos de más de 4.5 s en el vertical y 5.5 s en el horizontal): usa `headline_states`, elementos con su propia ancla (`values[].at`, `items[].at`, `points[].at`, `states[].at`, `to_at`, `needle_at`, `draw_at`) y `chip`.
 2. **Cada escena tiene un visual que se mueve con la voz** (v11). Elige por lo que dice la frase:
    - una cifra que cambia (precio, tipo de cambio, tasa, sueldo, «antes / ahora»): `delta` (con `good: true` si a quien ve le conviene);
    - una serie en el tiempo con dato oficial (tipo de cambio FIX, inflación mensual, tasa): `line`, con `refs` para una meta o un umbral; **usa datos reales con su fuente**, nunca una curva inventada;
@@ -265,7 +331,7 @@ El esquema completo está en `tools/README.md`. Reglas de contenido:
 9. Sin personas reales identificables, logotipos de empresas ni marcas.
 
 ### 6.4 Miniaturas
-En `scenes.json` → `thumb.h` y `thumb.v`: `text` de 2 a 4 palabras (vocabulario de la etapa real), `big` la cifra o fecha central (máximo 8 caracteres), `sub` «tema · desde cuándo» (sin lista roja en videos «sin nombres»), `picto` (o `image`) y `theme`: `ink` por defecto, `crimson` para pérdidas o alertas, `teal` para crecimiento, `amber` o `paper` para variar si el día anterior usó el mismo. No repitas el mismo `theme` y `picto` dos días seguidos. Genera con `build.py thumb` + `render.js thumb` (JPG menor de 2 MB) y revisa cada una con Read reducida a 320 px de ancho: el texto principal debe leerse.
+Desde v12 cada tarjeta lleva `kind` con el distintivo del tipo (0b.9) y hay tres variantes horizontales (0b.3). En `scenes.json` → `thumb.h` y `thumb.v`: `text` de 2 a 4 palabras (vocabulario de la etapa real), `big` la cifra o fecha central (máximo 8 caracteres), `sub` «tema · desde cuándo» (sin lista roja en videos «sin nombres»), `picto` (o `image`) y `theme`: `ink` por defecto, `crimson` para pérdidas o alertas, `teal` para crecimiento, `amber` o `paper` para variar si el día anterior usó el mismo. No repitas el mismo `theme` y `picto` dos días seguidos. Genera con `build.py thumb` + `render.js thumb` (JPG menor de 2 MB) y revisa cada una con Read reducida a 320 px de ancho: el texto principal debe leerse.
 
 ## 7. Voz, render y verificación
 
@@ -366,7 +432,7 @@ El resumen de la sección 9 lo dice al inicio: qué se publicó así, por qué f
    - Visuales animados usados (tipos y cuántos) y la frase que se comparte.
    - **PROMOCIONABLE: sí / no** (y el motivo si es «no»), con el resultado del chequeo 4.6 b.
    - Duración y peso de cada video; resultado de `verify.py` (sincronía, sonoridad, cuadro 0).
-   - Tabla de las cinco publicaciones: red, herramienta, tipo, fecha y hora local, estado y plannerUrl o id de Buffer; qué red salió por el respaldo y por qué. Se pueden cancelar o editar antes de la hora en Metricool (YouTube) o Buffer (las otras tres).
+   - Tabla de todas las publicaciones (las cinco del video, el carrusel y, si hubo, las del segundo video de 0b.10): red, herramienta, tipo, fecha y hora local, estado y plannerUrl o id de Buffer; qué red salió por el respaldo y por qué. Se pueden cancelar o editar antes de la hora en Metricool (YouTube) o Buffer (las otras tres).
    - Si las publicaciones de Buffer de ayer salieron.
    - Créditos de ElevenLabs usados hoy y restantes, y para cuántos días completos alcanzan.
    - Temas vetados descartados, lo que no se pudo verificar, suposiciones, cualquier cambio al motor, y si alguna palabra suena rara a 1.25x (sin cambiar la velocidad).
