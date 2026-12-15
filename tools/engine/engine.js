@@ -88,12 +88,16 @@
     const lh = Lr.size * (opts.lh || 1.08); const align = opts.align || 'left';
     const col = opts.color || C.ink, emCol = opts.emColor || C.crimson;
     ctx.textBaseline = 'alphabetic';
+    let wi = 0;   // v11: opts.reveal(i) da la opacidad de la palabra i (titulares que entran palabra por palabra)
     Lr.lines.forEach((ln, i) => {
       let cx = align === 'center' ? x - Lr.widths[i] / 2 : x;
       const y = yTop + Lr.size * 0.86 + i * lh;
       for (const tk of ln) {
         font(tk.em ? (Lr.kind === 'serif' ? 'serifI' : 'sansB') : Lr.kind, Lr.size);
-        ctx.fillStyle = tk.em ? emCol : col; ctx.fillText(tk.t, cx, y); cx += tk.w;
+        ctx.fillStyle = tk.em ? emCol : col;
+        if (opts.reveal && !/^\s+$/.test(tk.t)) { const a = opts.reveal(wi++); if (a > 0) { ctx.save(); ctx.globalAlpha *= a; ctx.fillText(tk.t, cx, y + (1 - a) * Lr.size * 0.25); ctx.restore(); } }
+        else ctx.fillText(tk.t, cx, y);
+        cx += tk.w;
       }
     });
     return yTop + Lr.lines.length * lh;
@@ -323,8 +327,226 @@
     }
     if (el.label) alpha(p, () => { const lb = fitRich(el.label, 40, 26, r.w, 2, 'sansB', key); drawRich(lb, r.x + r.w / 2, r.y + rows * cell + 24, { align: 'center', color: C.sub }); });
   }
-  const DRAW = { bars: elBars, counter: elCounter, stat: elStat, timeline: elTimeline, boxes: elBoxes, list: elList, picto: elPicto, image: elImage, dots: elDots };
-  const DATA_TYPES = new Set(['bars', 'counter', 'stat', 'dots', 'timeline']);
+  // ---------- v11: trazos que se dibujan solos y visuales animados ----------
+  const backOut = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const STROKE = { ink: C.ink, crimson: C.crimson, teal: C.teal, amber: C.amber, grey: C.grey };
+  const TINT = { amber: '#F6D98A', crimson: '#F3D9DC', teal: '#D5ECEB', grey: '#E4E7EA', ref: '#E4E7EA', ink: '#E4E7EA' };
+  // polilínea que se dibuja de inicio a fin; los tramos completos llevan semilla fija (no tiemblan entre cuadros)
+  function polyOn(pts, p, key, opts) {
+    if (p <= 0 || pts.length < 2) return pts[0];
+    const o = Object.assign({ strokeWidth: 2.4 }, opts || {});
+    const lens = []; let total = 0;
+    for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); lens.push(d); total += d; }
+    let rem = total * clamp(p), last = pts[0];
+    for (let i = 1; i < pts.length && rem > 0; i++) {
+      const a = pts[i - 1], b = pts[i], d = lens[i - 1];
+      if (rem >= d - 0.01) { rc.line(a[0], a[1], b[0], b[1], R(key + 's' + i, o)); last = b; rem -= d; }
+      else { const f = rem / d; const e = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+        ctx.save(); ctx.strokeStyle = o.stroke || C.ink; ctx.lineWidth = o.strokeWidth; ctx.lineCap = 'round'; if (o.strokeLineDash) ctx.setLineDash(o.strokeLineDash);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(e[0], e[1]); ctx.stroke(); ctx.restore(); last = e; rem = 0; }
+    }
+    return last;
+  }
+  // rectángulo trazado a mano: primero el contorno (p 0-0.75), luego el relleno (0.75-1)
+  function rectOn(x, y, w, h, p, key, opts) {
+    if (p <= 0) return; const o = opts || {};
+    if (p < 0.75) { polyOn([[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], p / 0.75, key + 'r', { stroke: o.stroke || C.ink, strokeWidth: o.strokeWidth || 2.2 }); return; }
+    const fa = clamp((p - 0.75) / 0.25);
+    if (o.fill && fa < 1) { alpha(fa, () => rc.rectangle(x, y, w, h, R(key, Object.assign({}, o, { stroke: 'transparent' })))); rc.rectangle(x, y, w, h, R(key + 'b', { stroke: o.stroke || C.ink, strokeWidth: o.strokeWidth || 2.2 })); return; }
+    rc.rectangle(x, y, w, h, R(key, o));
+  }
+  function txt(s, kind, size, x, y, col, align, base) {
+    font(kind, size); ctx.fillStyle = col || C.ink; ctx.textAlign = align || 'left'; ctx.textBaseline = base || 'alphabetic'; ctx.fillText(s, x, y); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  }
+  function fitSize(s, kind, size, maxW, min) { let sz = size; font(kind, sz); while (ctx.measureText(s).width > maxW && sz > (min || 20)) font(kind, sz -= 2); return sz; }
+  // «sello»: el texto entra grande y se asienta con un rebote
+  function stamp(s, kind, size, x, y, p, col, align) { if (p <= 0) return; const k = 1 + 0.35 * (1 - backOut(p)); alpha(clamp(p * 2), () => { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); txt(s, kind, size, 0, 0, col, align || 'center', 'middle'); ctx.restore(); }); }
+  function niceTicks(a, b, n) { const span = b - a; const step0 = span / Math.max(1, n); const mag = Math.pow(10, Math.floor(Math.log10(step0))); const st = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0) || step0; const out = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) out.push(+v.toFixed(6)); return out; }
+  function fmtV(v, el) { return (el.prefix || '') + fmtNum(v, el.decimals != null ? el.decimals : (Math.abs(v) < 10 && v % 1 ? 2 : 0), el.thousands) + (el.unit || ''); }
+
+  // línea de datos que se dibuja sola, con ejes, referencias y etiqueta del último punto
+  function elLine(el, r, t, key) {
+    const pts = el.points || []; if (pts.length < 2) { issue('visual', `line necesita 2 puntos o más ${key}`); return; }
+    const ys = pts.map(p => p.y).concat((el.refs || []).map(q => q.y));
+    let lo = el.min != null ? el.min : Math.min(...ys), hi = el.max != null ? el.max : Math.max(...ys);
+    if (el.min == null || el.max == null) { const pad = (hi - lo || Math.abs(hi) || 1) * 0.18; if (el.min == null) lo -= pad; if (el.max == null) hi += pad; }
+    const sz = IS_V ? 34 : 28;
+    const ticks = el.ticks || niceTicks(lo, hi, 4);
+    font('sans', sz); const yLabW = Math.max(...ticks.map(v => ctx.measureText(fmtV(v, el)).width)) + 24;
+    const endW = IS_V ? 190 : 210;
+    const g = { x: r.x + yLabW, y: r.y + 60, w: r.w - yLabW - endW, h: r.h - 60 - 70 };
+    const X = i => g.x + g.w * i / (pts.length - 1), Y = v => g.y + g.h * (1 - (v - lo) / (hi - lo));
+    const a0 = el.at, pa = prog(t, a0, 0.45);
+    // ejes y rejilla
+    polyOn([[g.x, g.y], [g.x, g.y + g.h], [g.x + g.w, g.y + g.h]], pa, key + 'ax', { stroke: C.grey, strokeWidth: 2 });
+    alpha(pa, () => ticks.forEach((v, i) => { const y = Y(v); if (y < g.y - 2 || y > g.y + g.h + 2) return; ctx.save(); ctx.strokeStyle = 'rgba(138,143,152,0.28)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(g.x, y); ctx.lineTo(g.x + g.w, y); ctx.stroke(); ctx.restore(); txt(fmtV(v, el), 'sans', sz, g.x - 14, y, C.note, 'right', 'middle'); }));
+    const every = el.label_every || Math.max(1, Math.ceil(pts.length / (IS_V ? 4 : 6)));
+    alpha(pa, () => pts.forEach((p, i) => { if (p.x != null && ((i % every === 0 && pts.length - 1 - i >= every * 0.75) || i === pts.length - 1 || p.tick)) txt(String(p.x), 'sans', sz * 0.9, X(i), g.y + g.h + 40, C.note, 'center'); }));
+    // referencias (corrección, meta, etc.)
+    (el.refs || []).forEach((q, i) => {
+      const p = prog(t, q.at != null ? q.at : a0 + 0.3, 0.6); if (p <= 0) return; const y = Y(q.y); const col = STROKE[q.style] || C.grey;
+      polyOn([[g.x, y], [g.x + g.w, y]], p, key + 'ref' + i, { stroke: col, strokeWidth: 2.4, strokeLineDash: [14, 10] });
+      if (q.label) alpha(clamp((p - 0.5) * 2), () => { const ls = fitSize(q.label, 'sansB', sz, endW - 16, 18); txt(q.label, 'sansB', ls, g.x + g.w + 14, y, col, 'left', 'middle'); });
+    });
+    // serie
+    const ds = el.draw_at != null ? el.draw_at : a0 + 0.4; const dd = el.dur || 1.8;
+    const ps = clamp((t - ds) / dd); if (ps <= 0) return;
+    const col = STROKE[el.color || 'crimson'] || C.crimson;
+    const xy = pts.map((p, i) => [X(i), Y(p.y)]);
+    const last = polyOn(xy, ease(ps), key + 'ln', { stroke: col, strokeWidth: IS_V ? 5 : 4.5, roughness: 0.7 });
+    const reached = (pts.length - 1) * ease(ps);
+    pts.forEach((p, i) => { if (!p.label || i > reached + 0.001) return; const pp = clamp((reached - i) * 3 + (ps >= 1 ? 1 : 0)); alpha(pp, () => { rc.circle(xy[i][0], xy[i][1], 18, R(key + 'pt' + i, { fill: C.white, fillStyle: 'solid', stroke: col })); const ls = fitSize(p.label, 'sansB', sz, 260, 18); txt(p.label, 'sansB', ls, xy[i][0], p.below ? xy[i][1] + 56 : xy[i][1] - 26, C.ink, 'center'); }); });
+    if (last) rc.circle(last[0], last[1], IS_V ? 26 : 22, R(key + 'end', { fill: C.amber, fillStyle: 'solid', stroke: C.ink, strokeWidth: 2 }));
+    if (ps >= 1) { const lab = el.end_label != null ? el.end_label : fmtV(pts[pts.length - 1].y, el); const ep = clamp((t - ds - dd) / 0.35); const es = fitSize(lab, 'serifB', IS_V ? 64 : 58, endW - 14, 28); stamp(lab, 'serifB', es, xy[xy.length - 1][0] + 18 + es * 0.0, xy[xy.length - 1][1] - (IS_V ? 56 : 48), ep, col, 'left'); }
+  }
+
+  // casillas que aparecen una por una y reciben su cifra (días, meses, votos…)
+  function elCells(el, r, t, key) {
+    const its = el.items || []; const n = its.length; if (!n) return;
+    const cols = Math.min(n, el.cols || (IS_V ? 4 : 7)); const rows = Math.ceil(n / cols);
+    const gap = IS_V ? 22 : 24; const cw = (r.w - gap * (cols - 1)) / cols; const ch = Math.min(cw * (el.ratio || 0.78), (r.h - gap * (rows - 1)) / rows);
+    const oy = r.y + (r.h - (ch * rows + gap * (rows - 1))) / 2 * (el.top ? 0 : 1);
+    its.forEach((it, i) => {
+      const c = i % cols, rr = Math.floor(i / cols); const x = r.x + c * (cw + gap), y = oy + rr * (ch + gap);
+      const at = it.at != null ? it.at : el.at + i * (el.step || 0.25);
+      const p = prog(t, at, 0.4); if (p <= 0) return;
+      const neg = /^[−-]/.test(String(it.value || ''));
+      const style = it.style || (neg ? 'crimson' : el.style || 'grey');
+      const filled = it.value != null && t >= at + 0.35;
+      rectOn(x, y, cw, ch, p, key + 'c' + i, filled ? { fill: TINT[style] || TINT.grey, fillStyle: 'hachure', hachureGap: 10, fillWeight: 1.2, stroke: C.ink } : { stroke: C.ink });
+      if (it.label) alpha(clamp(p * 2), () => { const ls = fitSize(it.label, 'sansB', IS_V ? 30 : 26, cw - 16, 16); txt(it.label, 'sansB', ls, x + cw / 2, y + ls + 10, C.sub, 'center'); });
+      if (it.value != null) { const vs = fitSize(String(it.value), 'serifB', Math.min(ch * 0.42, IS_V ? 66 : 60), cw - 16, 20); stamp(String(it.value), 'serifB', vs, x + cw / 2, y + ch * (it.label ? 0.62 : 0.52), prog(t, at + 0.35, 0.35), neg ? C.crimson : (STROKE[it.color] || C.ink)); }
+    });
+  }
+
+  // balanza: dos platos con texto; el brazo se inclina con rebote en cada estado
+  function elSeesaw(el, r, t, key) {
+    const p0 = prog(t, el.at, 0.6); if (p0 <= 0) return;
+    let ang = 0, prev = 0, tAt = null; (el.states || (el.tilt != null ? [{ at: el.tilt_at != null ? el.tilt_at : el.at + 0.8, tilt: el.tilt }] : [])).forEach(s => { if (t >= s.at) { prev = ang; ang = s.tilt; tAt = s.at; } });
+    if (tAt != null) { const k = backOut(clamp((t - tAt) / 0.8)); ang = prev + (ang - prev) * k; }
+    const bh = clamp(r.h * 0.28, 70, IS_V ? 150 : 130), lab = IS_V ? 44 : 38;
+    const cx = r.x + r.w / 2, top = r.y + bh + lab + 24, base = Math.min(r.y + r.h - 8, top + Math.max(90, r.h * 0.4)); const L2 = r.w * 0.42;
+    wipe(p0, r.x, r.y, r.w, r.h, () => {
+      rc.path(`M${cx} ${top} L${cx - 70} ${base} L${cx + 70} ${base} Z`, R(key + 'f', { fill: '#E4E7EA', fillStyle: 'hachure' }));
+      rc.line(r.x + 20, base, r.x + r.w - 20, base, R(key + 'g', { stroke: C.grey }));
+      ctx.save(); ctx.translate(cx, top); ctx.rotate(ang * Math.PI / 180);
+      rc.line(-L2, 0, L2, 0, R(key + 'beam', { strokeWidth: 4 }));
+      [['left', -1], ['right', 1]].forEach(([side, sg]) => {
+        const it = el[side] || {}; const bw = Math.min(r.w * 0.4, IS_V ? 400 : 360);
+        ctx.save(); ctx.translate(sg * (L2 - bw / 2), 0); ctx.rotate(-ang * Math.PI / 180);   // el plato cuelga derecho
+        rc.line(-bw / 2 + 20, 0, -bw / 2 + 20, -bh * 0.05, R(key + side + 'h1'));
+        rc.rectangle(-bw / 2, -bh - 6, bw, bh, R(key + side, { fill: TINT[it.style || (sg < 0 ? 'amber' : 'grey')], fillStyle: 'solid' }));
+        const ts = fitSize(it.value || '', 'serifB', Math.min(IS_V ? 64 : 56, bh * 0.55), bw - 24, 24); if (it.value) txt(it.value, 'serifB', ts, 0, -bh * 0.48, it.style === 'crimson' ? C.crimson : C.ink, 'center', 'middle');
+        const ls = fitSize(it.label || '', 'sansB', IS_V ? 34 : 30, bw - 20, 16); if (it.label) txt(it.label, 'sansB', ls, 0, -bh - 30, C.sub, 'center');
+        ctx.restore();
+      });
+      ctx.restore();
+      rc.circle(cx, top, 20, R(key + 'pv', { fill: C.amber, fillStyle: 'solid' }));
+    });
+  }
+
+  // frascos que se llenan de monedas que caen
+  function elJars(el, r, t, key) {
+    const its = el.items || []; const n = its.length; if (!n) return;
+    const gap = IS_V ? 60 : 80; const jw = Math.min((r.w - gap * (n - 1)) / n, IS_V ? 300 : 280); const ox = r.x + (r.w - (jw * n + gap * (n - 1))) / 2;
+    const labH = IS_V ? 100 : 80; const jh = Math.min(r.h - labH - 40, jw * 1.35); const jy = r.y + (r.h - labH - jh);
+    const maxN = el.max || Math.max(...its.map(i => i.n || 0), 1); const coin = Math.min(jw * 0.62, 150); const ch = Math.min((jh - 30) / maxN, coin * 0.32);
+    its.forEach((it, i) => {
+      const x = ox + i * (jw + gap); const at = it.at != null ? it.at : el.at; const p = prog(t, at, 0.5); if (p <= 0) return;
+      polyOn([[x, jy], [x, jy + jh - 18], [x + 18, jy + jh], [x + jw - 18, jy + jh], [x + jw, jy + jh - 18], [x + jw, jy]], p, key + 'j' + i, { strokeWidth: 2.6 });
+      if (p >= 1) rc.line(x - 12, jy, x + jw + 12, jy, R(key + 'lip' + i, { strokeWidth: 3 }));
+      const st = it.style || 'amber';
+      for (let k = 0; k < (it.n || 0); k++) {
+        const tk = at + 0.45 + k * (el.step || 0.14); const q = clamp((t - tk) / 0.32); if (q <= 0) break;
+        const yEnd = jy + jh - 14 - ch * (k + 0.5); const y = r.y - 40 + (yEnd - r.y + 40) * q * q;
+        const cxx = x + jw / 2 + (k % 2 ? 6 : -6);
+        alpha(clamp(q * 3), () => rc.ellipse(cxx, y, coin, Math.max(14, ch * 1.6), R(key + 'k' + i + ':' + k + (q < 1 ? ':' + Math.round(y / 6) : ''), { fill: st === 'grey' ? '#D8DCE0' : st === 'crimson' ? '#E9B8BF' : C.amberFill, fillStyle: 'solid', strokeWidth: 1.8 })));
+      }
+      alpha(p, () => { const ls = fitSize(it.label || '', 'sansB', IS_V ? 40 : 34, jw + gap - 10, 18); txt(it.label || '', 'sansB', ls, x + jw / 2, jy + jh + 50, C.sub, 'center'); });
+      if (it.value) { const vp = prog(t, at + 0.45 + (it.n || 0) * (el.step || 0.14), 0.35); const vs = fitSize(it.value, 'serifB', IS_V ? 64 : 56, jw + gap - 10, 24); stamp(it.value, 'serifB', vs, x + jw / 2, jy - 46, vp, st === 'crimson' ? C.crimson : C.ink); }
+    });
+  }
+
+  // medidor de media luna con aguja que gira (rebote al final)
+  function elGauge(el, r, t, key) {
+    const p0 = prog(t, el.at, 0.6); if (p0 <= 0) return;
+    const below = (el.display ? (IS_V ? 150 : 130) : 50) + (el.label ? (IS_V ? 56 : 48) : 0);
+    const rad = Math.max(80, Math.min(r.w / 2 - 20, r.h - 20 - below)); const cx = r.x + r.w / 2, cy = r.y + 20 + rad;
+    const arc = []; for (let k = 0; k <= 36; k++) { const a = Math.PI + Math.PI * k / 36; arc.push([cx + rad * Math.cos(a), cy + rad * Math.sin(a)]); }
+    polyOn(arc, p0, key + 'arc', { strokeWidth: 4 });
+    (el.zones || []).forEach((z, i) => alpha(p0, () => { ctx.save(); ctx.strokeStyle = STROKE[z.style] || C.amber; ctx.globalAlpha *= 0.55; ctx.lineWidth = 26; ctx.beginPath(); ctx.arc(cx, cy, rad - 22, Math.PI + Math.PI * z.from, Math.PI + Math.PI * z.to); ctx.stroke(); ctx.restore(); }));
+    alpha(p0, () => { for (let k = 0; k <= 10; k++) { const a = Math.PI + Math.PI * k / 10; const r1 = rad - (k % 5 ? 14 : 30); ctx.save(); ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a)); ctx.lineTo(cx + rad * Math.cos(a), cy + rad * Math.sin(a)); ctx.stroke(); ctx.restore(); }
+      if (el.min_label) txt(el.min_label, 'sansB', IS_V ? 32 : 28, cx - rad, cy + 44, C.note, 'center'); if (el.max_label) txt(el.max_label, 'sansB', IS_V ? 32 : 28, cx + rad, cy + 44, C.note, 'center'); });
+    const ta = el.needle_at != null ? el.needle_at : el.at + 0.5; const k = backOut(clamp((t - ta) / 0.9));
+    const v = (el.from || 0) + ((el.value || 0) - (el.from || 0)) * (t < ta ? 0 : k); const a = Math.PI + Math.PI * clamp(v, -0.05, 1.05);
+    if (p0 >= 1) { rc.line(cx, cy, cx + (rad - 40) * Math.cos(a), cy + (rad - 40) * Math.sin(a), R(key + 'nd' + Math.round(a * 40), { stroke: C.crimson, strokeWidth: 6, roughness: 0.4 })); rc.circle(cx, cy, 30, R(key + 'hub', { fill: C.ink, fillStyle: 'solid' })); }
+    if (el.display) stamp(el.display, 'serifB', IS_V ? 76 : 66, cx, cy + (IS_V ? 92 : 80), prog(t, ta + 0.6, 0.35), C.crimson);
+    if (el.label) alpha(p0, () => { const ls = fitSize(el.label, 'sansB', IS_V ? 36 : 30, r.w, 18); txt(el.label, 'sansB', ls, cx, cy + (el.display ? (IS_V ? 176 : 150) : 84), C.sub, 'center'); });
+  }
+
+  // «de cada 100»: un bloque que se parte en pedazos proporcionales, uno por uno
+  function elSplit(el, r, t, key) {
+    const its = el.items || []; if (!its.length) return; const total = el.total || its.reduce((a, b) => a + b.value, 0);
+    const box = { x: r.x, y: r.y, w: r.w, h: r.h };
+    const tiles = []; let rest = { ...box }; let remain = total; let vert = box.w < box.h;
+    its.forEach((it, i) => { const f = i === its.length - 1 ? 1 : it.value / remain; let tile;
+      if (vert) { const h = rest.h * f; tile = { x: rest.x, y: rest.y, w: rest.w, h }; rest = { x: rest.x, y: rest.y + h, w: rest.w, h: rest.h - h }; }
+      else { const w = rest.w * f; tile = { x: rest.x, y: rest.y, w, h: rest.h }; rest = { x: rest.x + w, y: rest.y, w: rest.w - w, h: rest.h }; }
+      remain -= it.value; tiles.push(tile); if (el.alternate !== false) vert = !vert; });
+    const p0 = prog(t, el.at, 0.5); rectOn(box.x, box.y, box.w, box.h, p0, key + 'all', { stroke: C.ink, strokeWidth: 2.6 });
+    its.forEach((it, i) => {
+      const tl = tiles[i]; const at = it.at != null ? it.at : el.at + 0.5 + i * 0.5; const p = prog(t, at, 0.45); if (p <= 0) return;
+      const st = it.style || ['amber', 'teal', 'crimson', 'grey', 'ref'][i % 5];
+      rectOn(tl.x + 4, tl.y + 4, tl.w - 8, tl.h - 8, p, key + 't' + i, { fill: st === 'ref' ? '#16181D' : (st === 'grey' ? '#C9CDD2' : (STROKE[st] || C.amber)), fillStyle: 'hachure', hachureGap: st === 'amber' ? 9 : 11, fillWeight: 1.1, stroke: C.ink, strokeWidth: 2 });
+      const v = (el.prefix || '') + fmtNum(it.value, it.decimals || 0) + (el.unit || '');
+      const vs = fitSize(v, 'serifB', Math.min(tl.h * 0.42, IS_V ? 92 : 84), tl.w - 20, 18);
+      alpha(clamp((p - 0.5) * 2), () => { ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.85)'; font('serifB', vs); const w = ctx.measureText(v).width + 20; ctx.fillRect(tl.x + tl.w / 2 - w / 2, tl.y + tl.h / 2 - vs * 0.72, w, vs * (it.label && tl.h > vs * 2.4 ? 1.95 : 1.2)); ctx.restore(); });
+      stamp(v, 'serifB', vs, tl.x + tl.w / 2, tl.y + tl.h / 2 - (it.label && tl.h > vs * 2.4 ? vs * 0.15 : 0), prog(t, at + 0.25, 0.35), C.ink);
+      if (it.label && tl.h > vs * 2.4) alpha(clamp((p - 0.6) * 2.5), () => { const ls = fitSize(it.label, 'sansB', IS_V ? 30 : 26, tl.w - 24, 14); txt(it.label, 'sansB', ls, tl.x + tl.w / 2, tl.y + tl.h / 2 + vs * 0.72, C.sub, 'center'); });
+    });
+  }
+
+  // lista para palomear: casillas vacías y la paloma se traza cuando la voz lo dice
+  function elChecklist(el, r, t, key) {
+    const its = el.items || []; const n = its.length; if (!n) return; const sz = IS_V ? 58 : 46; const step = Math.min(r.h / n, sz * 3.1); const bs = sz * 1.15;
+    const oy = r.y + (r.h - step * n) / 2 + step * 0.1;
+    its.forEach((it, i) => {
+      const y = oy + i * step; const p = prog(t, el.at + i * 0.12, 0.4); if (p <= 0) return;
+      rectOn(r.x, y, bs, bs, p, key + 'b' + i, { stroke: C.ink, strokeWidth: 2.6 });
+      const at = it.at != null ? it.at : el.at + 0.6 + i;
+      const pc = prog(t, at, 0.35); if (pc > 0) polyOn([[r.x + bs * 0.18, y + bs * 0.5], [r.x + bs * 0.42, y + bs * 0.8], [r.x + bs * 1.05, y - bs * 0.15]], pc, key + 'k' + i, { stroke: C.crimson, strokeWidth: 7, roughness: 0.6 });
+      const tx = fitRich(typeof it === 'object' ? it.text : it, sz, 30, r.w - bs - 40, 2, 'serif', key);
+      alpha(clamp(pc * 2 + (el.show_all ? 1 : 0)), () => drawRich(tx, r.x + bs + 36, y + bs / 2 - tx.lines.length * tx.size * 0.56, { lh: 1.05, color: C.ink }));
+      if (it.sub) alpha(pc, () => { const sl = wrapPlain(it.sub, 'sansB', IS_V ? 34 : 28, r.w - bs - 40); drawRich(sl, r.x + bs + 36, y + bs / 2 + tx.lines.length * tx.size * 0.56 + 4, { color: C.sub, lh: 1.1 }); });
+    });
+  }
+
+  // cifra que cambia: «antes» se tacha, flecha y «ahora» cuenta hasta su valor; chip con la diferencia
+  function elDelta(el, r, t, key) {
+    const p0 = prog(t, el.at, 0.45); if (p0 <= 0) return;
+    const dec = el.decimals != null ? el.decimals : 2; const f = v => (el.prefix || '') + fmtNum(v, dec) + (el.suffix || '');
+    const ta = el.to_at != null ? el.to_at : el.at + 1.2; const q = ease(clamp((t - ta) / 0.8));
+    const cx = r.x + r.w / 2; const big = IS_V ? 170 : 150;
+    const y1 = r.y + r.h * 0.16, y2 = r.y + r.h * 0.70;
+    // antes
+    const s1 = fitSize(f(el.from), 'serifB', t < ta ? big : big * 0.62, r.w, 40);
+    const yA = t < ta ? r.y + r.h * 0.42 : y1 + (r.y + r.h * 0.42 - y1) * (1 - q);
+    alpha(p0, () => txt(f(el.from), 'serifB', s1 + (big - s1) * (1 - q) * (t < ta ? 0 : 1), cx, yA, t < ta ? C.ink : C.grey, 'center', 'middle'));
+    if (el.from_label) alpha(p0 * (1 - q * 0.3), () => txt(el.from_label, 'sansB', IS_V ? 36 : 30, cx, yA + (t < ta ? big * 0.62 : big * (0.62 - 0.12 * q)), C.note, 'center', 'middle'));
+    if (t < ta) return;
+    font('serifB', s1); const w1 = ctx.measureText(f(el.from)).width;
+    polyOn([[cx - w1 / 2 - 10, y1 + 4], [cx + w1 / 2 + 10, y1 - 4]], clamp((t - ta - 0.6) / 0.3), key + 'strike', { stroke: C.crimson, strokeWidth: 5 });
+    arrow(cx, y1 + big * 0.82, cx, y2 - big * 0.6, key + 'ar', clamp((t - ta - 0.2) / 0.4));
+    const v = el.from + (el.to - el.from) * q; const col = el.good ? C.teal : C.crimson;
+    alpha(clamp((t - ta) / 0.3), () => { const s2 = fitSize(f(el.to), 'serifB', big, r.w, 40); txt(f(v), 'serifB', s2, cx, y2, col, 'center', 'middle'); });
+    if (el.to_label) alpha(q, () => txt(el.to_label, 'sansB', IS_V ? 36 : 30, cx, y2 + big * 0.62, C.note, 'center', 'middle'));
+    const d = el.to - el.from; const dl = el.delta_label || ((d >= 0 ? '+' : '−') + (el.prefix || '') + fmtNum(Math.abs(d), dec) + (el.suffix || ''));
+    const cp = prog(t, ta + 0.9, 0.35); if (cp > 0) { const k = backOut(cp); ctx.save(); ctx.translate(cx + r.w * 0.3, y2 - big * 0.6); ctx.rotate(-0.08); ctx.scale(k, k); const cs = IS_V ? 44 : 38; font('sansB', cs); const w = ctx.measureText(dl).width + cs; rc.rectangle(-w / 2, -cs * 0.8, w, cs * 1.6, R(key + 'chip', { fill: el.good ? '#D5ECEB' : C.amber, fillStyle: 'solid' })); txt(dl, 'sansB', cs, 0, 2, C.ink, 'center', 'middle'); ctx.restore(); }
+  }
+
+  const DRAW = { bars: elBars, counter: elCounter, stat: elStat, timeline: elTimeline, boxes: elBoxes, list: elList, picto: elPicto, image: elImage, dots: elDots,
+    line: elLine, cells: elCells, seesaw: elSeesaw, jars: elJars, gauge: elGauge, split: elSplit, checklist: elChecklist, delta: elDelta };
+  const DATA_TYPES = new Set(['bars', 'counter', 'stat', 'dots', 'timeline', 'line', 'cells', 'split', 'delta']);
   const WIDE_TYPES = new Set(['timeline', 'list']);
 
   // ---------- escenas ----------
@@ -332,8 +554,10 @@
   function headlineAt(s, t) {
     let txt = IS_V && s.headline_v ? s.headline_v : s.headline; (s.headline_states || []).forEach(st => { if (t >= st.at) txt = (IS_V && st.text_v) ? st.text_v : st.text; }); return txt;
   }
+  function headlineSince(s, t) { let t0 = s.start; (s.headline_states || []).forEach(st => { if (t >= st.at) t0 = st.at; }); return t0; }
+  const visList = s => (Array.isArray(s.visual) ? s.visual : (s.visual ? [s.visual] : []));
   function visRect(s) {
-    const v = s.visual || {}; const wide = !IS_V && (v.wide === true || (v.wide !== false && (WIDE_TYPES.has(v.type) || (v.type === 'boxes' && v.mode === 'flow')) && !s.compact));
+    const v = visList(s)[0] || {}; const wide = !IS_V && (v.wide === true || (v.wide !== false && (WIDE_TYPES.has(v.type) || (v.type === 'boxes' && v.mode === 'flow')) && !s.compact));
     if (IS_V) { const r = Object.assign({}, L.vis); if (s._headBottom) { const top = s._headBottom + (s.chip ? 150 : 80); const bottom = r.y + r.h; r.y = Math.min(Math.max(top, 470), 760); r.h = bottom - r.y; } return r; }
     if (wide) { const r = Object.assign({}, L.wide); if (s._headBottom) { const top = Math.max(r.y, s._headBottom + (s.chip ? 110 : 50)); r.h -= (top - r.y); r.y = top; } return r; }
     return L.vis;
@@ -343,11 +567,24 @@
     const htxt = headlineAt(s, t);
     const hw = (!IS_V && !(visRect(s) === L.vis)) ? 1700 : L.headW;
     const hl = fitRich(htxt, L.headSize, L.headMin, hw, L.headLines, 'serif', `escena ${s.pid}`);
-    let y = drawRich(hl, L.mx, L.headTop);
+    const h0 = headlineSince(s, t) + (headlineSince(s, t) === s.start ? FADE_OUT : 0);
+    let y = drawRich(hl, L.mx, L.headTop, P.animated === false ? {} : { reveal: k => ease(clamp((t - h0 - k * 0.07) / 0.22)) });
     s._headBottom = y;
-    if (s.chip) { const cp = prog(t, s.chip_at ?? s.start, 0.3); alpha(cp, () => chip(s.chip, L.mx, y + 20, IS_V ? 40 : 34)); }
-    // visual principal
-    const v = s.visual; if (v) { const r = visRect(s); const fn = DRAW[v.type]; if (fn) fn(v, r, t, `${s.pid}:${i}`); else issue('visual', `Tipo de visual desconocido «${v.type}» en ${s.pid}`); }
+    if (s.chip) { const cp = prog(t, s.chip_at ?? s.start, 0.3); alpha(cp, () => { const k = backOut(cp); ctx.save(); ctx.translate(L.mx, y + 20); ctx.scale(k, k); chip(s.chip, 0, 0, IS_V ? 40 : 34); ctx.restore(); }); }
+    // visuales: uno o varios (capas que se suman a lo largo de la escena); cámara que se acerca poco a poco
+    const vs = visList(s);
+    if (vs.length) {
+      const r0 = visRect(s); const end = i + 1 < SC.length ? SC[i + 1].start : closeStart;
+      const z = P.animated === false ? 1 : 1 + 0.03 * ease(clamp((t - s.start) / Math.max(4, end - s.start)));
+      ctx.save(); ctx.translate(r0.x + r0.w / 2, r0.y + r0.h / 2); ctx.scale(z, z); ctx.translate(-(r0.x + r0.w / 2), -(r0.y + r0.h / 2));
+      let acc = 0; const n = vs.length;
+      vs.forEach((v, j) => {
+        const a = v.area || [acc, acc + 1 / n]; acc = a[1];
+        const r = IS_V || n === 1 || v.area ? { x: r0.x, y: r0.y + r0.h * a[0], w: r0.w, h: r0.h * (a[1] - a[0]) - (n > 1 ? 16 : 0) } : r0;
+        const fn = DRAW[v.type]; if (fn) fn(v, r, t, `${s.pid}:${i}:${j}`); else issue('visual', `Tipo de visual desconocido «${v.type}» en ${s.pid}`);
+      });
+      ctx.restore();
+    }
     // nota de fuente
     if (s.note) { const nl = wrapPlain(s.note, 'sans', L.noteSize, L.noteW); if (nl.lines.length > 2) issue('overflow', `Nota de fuente de más de 2 líneas en ${s.pid}`); drawRich(nl, L.mx, L.noteY - (IS_V ? 0 : (nl.lines.length - 1) * L.noteSize * 1.2), { color: C.note, lh: 1.2 }); }
   }
@@ -492,11 +729,12 @@
     const out = { format: FMT, issues: [], gaps: [], scenes: SC.length };
     const thr = IS_V ? 4.5 : 5.5;   // v10: cambio visual cada 2-4 s
     SC.forEach(s => {
-      if (!s.visual) out.issues.push({ k: 'empty', msg: `La escena ${s.pid} («${s.headline}») no tiene visual: cada escena necesita uno` });
-      if (s.visual && DATA_TYPES.has(s.visual.type) && !s.note) out.issues.push({ k: 'note', msg: `La escena ${s.pid} tiene datos y no tiene nota de fuente` });
+      if (!visList(s).length) out.issues.push({ k: 'empty', msg: `La escena ${s.pid} («${s.headline}») no tiene visual: cada escena necesita uno` });
+      if (visList(s).some(v => DATA_TYPES.has(v.type)) && !s.note) out.issues.push({ k: 'note', msg: `La escena ${s.pid} tiene datos y no tiene nota de fuente` });
     });
     // cambios visuales
-    const ev = [coverEnd, closeStart]; SC.forEach(s => { ev.push(s.start); (s.headline_states || []).forEach(h => ev.push(h.at)); const v = s.visual || {}; [v.at].concat((v.values || v.items || v.points || []).map(x => x && x.at)).forEach(a => a != null && ev.push(a)); (v.items || []).forEach(it => (it && it.lines || []).forEach(ln => ln && typeof ln === 'object' && ln.at != null && ev.push(ln.at))); if (s.chip_at != null) ev.push(s.chip_at); });
+    const ev = [coverEnd, closeStart]; SC.forEach(s => { ev.push(s.start); (s.headline_states || []).forEach(h => ev.push(h.at)); visList(s).forEach(v => { if (v.type === 'line') ev.push((v.draw_at != null ? v.draw_at : v.at + 0.4) + (v.dur || 1.8)); if (v.type === 'delta') ev.push((v.to_at != null ? v.to_at : v.at + 1.2) + 0.9); if (v.type === 'jars') (v.items || []).forEach(it => ev.push((it.at != null ? it.at : v.at) + 0.45 + (it.n || 0) * (v.step || 0.14)));
+      [v.at, v.to_at, v.needle_at, v.draw_at].concat((v.values || v.items || v.points || v.refs || []).map(x => x && x.at), (v.states || []).map(x => x.at)).forEach(a => a != null && ev.push(a)); (v.items || []).forEach(it => (it && it.lines || []).forEach(ln => ln && typeof ln === 'object' && ln.at != null && ev.push(ln.at))); }); if (s.chip_at != null) ev.push(s.chip_at); });
     const evs = [...new Set(ev.filter(x => x != null).map(x => +x.toFixed(2)))].sort((a, b) => a - b);
     for (let i = 1; i < evs.length; i++) { const g = evs[i] - evs[i - 1]; if (g > thr && evs[i - 1] >= coverEnd && evs[i] <= closeStart) out.gaps.push({ from: evs[i - 1], to: evs[i], gap: +g.toFixed(2) }); }
     // pintar el último cuadro de cada escena y el primero, para detectar desbordes

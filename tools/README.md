@@ -49,6 +49,31 @@ Tiempos medidos (4 CPU): un vertical de 2:15 se renderiza en 1 minuto con `--job
 - **Líneas de caja con ancla propia:** en `boxes`, `lines` acepta `{"text": "…", "at": "frase"}`.
 - Ejemplo completo: `tools/examples/salario-minimo-v10/`.
 
+## Novedades v11 · animado (14 dic 2026)
+
+Más movimiento, al estilo de las cuentas que explican finanzas con dibujos que se arman frente al espectador:
+
+- **Titulares palabra por palabra:** cada titular (y cada `headline_states`) entra palabra por palabra en ~0.3 s.
+  El chip entra con un pequeño rebote. `"animated": false` en el proyecto lo apaga.
+- **Cámara lenta:** los visuales se acercan 3 % a lo largo de la escena, para que nada se quede quieto.
+- **Varias capas por escena:** `visual` puede ser una lista. Cada capa lleva su `at` y, si se quiere, `area: [desde, hasta]`
+  (fracción de alto del área visual, p. ej. `[0, 0.46]` y `[0.5, 1]`). Sin `area`, se reparten en partes iguales.
+- **Trazos que se dibujan solos:** contornos, ejes, líneas y palomas se trazan de inicio a fin; las cifras entran como «sello».
+- **Tipos nuevos de `visual`:**
+  - `line`: `{points: [{x, y, label?, below?}], min, max, ticks, prefix, unit, decimals, refs: [{y, label, style, at}], draw_at, dur, end_label, color}`
+    gráfica con ejes; la serie se dibuja en `dur` s (1.8 por defecto) desde `draw_at`; el último punto lleva su cifra.
+  - `cells`: `{items: [{label, value, style, at}], cols, step, ratio}` casillas que aparecen una por una y reciben su cifra
+    (valores con «−» en carmesí). Sirve para días seguidos, meses, votos o una fecha clave.
+  - `seesaw`: `{left: {label, value, style}, right: {…}, states: [{at, tilt}]}` balanza; `tilt` en grados (negativo = baja la izquierda), con rebote.
+  - `jars`: `{items: [{label, n, value, style, at}], max, step}` frascos que se llenan de monedas que caen.
+  - `gauge`: `{value 0-1, from, needle_at, display, label, min_label, max_label, zones: [{from, to, style}]}` medidor con aguja.
+  - `split`: `{total, prefix, unit, items: [{label, value, style, at}]}` «de cada 100»: un bloque que se parte en pedazos proporcionales.
+  - `checklist`: `{items: [{text, sub?, at}]}` casillas vacías; la paloma se traza cuando la voz lo dice.
+  - `delta`: `{from, to, decimals, prefix, suffix, from_label, to_label, to_at, good, delta_label}` la cifra de antes se
+    tacha, baja una flecha y la nueva cuenta hasta su valor (carmesí, o verde azulado con `good`), con chip de diferencia.
+- `verify` cuenta como cambio visual el dibujo de una línea, la caída de monedas y el conteo de `delta`.
+- Ejemplo completo: `tools/examples/fed-peso-v11/` (la voz del video del 11 dic con escenas nuevas).
+
 ## script_src.txt
 
 ```

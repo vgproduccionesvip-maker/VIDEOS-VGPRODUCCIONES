@@ -1,0 +1,414 @@
+{
+ "cover": {
+  "hook": true,
+  "title": "El dólar, *más caro*",
+  "line": "Tasa en Estados Unidos · subió el 9 dic 2026"
+ },
+ "thumb": {
+  "v": {
+   "text": "El dólar, *más caro*",
+   "big": "$19.87",
+   "sub": "Tasa en Estados Unidos al alza · 9 dic 2026",
+   "theme": "crimson"
+  },
+  "h": {
+   "text": "El dólar, *más caro*",
+   "big": "$19.87",
+   "sub": "Tasa en Estados Unidos al alza · 9 dic 2026",
+   "picto": "bill",
+   "theme": "crimson"
+  }
+ },
+ "close": {
+  "line": "No fue por México: se achicó el *premio* que sostenía al peso.",
+  "sources": "Fuentes: Reserva Federal, comunicado (9 dic 2026); Banco de México, FIX, tasa objetivo y calendario 2026 (consultados el 11 dic 2026); Encuesta Citi vía El Financiero (7 dic 2026); Expansión (9 y 10 dic 2026).",
+  "disclaimer": true
+ },
+ "scenes": [
+  {
+   "pid": "p01",
+   "headline": "El dólar, *más caro*",
+   "headline_states": [
+    {
+     "at": "pero no fue",
+     "text": "No fue por *México*"
+    },
+    {
+     "at": "se achico",
+     "text": "Se achicó una *ventaja*"
+    },
+    {
+     "at": "al final",
+     "text": "Al final: *3 cosas*"
+    }
+   ],
+   "chip": "Al final: 3 cosas",
+   "chip_at": "al final",
+   "note": "Tipo de cambio FIX. Banco de México (9 y 10 dic 2026).",
+   "visual": {
+    "type": "delta",
+    "at": "^",
+    "from": 19.76,
+    "to": 19.87,
+    "prefix": "$",
+    "from_label": "pesos por dólar · 9 dic",
+    "to_label": "10 dic",
+    "to_at": "pero no fue"
+   }
+  },
+  {
+   "pid": "p03",
+   "headline": "La *Reserva Federal*",
+   "headline_states": [
+    {
+     "at": "este miercoles",
+     "text": "Subió *un cuarto de punto*"
+    },
+    {
+     "at": "asi quedo",
+     "text": "Más cerca de *México*"
+    }
+   ],
+   "chip": "9 dic · votación 12 a 0",
+   "chip_at": "este miercoles",
+   "note": "Reserva Federal, comunicado del 9 dic 2026. Banco de México, tasa objetivo (11 dic 2026).",
+   "visual": {
+    "type": "bars",
+    "at": "es el banco central",
+    "values": [
+     {
+      "label": "Estados Unidos",
+      "value": 4.25,
+      "display": "4.00–4.25 %",
+      "style": "crimson",
+      "at": "a entre cuatro"
+     },
+     {
+      "label": "México",
+      "value": 6.25,
+      "display": "6.25 %",
+      "style": "amber",
+      "at": "del banco de mexico"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p06",
+   "headline": "Aquí está el *truco*",
+   "headline_states": [
+    {
+     "at": "funciona como",
+     "text": "La diferencia es un *premio*"
+    },
+    {
+     "at": "ese premio atrae",
+     "text": "El premio *sostiene* al peso"
+    }
+   ],
+   "note": "Intereses de un año por cada 100 ahorrados, con las tasas de referencia. Ilustrativo.",
+   "visual": {
+    "type": "jars",
+    "at": "funciona como",
+    "max": 7,
+    "items": [
+     {
+      "label": "En pesos",
+      "n": 6,
+      "value": "6.25 %",
+      "style": "amber",
+      "at": "en pesos"
+     },
+     {
+      "label": "En dólares",
+      "n": 4,
+      "value": "4.25 %",
+      "style": "grey",
+      "at": "que en dolares"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p07",
+   "headline": "El premio se *achicó*",
+   "headline_states": [
+    {
+     "at": "y el peso perdio",
+     "text": "El peso perdió *terreno*"
+    }
+   ],
+   "note": "Tipo de cambio FIX, pesos por dólar, 13 nov a 10 dic 2026. Banco de México.",
+   "visual": [
+    {
+     "type": "seesaw",
+     "at": "^",
+     "area": [
+      0,
+      0.46
+     ],
+     "left": {
+      "label": "México",
+      "value": "6.25 %",
+      "style": "amber"
+     },
+     "right": {
+      "label": "Estados Unidos",
+      "value": "4.25 %",
+      "style": "grey"
+     },
+     "states": [
+      {
+       "at": "^",
+       "tilt": -9
+      },
+      {
+       "at": "se achico",
+       "tilt": -4
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "at": "y el peso perdio",
+     "area": [
+      0.5,
+      1
+     ],
+     "points": [
+      {
+       "x": "13 nov",
+       "y": 18.5525
+      },
+      {
+       "x": "17 nov",
+       "y": 18.4677
+      },
+      {
+       "x": "18 nov",
+       "y": 18.6723
+      },
+      {
+       "x": "19 nov",
+       "y": 19.027
+      },
+      {
+       "x": "20 nov",
+       "y": 19.0228
+      },
+      {
+       "x": "23 nov",
+       "y": 19.1648
+      },
+      {
+       "x": "24 nov",
+       "y": 19.3668
+      },
+      {
+       "x": "25 nov",
+       "y": 19.704
+      },
+      {
+       "x": "26 nov",
+       "y": 19.7203
+      },
+      {
+       "x": "27 nov",
+       "y": 19.6598
+      },
+      {
+       "x": "30 nov",
+       "y": 19.7268
+      },
+      {
+       "x": "1 dic",
+       "y": 19.6533
+      },
+      {
+       "x": "2 dic",
+       "y": 19.6127
+      },
+      {
+       "x": "3 dic",
+       "y": 19.6772
+      },
+      {
+       "x": "4 dic",
+       "y": 19.7427
+      },
+      {
+       "x": "7 dic",
+       "y": 19.8195
+      },
+      {
+       "x": "8 dic",
+       "y": 19.9158
+      },
+      {
+       "x": "9 dic",
+       "y": 19.759,
+       "label": "9 dic",
+       "below": true
+      },
+      {
+       "x": "10 dic",
+       "y": 19.8703
+      }
+     ],
+     "prefix": "$",
+     "decimals": 2,
+     "min": 18.4,
+     "max": 20.0,
+     "ticks": [
+      18.5,
+      19.0,
+      19.5,
+      20.0
+     ],
+     "draw_at": "el tipo de cambio",
+     "dur": 3.2,
+     "end_label": "$19.87"
+    }
+   ]
+  },
+  {
+   "pid": "p08",
+   "headline": "500 dólares para un *viaje*",
+   "chip": "Ejemplo simplificado",
+   "chip_at": "^",
+   "note": "500 × FIX de cada día, redondeado. Ilustrativo.",
+   "visual": {
+    "type": "delta",
+    "at": "quinientos",
+    "from": 9880,
+    "to": 9935,
+    "decimals": 0,
+    "prefix": "$",
+    "from_label": "miércoles",
+    "to_label": "jueves",
+    "to_at": "el jueves",
+    "delta_label": "+$55"
+   },
+   "headline_states": [
+    {
+     "at": "costaban",
+     "text": "Miércoles: *$9,880*"
+    },
+    {
+     "at": "el jueves",
+     "text": "Jueves: *55 pesos más*"
+    }
+   ]
+  },
+  {
+   "pid": "p12",
+   "headline": "Ojo: no a *todos*",
+   "headline_states": [
+    {
+     "at": "a quien recibe",
+     "text": "Si *recibes* dólares"
+    }
+   ],
+   "note": "Mismo ejemplo: 500 dólares de remesa. Ilustrativo.",
+   "visual": {
+    "type": "delta",
+    "at": "a quien recibe",
+    "from": 9880,
+    "to": 9935,
+    "decimals": 0,
+    "prefix": "$",
+    "good": true,
+    "from_label": "500 dólares de remesa",
+    "to_label": "hoy rinden más pesos",
+    "to_at": "como las familias",
+    "delta_label": "+$55"
+   }
+  },
+  {
+   "pid": "p13",
+   "headline": "Si *compras* en dólares",
+   "headline_states": [
+    {
+     "at": "lo que no se sabe",
+     "text": "Lo que *no se sabe*"
+    }
+   ],
+   "note": "Banco de México, calendario 2026. Encuesta Citi (7 dic 2026), antes del alza de la Reserva Federal.",
+   "visual": [
+    {
+     "type": "cells",
+     "at": "lo que no se sabe",
+     "area": [
+      0,
+      0.36
+     ],
+     "cols": 1,
+     "ratio": 0.32,
+     "items": [
+      {
+       "label": "Decide el Banco de México",
+       "value": "17 de diciembre",
+       "style": "amber",
+       "at": "decide su tasa"
+      }
+     ]
+    },
+    {
+     "type": "gauge",
+     "at": "antes del alza",
+     "area": [
+      0.4,
+      1
+     ],
+     "value": 0.5,
+     "needle_at": "esperaban",
+     "min_label": "Baja",
+     "max_label": "Sube",
+     "display": "Igual",
+     "label": "Lo que esperaban los analistas",
+     "zones": [
+      {
+       "from": 0,
+       "to": 0.4,
+       "style": "teal"
+      },
+      {
+       "from": 0.6,
+       "to": 1,
+       "style": "crimson"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pid": "p14",
+   "headline": "Revisa *3 cosas*",
+   "headline_states": [
+    {
+     "at": "tu compras",
+     "text": "¿Tú compras en *dólares*?"
+    }
+   ],
+   "visual": {
+    "type": "checklist",
+    "at": "revisa tres",
+    "items": [
+     {
+      "text": "Cuánto es en *pesos* el día que pagas",
+      "at": "cuanto es en pesos"
+     },
+     {
+      "text": "Si tu tarjeta cobra *comisión*",
+      "at": "si tu tarjeta"
+     },
+     {
+      "text": "Cuánto subió tu *pago*",
+      "sub": "si debes en dólares",
+      "at": "si debes"
+     }
+    ]
+   }
+  }
+ ]
+}
