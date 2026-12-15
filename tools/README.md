@@ -89,6 +89,10 @@ Más movimiento, al estilo de las cuentas que explican finanzas con dibujos que 
   meta 150-240 s, tope 300, piso 90.
 - **Variantes de miniatura:** `scenes.json` → `"thumb_alt": [{"h": {...}, "v": {...}}, {...}]`; `build.py thumb … --variant 2`
   (o 3) usa esas tarjetas; `--variant 1` (por omisión) usa `thumb`.
+- **Distintivo por tipo:** cada tarjeta de `thumb`/`thumb_alt` acepta `"kind": "noticia" | "explicador" | "empresa" | "historia"`.
+  El motor pone el sello (LA NOTICIA, EXPLICADO, HISTORIA DE EMPRESA, HISTORIA DEL DINERO), el tema por omisión (`ink`, `teal`,
+  `paper`, `sepia`) y, en las historias, un marco de archivo. `"badge"` cambia el texto del sello (máx. ~22 caracteres).
+  Como la portada «golpe» usa la misma tarjeta, el sello se ve desde el cuadro 0. Nuevo tema `sepia`.
 - **Carrusel 4:5:** `build.py video … --subtitles off --out v_carrusel.html` y después
   `python3 tools/carousel.py --html v_carrusel.html --times 0,t1,t2,t3 --out carrusel/` (portada + el final de cada escena de
   dato). Sale `01.jpg…` de 1080×1350 sobre el color del papel.

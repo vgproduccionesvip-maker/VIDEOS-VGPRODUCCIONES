@@ -695,13 +695,36 @@
   }
 
   // ---------- miniaturas ----------
-  const TH = { ink: ['#16181D', '#F7FCFB', C.amber], crimson: ['#8A0A1E', '#FFFFFF', C.amberFill], amber: [C.amber, C.ink, '#8A0A1E'], teal: ['#1F6E6C', '#FFFFFF', C.amberFill], paper: [C.paper, C.ink, C.crimson] };
+  const TH = { ink: ['#16181D', '#F7FCFB', C.amber], crimson: ['#8A0A1E', '#FFFFFF', C.amberFill], amber: [C.amber, C.ink, '#8A0A1E'], teal: ['#1F6E6C', '#FFFFFF', C.amberFill], paper: [C.paper, C.ink, C.crimson],
+    sepia: ['#3A2A1C', '#F3E9D8', C.amber] };
+  // v12: distintivo por tipo de video (sello arriba a la derecha + tema por omisión + marco de archivo en las historias)
+  const KINDS = {
+    noticia: { badge: 'LA NOTICIA', bg: C.crimson, fg: '#FFFFFF', theme: 'ink' },
+    explicador: { badge: 'EXPLICADO', bg: '#2B8C8A', fg: '#FFFFFF', theme: 'teal' },
+    empresa: { badge: 'HISTORIA DE EMPRESA', bg: C.amber, fg: C.ink, theme: 'paper', frame: true },
+    historia: { badge: 'HISTORIA DEL DINERO', bg: '#F3E9D8', fg: '#3A2A1C', theme: 'sepia', frame: true },
+  };
+  function badge(K, text, xr, y, size) {
+    font('sansB', size); const tw = ctx.measureText(text).width; const w = tw + size * 1.2, h = size * 1.7;
+    ctx.save(); ctx.translate(xr - w / 2, y + h / 2); ctx.rotate(-3 * Math.PI / 180);
+    ctx.fillStyle = K.bg; ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.strokeStyle = K.fg; ctx.lineWidth = Math.max(2, size * 0.07); ctx.strokeRect(-w / 2 + size * 0.18, -h / 2 + size * 0.18, w - size * 0.36, h - size * 0.36);
+    ctx.fillStyle = K.fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 2); ctx.restore();
+    return w;
+  }
+  function archiveFrame(color) {
+    ctx.save(); ctx.strokeStyle = color; ctx.globalAlpha = 0.55; ctx.lineWidth = 6; const m = IS_V ? 28 : 24; ctx.strokeRect(m, m, W - 2 * m, H - 2 * m);
+    ctx.lineWidth = 2; ctx.strokeRect(m + 14, m + 14, W - 2 * m - 28, H - 2 * m - 28); ctx.restore();
+  }
   function thumb() { ctx.setTransform(1, 0, 0, 1, 0, 0); drawCard(P.thumb || {}, false); }
   // v10: la misma tarjeta de alto contraste sirve de miniatura y de portada «golpe» (cuadro 0 a fin de la primera frase)
   function drawCard(T, isCover) {
-    const [bg, fg, em] = TH[T.theme || 'ink'] || TH.ink;
+    const K = KINDS[T.kind] || null;
+    const [bg, fg, em] = TH[T.theme || (K && K.theme) || 'ink'] || TH.ink;
     paper(bg);
     if (bg !== C.paper) { ctx.fillStyle = 'rgba(255,255,255,0.05)'; for (let y = 44; y < H; y += 44) ctx.fillRect(0, y, W, 2); }
+    if (K && K.frame) archiveFrame(fg);
+    if (K || T.badge) { const KK = K || KINDS.noticia; const bw = badge(KK, String(T.badge || KK.badge).toUpperCase(), IS_V ? 1008 : 1830, IS_V ? 146 : 56, IS_V ? 44 : 40); if (IS_V && bw > 700) issue('overflow', 'El distintivo de la miniatura es muy largo'); }
     if (IS_V) {
       label(72, 150, 40, false);
       const tl = fitRich(T.text || '', 200, 120, 936, 3, 'serif', 'miniatura');
