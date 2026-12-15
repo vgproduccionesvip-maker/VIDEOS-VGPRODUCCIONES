@@ -169,9 +169,10 @@ def collect_images(scenes, art):
     if cv.get('image'):
         names.add(cv['image'])
     for s in scenes.get('scenes', []):
-        v = s.get('visual') or {}
-        if v.get('type') == 'image' and v.get('src'):
-            names.add(v['src'])
+        vis = s.get('visual') or {}
+        for v in (vis if isinstance(vis, list) else [vis]):
+            if v.get('type') == 'image' and v.get('src'):
+                names.add(v['src'])
     for k in ('h', 'v'):
         th = (scenes.get('thumb') or {}).get(k) or {}
         if th.get('image'):
@@ -184,6 +185,71 @@ def collect_images(scenes, art):
         else:
             print(f'AVISO: falta la imagen {p}', file=sys.stderr)
     return images
+
+
+def resolve_visual(v, R, pid, ctx, sc, events):
+    """Resuelve las anclas de un visual (y de sus elementos) y agrega los efectos de sonido."""
+    v['at'] = R.anchor(v.get('at', '^'), pid, ctx)
+    if v['at'] is None:
+        v['at'] = sc['start'] + 0.4
+    v['at'] = round(max(v['at'], sc['start'] + 0.35), 3)
+    for k in ('to_at', 'needle_at', 'draw_at', 'tilt_at'):     # v11: momentos propios de delta, gauge, line y seesaw
+        if v.get(k) is not None:
+            t = R.anchor(v[k], pid, ctx)
+            v[k] = round(max(t, v['at']), 3) if t is not None else None
+    for key in ('values', 'items', 'points', 'refs', 'states'):
+        kept = []
+        for it in v.get(key, []):
+            if isinstance(it, dict) and 'at' in it:
+                t = R.anchor(it['at'], pid, ctx)
+                if t is None and str(it['at']).startswith('?'):
+                    continue        # ancla opcional ausente: el elemento no se muestra
+                it['at'] = round(max(t if t is not None else v['at'], v['at']), 3)
+            if isinstance(it, dict) and it.get('lines'):   # v10: líneas de caja con su propia ancla
+                for ln in it['lines']:
+                    if isinstance(ln, dict) and 'at' in ln:
+                        t = R.anchor(ln['at'], pid, ctx)
+                        ln['at'] = round(max(t, it.get('at', v['at'])), 3) if t is not None else it.get('at', v['at'])
+            kept.append(it)
+        if key in v:
+            v[key] = kept
+    typ = v.get('type')
+    if typ == 'counter':
+        for k in range(6):
+            events.append({'t': round(v['at'] + k * 0.12, 3), 'sfx': 'tick'})
+    elif typ == 'jars':
+        for it in v.get('items', []):
+            t0 = it.get('at', v['at'])
+            events.append({'t': t0, 'sfx': 'pencil'})
+            for k in range(int(it.get('n', 0))):
+                events.append({'t': round(t0 + 0.45 + k * v.get('step', 0.14) + 0.3, 3), 'sfx': 'tick'})
+    elif typ == 'delta':
+        ta = v.get('to_at') or v['at'] + 1.2
+        events.append({'t': v['at'], 'sfx': 'pencil'})
+        for k in range(6):
+            events.append({'t': round(ta + k * 0.12, 3), 'sfx': 'tick'})
+    elif typ == 'gauge':
+        events.append({'t': v['at'], 'sfx': 'pencil'})
+        events.append({'t': round((v.get('needle_at') or v['at'] + 0.5) + 0.8, 3), 'sfx': 'tick'})
+    elif typ == 'line':
+        events.append({'t': v['at'], 'sfx': 'pencil'})
+        events.append({'t': round((v.get('draw_at') or v['at'] + 0.4), 3), 'sfx': 'pencil'})
+        events.append({'t': round((v.get('draw_at') or v['at'] + 0.4) + v.get('dur', 1.8), 3), 'sfx': 'tick'})
+    elif typ == 'seesaw':
+        events.append({'t': v['at'], 'sfx': 'pencil'})
+        for st in v.get('states', []):
+            events.append({'t': st['at'], 'sfx': 'tick'})
+    elif typ in ('bars', 'boxes', 'timeline', 'list', 'cells', 'split', 'checklist'):
+        for i, it in enumerate(v.get('values', v.get('items', v.get('points', [])))):
+            t = (it.get('at') if isinstance(it, dict) else None)
+            if t is None and typ == 'cells':
+                t = round(v['at'] + i * v.get('step', 0.25), 3)
+            events.append({'t': t or v['at'], 'sfx': 'pencil'})
+            if typ in ('cells', 'split') and isinstance(it, dict) and it.get('value') is not None:
+                events.append({'t': round((t or v['at']) + 0.4, 3), 'sfx': 'tick'})
+    else:
+        events.append({'t': v['at'], 'sfx': 'pencil'})
+    return v
 
 
 def build_video(a):
@@ -227,39 +293,11 @@ def build_video(a):
                 if t is not None:
                     hs.append(dict(h, at=round(t, 3)))
             sc['headline_states'] = hs
-        v = s.get('visual')
-        if v:
-            v = json.loads(json.dumps(v))
-            v['at'] = R.anchor(v.get('at', '^'), pid, ctx)
-            if v['at'] is None:
-                v['at'] = sc['start'] + 0.4
-            v['at'] = round(max(v['at'], sc['start'] + 0.35), 3)
-            for key in ('values', 'items', 'points'):
-                kept = []
-                for it in v.get(key, []):
-                    if isinstance(it, dict) and 'at' in it:
-                        t = R.anchor(it['at'], pid, ctx)
-                        if t is None and str(it['at']).startswith('?'):
-                            continue        # ancla opcional ausente: el elemento no se muestra
-                        it['at'] = round(max(t if t is not None else v['at'], v['at']), 3)
-                    if isinstance(it, dict) and it.get('lines'):   # v10: líneas de caja con su propia ancla
-                        for ln in it['lines']:
-                            if isinstance(ln, dict) and 'at' in ln:
-                                t = R.anchor(ln['at'], pid, ctx)
-                                ln['at'] = round(max(t, it.get('at', v['at'])), 3) if t is not None else it.get('at', v['at'])
-                    kept.append(it)
-                if key in v:
-                    v[key] = kept
-            sc['visual'] = v
-            typ = v.get('type')
-            if typ == 'counter':
-                for k in range(6):
-                    events.append({'t': round(v['at'] + k * 0.12, 3), 'sfx': 'tick'})
-            elif typ in ('bars', 'boxes', 'timeline', 'list'):
-                for it in v.get('values', v.get('items', v.get('points', []))):
-                    events.append({'t': (it.get('at') if isinstance(it, dict) else None) or v['at'], 'sfx': 'pencil'})
-            else:
-                events.append({'t': v['at'], 'sfx': 'pencil'})
+        vis = s.get('visual')
+        if vis:
+            vlist = vis if isinstance(vis, list) else [vis]   # v11: varias capas por escena
+            done = [resolve_visual(json.loads(json.dumps(v)), R, pid, ctx, sc, events) for v in vlist]
+            sc['visual'] = done if isinstance(vis, list) else done[0]
         out_scenes.append(sc)
     out_scenes.sort(key=lambda x: x['start'])
     # dos escenas con el mismo inicio: la segunda se descarta para no encimar
