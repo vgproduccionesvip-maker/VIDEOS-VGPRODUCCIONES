@@ -74,6 +74,25 @@ Más movimiento, al estilo de las cuentas que explican finanzas con dibujos que 
 - `verify` cuenta como cambio visual el dibujo de una línea, la caída de monedas y el conteo de `delta`.
 - Ejemplo completo: `tools/examples/fed-peso-v11/` (la voz del video del 11 dic con escenas nuevas).
 
+## Novedades v12 · monetización (15 dic 2026)
+
+- **Fases compartidas y propias:** el mismo número de fase en `#V` y `#H` usa el mismo MP3 (`fN.mp3`), así que una sola tanda
+  de voz da dos videos distintos. Cada bloque lista sus fases en orden; las propias de un formato solo aparecen en su bloque:
+  ```
+  #V|1|Gancho        #V|2|Qué pasó   #V|3|Cómo te afecta   #V|4|Las dos caras   #V|5|Gancho abierto
+  #H|1|Gancho        #H|2|Qué pasó   #H|3|Cómo te afecta   #H|4|Las dos caras   #H|6|A fondo   #H|7|Lo que te llevas
+  ```
+  Las fases 1-4 llevan el mismo texto e ids en los dos bloques. Las escenas de un solo formato llevan `"only": "v"` o `"only": "h"`
+  (las de párrafos que no están en el formato se omiten solas).
+- **Velocidad por formato:** `master.py` usa 1.25x en `v` y 1.15x en `h` sin pasar `--tempo` (`TEMPOS`).
+- **Duraciones (`verify.py`):** vertical meta 75-95 s, tope 100, piso 62 (TikTok paga los de más de 1 minuto); horizontal
+  meta 150-240 s, tope 300, piso 90.
+- **Variantes de miniatura:** `scenes.json` → `"thumb_alt": [{"h": {...}, "v": {...}}, {...}]`; `build.py thumb … --variant 2`
+  (o 3) usa esas tarjetas; `--variant 1` (por omisión) usa `thumb`.
+- **Carrusel 4:5:** `build.py video … --subtitles off --out v_carrusel.html` y después
+  `python3 tools/carousel.py --html v_carrusel.html --times 0,t1,t2,t3 --out carrusel/` (portada + el final de cada escena de
+  dato). Sale `01.jpg…` de 1080×1350 sobre el color del papel.
+
 ## script_src.txt
 
 ```

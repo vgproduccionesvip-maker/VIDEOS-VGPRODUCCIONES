@@ -16,9 +16,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from elfoco_script import parse
 
 SR = 44100
-TEMPO = 1.25   # FIJO por decisión del dueño (4 dic 2026). Ni más ni menos.
+TEMPO = 1.25   # vertical: FIJO por decisión del dueño (4 dic 2026).
+# v12 (15 dic 2026): el horizontal (versión larga) prueba una velocidad menor para ver si retiene más.
+TEMPOS = {'v': 1.25, 'h': 1.15}
 PAUSES = {   # segundos (v10): inicio, entre frases, entre párrafos, entre fases, final.
-    # v10: una sola narración de ≤ 90 s para los dos formatos; la voz arranca en el cuadro 0 (sin silencio inicial).
+    # v12: fases compartidas entre formatos (mismo número = mismo MP3); el vertical cierra con su fase propia y el
+    # horizontal agrega fases de profundización. La voz arranca en el cuadro 0 (sin silencio inicial).
     'h': {'start': 0.05, 'phrase': 0.18, 'para': 0.30, 'phase': 0.45, 'end': 0.30},
     'v': {'start': 0.05, 'phrase': 0.18, 'para': 0.30, 'phase': 0.45, 'end': 0.30},
 }
@@ -187,10 +190,12 @@ def main():
     ap.add_argument('--format', required=True, choices=['h', 'v'])
     ap.add_argument('--audio', required=True, help='carpeta con f1.mp3… y opcionalmente words_f1.json…')
     ap.add_argument('--out', required=True)
-    ap.add_argument('--tempo', type=float, default=TEMPO)
+    ap.add_argument('--tempo', type=float, default=None, help='por omisión 1.25 en vertical y 1.15 en horizontal (v12)')
     a = ap.parse_args()
-    if abs(a.tempo - 1.25) > 1e-6:
-        print('AVISO: la velocidad fijada por el dueño es 1.25x', file=sys.stderr)
+    if a.tempo is None:
+        a.tempo = TEMPOS[a.format]
+    if abs(a.tempo - TEMPOS[a.format]) > 1e-6:
+        print(f'AVISO: la velocidad fijada para este formato es {TEMPOS[a.format]}x', file=sys.stderr)
     pz = PAUSES[a.format]
     phases = parse(a.script, a.format)
     fade = int(SR * 0.012)

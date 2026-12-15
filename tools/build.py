@@ -331,8 +331,11 @@ def build_thumb(a):
     scenes = json.load(open(a.scenes, encoding='utf-8'))
     key = 'v' if a.format == 'thumb_v' else 'h'
     th = (scenes.get('thumb') or {}).get(key)
+    if a.variant > 1:   # v12: variantes 2 y 3 en scenes.thumb_alt = [{"v": {...}, "h": {...}}, ...]
+        alts = scenes.get('thumb_alt') or []
+        th = (alts[a.variant - 2] if len(alts) >= a.variant - 1 else {}).get(key)
     if not th:
-        print(f'scenes.json no tiene thumb.{key}', file=sys.stderr)
+        print(f'scenes.json no tiene la miniatura {key} de la variante {a.variant}', file=sys.stderr)
         return 2
     project = {'format': a.format, 'dur': 0.04, 'cover_end': 0, 'close_start': 1, 'thumb': th, 'scenes': []}
     open(a.out, 'w', encoding='utf-8').write(html(project, collect_images(scenes, a.art)))
@@ -349,5 +352,6 @@ if __name__ == '__main__':
     ap.add_argument('--art', default='art')
     ap.add_argument('--out', required=True)
     ap.add_argument('--subtitles', default='auto', choices=['auto', 'on', 'off'])
+    ap.add_argument('--variant', type=int, default=1, choices=[1, 2, 3], help='miniatura: 1 = thumb, 2-3 = thumb_alt (v12)')
     a = ap.parse_args()
     sys.exit(build_video(a) if a.mode == 'video' else build_thumb(a))
