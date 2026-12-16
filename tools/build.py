@@ -292,7 +292,7 @@ def build_video(a):
                 t = R.anchor(h['at'], pid, ctx)
                 if t is not None:
                     hs.append(dict(h, at=round(t, 3)))
-            sc['headline_states'] = hs
+            sc['headline_states'] = sorted(hs, key=lambda h: h['at'])  # en orden de la voz, aunque el JSON los liste en otro
         vis = s.get('visual')
         if vis:
             vlist = vis if isinstance(vis, list) else [vis]   # v11: varias capas por escena
