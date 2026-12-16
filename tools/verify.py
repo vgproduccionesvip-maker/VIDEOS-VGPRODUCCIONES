@@ -10,7 +10,10 @@ y extrae cuadros de la tarjeta de cierre para revisarlos con Read. Sale con cód
 import argparse, json, os, subprocess, sys
 import numpy as np
 
-RANGES = {'v': (80, 89, 90), 'h': (80, 89, 90)}   # v10 (9 dic 2026): meta 80-89 s, tope duro 90 s en los dos formatos
+# v12 (15 dic 2026): vertical pensado para TikTok (pasa de 1 minuto): meta 75-95 s, tope 100 s, piso duro 62 s.
+# Horizontal = versión larga para YouTube (horas de reproducción): meta 150-240 s, tope 300 s.
+RANGES = {'v': (75, 95, 100), 'h': (150, 240, 300)}
+FLOORS = {'v': 62, 'h': 90}
 
 
 def probe(path, stream):
@@ -41,6 +44,8 @@ def main():
     lo, hi, cap = RANGES[a.format]
     if vd and vd > cap:
         rep['fails'].append(f'dura {vd:.1f} s: pasa el tope de {cap} s')
+    elif vd and vd < FLOORS[a.format]:
+        rep['fails'].append(f'dura {vd:.1f} s: no llega al piso de {FLOORS[a.format]} s')
     elif vd and not (lo <= vd <= hi):
         rep['warnings'].append(f'dura {vd:.1f} s; la meta es {lo}-{hi} s')
     rep['size_mb'] = round(os.path.getsize(a.mp4) / 1e6, 2)
