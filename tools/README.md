@@ -93,9 +93,65 @@ Más movimiento, al estilo de las cuentas que explican finanzas con dibujos que 
   El motor pone el sello (LA NOTICIA, EXPLICADO, HISTORIA DE EMPRESA, HISTORIA DEL DINERO), el tema por omisión (`ink`, `teal`,
   `paper`, `sepia`) y, en las historias, un marco de archivo. `"badge"` cambia el texto del sello (máx. ~22 caracteres).
   Como la portada «golpe» usa la misma tarjeta, el sello se ve desde el cuadro 0. Nuevo tema `sepia`.
-- **Carrusel 4:5:** `build.py video … --subtitles off --out v_carrusel.html` y después
-  `python3 tools/carousel.py --html v_carrusel.html --times 0,t1,t2,t3 --out carrusel/` (portada + el final de cada escena de
-  dato). Sale `01.jpg…` de 1080×1350 sobre el color del papel.
+- **Carrusel 4:5:** desde el 20 dic 2026 tiene diseño propio; ver «Novedades v13 · carrusel de foto». El modo viejo
+  (`carousel.py --html … --times …`, cuadros del vertical) ya no existe.
+
+## Novedades v13 · carrusel de foto (20 dic 2026)
+
+El carrusel de Instagram y Facebook ya no son cuadros del video: es una pieza propia, escrita para leerse **sin voz**, que el
+motor dibuja a todo el lienzo 1080 × 1350 con la identidad de siempre (papel, Crimson Pro, ámbar, sello del tipo).
+
+```
+python3 tools/carousel.py --scenes data/scenes.json --art art/ --out carrusel/
+```
+
+Sale `carrusel/01.jpg … NN.jpg` (< 1.5 MB cada una), `caption.txt` (pie de foto), `alt.json` (texto alternativo por
+imagen, en orden) y `carousel.json` (errores, avisos y desbordes). Código 2 = no se publica así: corrige y vuelve a correr.
+Por dentro: `build.py carousel` arma el HTML (formato `carousel` del motor; `window.seek(i)` pinta la lámina i) y
+`render.js carousel` lo dibuja y corre `verify()`.
+
+`scenes.json` → `"carousel"`:
+
+```json
+"carousel": {
+ "kind": "empresa",                     // opcional; por omisión, thumb.v.kind (sello y tema de la portada)
+ "slides": [
+  {"type": "cover", "who": "Famsa · Monterrey · 1970-2023",
+   "title": "La tienda de los abonos que tuvo su propio banco… y lo *perdió*",
+   "promise": "Qué pasó con el dinero de sus 580 mil ahorradores",
+   "big": "580 mil", "big_label": "ahorradores con saldo en 2020", "picto": "bank"},
+  {"type": "context", "title": "¿Qué era *Famsa*?", "text": "Una cadena de Monterrey que desde 1970…",
+   "facts": ["Monterrey, 1970", "378 tiendas en 2018"], "picto": "cart", "note": "Forbes México (2018)."},
+  {"type": "step", "kicker": "2 · El cambio", "title": "Prestar se volvió su negocio: ya daba *41 de cada 100* pesos",
+   "text": "La parte de préstamos casi se duplicó en tres años.",
+   "visual": {"type": "bars", "values": [{"label": "2016", "value": 21, "display": "21 de 100", "style": "ref"},
+                                         {"label": "2019", "value": 41, "display": "41 de 100", "style": "amber"}]},
+   "note": "El CEO (2019)."},
+  {"type": "you", "title": "Tu ahorro en un banco tiene seguro, pero con *tope*", "items": ["…", "…"], "note": "…"},
+  {"type": "checklist", "title": "Revisa tu Infonavit en 3 pasos", "items": [{"text": "…", "sub": "…"}]},
+  {"type": "end", "question": "¿Compraste en abonos en *Famsa*? Cuéntanos", "line": "Tu ahorro tiene seguro, pero hasta un tope.",
+   "save": "Guárdalo para cuando abras una cuenta", "youtube": "Historia completa en YouTube: El Foco"}
+ ],
+ "caption": {"hook": "… Desliza para ver qué pasó con el dinero de 580 mil ahorradores 👉", "who": "Famsa nació en Monterrey en 1970…",
+             "body": ["…", "…"], "question": "¿Compraste en abonos en Famsa? Te leo 👇 Guárdalo…",
+             "sources": "Fuentes: …", "hashtags": "#Famsa #ElFoco"}
+}
+```
+
+- **Láminas** (4 a 8): `cover` → `context` → 3 o 4 `step` → `you` (o `checklist` en explicadores) → `end`. Errores (código 2):
+  menos de 4 o más de 8, portada/contexto/final fuera de su lugar, portada sin `who`/`title`/`promise` o titular que es solo
+  una cifra, titular de paso con menos de 4 palabras o que empieza con «Según/Fuente/Vía», paso con dato sin `note`, final
+  sin pregunta, pie sin «desliza», sin `who`, sin pregunta o sin fuentes, pie de más de 2,200 caracteres. Avisos: pasos
+  fuera de 3-4, penúltima que no es `you`/`checklist`, contexto sin «¿» o de más de 260 caracteres, portada de menos de 6
+  palabras, paso sin cifra ni gráfica.
+- **Campos comunes**: `title` admite `*itálica carmesí*`; `note` es la fuente en letra chica al pie (hasta 3 líneas);
+  `visual` acepta cualquier visual del video (o una lista de capas) y sale ya completo (las anclas no hacen falta; si las
+  copias de una escena, se ignoran); `picto` o `image` (de `art/`) llenan el espacio libre si no hay `visual`;
+  `alt` reemplaza el texto alternativo generado; `"illustrative": true` en un paso sin fuente (ejemplo ilustrativo).
+- **Portada**: `theme` opcional (`ink`, `crimson`, `amber`, `teal`, `paper`, `sepia`); por omisión el del tipo. `swipe`
+  cambia «Desliza →». **Final**: `youtube: false` quita la línea de YouTube.
+- Ejemplos completos: `tools/examples/famsa-carrusel-v13/` (historia de empresa, 8 láminas) y
+  `tools/examples/infonavit-carrusel-v13/` (explicador con lista para revisar).
 
 ## script_src.txt
 

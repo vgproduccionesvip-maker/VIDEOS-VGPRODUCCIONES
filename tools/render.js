@@ -4,6 +4,7 @@
    node tools/render.js frames --html v.html --times 0,3.5 --out dir
    node tools/render.js video  --html v.html --out out/v_noaudio.mp4 [--jobs 2] [--block 60] [--from 0 --to D]
    node tools/render.js thumb  --html thumb.html --out miniatura.jpg
+   node tools/render.js carousel --html carrusel.html --out dir   → s_01.png… (una por lámina) + verify() en JSON (v13)
    Requiere ffmpeg en el PATH. Busca Playwright local, global o playwright-core, y Chromium o Google Chrome. */
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -81,6 +82,13 @@ async function renderRange(html, out, from, to, fps) {
     const out = a.out; fs.mkdirSync(out, { recursive: true }); const browser = await launch(); const page = await openPage(browser, a.html);
     for (const t of String(a.times).split(',').map(Number)) fs.writeFileSync(path.join(out, `f_${t.toFixed(2)}.png`), await grab(page, t, 'image/png'));
     await browser.close(); return;
+  }
+  if (cmd === 'carousel') {
+    const out = a.out; fs.mkdirSync(out, { recursive: true }); const browser = await launch(); const page = await openPage(browser, a.html);
+    const n = await page.evaluate(() => (window.PROJECT.slides || []).length);
+    const rep = await page.evaluate(() => window.verify());
+    for (let i = 0; i < n; i++) fs.writeFileSync(path.join(out, `s_${String(i + 1).padStart(2, '0')}.png`), await grab(page, i, 'image/png'));
+    await browser.close(); console.log(JSON.stringify(rep, null, 1)); return;
   }
   if (cmd === 'thumb') {
     const browser = await launch(); const page = await openPage(browser, a.html);

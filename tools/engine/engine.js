@@ -4,9 +4,10 @@
 (function () {
   'use strict';
   const P = window.PROJECT;
-  const FMT = P.format;                       // 'h' | 'v' | 'thumb_h' | 'thumb_v'
-  const IS_V = FMT === 'v' || FMT === 'thumb_v';
-  const W = IS_V ? 1080 : 1920, H = IS_V ? 1920 : 1080;
+  const FMT = P.format;                       // 'h' | 'v' | 'thumb_h' | 'thumb_v' | 'carousel'
+  const IS_C = FMT === 'carousel';            // v13: carrusel de foto 4:5 con diseño propio (no cuadros del video)
+  const IS_V = FMT === 'v' || FMT === 'thumb_v' || IS_C;
+  const W = IS_V ? 1080 : 1920, H = IS_C ? 1350 : (IS_V ? 1920 : 1080);
   const C = {
     paper: '#F7FCFB', rule: 'rgba(227,234,233,0.65)', ink: '#16181D', grey: '#8A8F98', note: '#6B7079',
     sub: '#4A4F57', crimson: '#8A0A1E', amber: '#F2A20E', amberFill: '#F6D98A', teal: '#2B8C8A', white: '#FFFFFF'
@@ -747,8 +748,178 @@
     }
   }
 
+  // ---------- carrusel de foto 4:5 (v13) ----------
+  // Una lámina por índice: window.seek(i). Diseño propio a todo el lienzo 1080 × 1350 (papel, serif, ámbar), sin barras ni
+  // zona de subtítulos. Tipos: cover, context, step, you, checklist, end (los arma build.py carousel desde scenes.carousel).
+  const CK = { mx: 80, w: 920, top: 150, bottom: 1290 };
+  const SL = P.slides || [];
+  function kindOf() { return KINDS[P.kind] || KINDS.noticia; }
+  function slideTop(i, n, dark) {
+    label(CK.mx, 50, 30, false);
+    const K = kindOf(); badge(K, String(P.badge || K.badge).toUpperCase(), W - CK.mx, 48, 26);
+    font('sansB', 26); ctx.fillStyle = dark ? 'rgba(255,255,255,0.72)' : C.note; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(`${i + 1}/${n}`, W - CK.mx, H - 46); ctx.textAlign = 'left';
+  }
+  // fuente en letra chica al pie (nunca como titular); devuelve dónde empieza para que el contenido no la pise
+  function slideNote(S, dark) {
+    if (!S.note) return CK.bottom - 20;
+    const nl = wrapPlain(S.note, 'sans', 24, CK.w - 110);
+    if (nl.lines.length > 3) issue('overflow', `Nota de fuente de más de 3 líneas en la lámina «${S.title || S.question || ''}»`);
+    const top = H - 46 - 24 * 0.86 - (nl.lines.length - 1) * 24 * 1.22;
+    drawRich(nl, CK.mx, top, { color: dark ? 'rgba(255,255,255,0.72)' : C.note, lh: 1.22 });
+    return top - 30;
+  }
+  function kicker(txt, y, col) {
+    if (!txt) return y;
+    font('sansB', 30); ctx.fillStyle = col || C.crimson; ctx.textBaseline = 'top';
+    const t = String(txt).replace(/\*/g, '').toUpperCase(); ctx.fillText(t, CK.mx, y); ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = C.amber; ctx.fillRect(CK.mx, y + 40, 64, 6);
+    return y + 70;
+  }
+  function fitPlain(s, kind, size, min, maxW, maxLines, ctxName) {
+    let Lr; for (let sz = size; sz >= min; sz -= 2) { Lr = wrapPlain(s, kind, sz, maxW); if (Lr.lines.length <= maxLines) return Lr; }
+    issue('overflow', `Texto no cabe ni a ${min}px: «${s}» ${ctxName || ''}`); return Lr;
+  }
+  function slideArt(S, r, key, dark) {
+    if (r.h < 160) return false;
+    const vs = Array.isArray(S.visual) ? S.visual : (S.visual ? [S.visual] : []);
+    if (vs.length) {
+      if (r.h < 300) issue('overflow', `Poco espacio para la gráfica de la lámina «${S.title || ''}» (${Math.round(r.h)} px): acorta el titular o el texto`);
+      const n = vs.length;
+      vs.forEach((v, j) => { const rr = { x: r.x, y: r.y + (r.h / n) * j, w: r.w, h: r.h / n - (n > 1 ? 16 : 0) }; const fn = DRAW[v.type]; if (fn) fn(v, rr, 1e4, key + ':' + j); else issue('visual', `Tipo de visual desconocido «${v.type}» en el carrusel`); });
+      return true;
+    }
+    const im = S.image && IMG[S.image];
+    if (im) {
+      const s = Math.min(r.w / im.width, r.h / im.height); const w = im.width * s, h = im.height * s;
+      ctx.save(); if (!dark) ctx.globalCompositeOperation = 'multiply';
+      ctx.drawImage(im, r.x + (r.w - w) / 2, r.y + (r.h - h) / 2, w, h); ctx.restore(); return true;
+    }
+    if (S.image) issue('image', `Falta la imagen «${S.image}»`);
+    if (S.picto) { const sz = Math.min(r.w, r.h, S.picto_max || 420); drawPicto(S.picto, r.x + (r.w - sz) / 2, r.y + (r.h - sz) / 2, sz, 1, key + 'p', dark ? '#FFFFFF' : null); return true; }
+    return false;
+  }
+  function chipW(txt, size) { return textW(String(txt).replace(/\*/g, ''), 'sansB', size) + size * 1.1; }
+
+  function cCover(S, i, n) {
+    const K = kindOf(); const [bg, fg, em] = TH[S.theme || K.theme || 'ink'] || TH.ink; const dark = fg !== C.ink;
+    paper(bg); if (bg !== C.paper) { ctx.fillStyle = 'rgba(255,255,255,0.05)'; for (let y = 44; y < H; y += 44) ctx.fillRect(0, y, W, 2); }
+    if (K.frame) archiveFrame(fg);
+    slideTop(i, n, dark);
+    let y = 176;
+    if (S.who) { const wl = fitPlain(String(S.who).toUpperCase(), 'sansB', 34, 26, CK.w, 2, 'portada (quién)'); y = drawRich(wl, CK.mx, y, { color: dark ? em : C.crimson, lh: 1.2 }) + 22; }
+    const tl = fitRich(S.title || '', 116, 70, CK.w, 4, 'serif', 'portada');
+    y = drawRich(tl, CK.mx, y, { color: fg, emColor: em, lh: 1.02 }) + 26;
+    if (S.promise) { const pl = fitPlain(S.promise, 'serifI', 50, 36, CK.w, 3, 'portada (promesa)'); y = drawRich(pl, CK.mx, y, { color: dark ? 'rgba(255,255,255,0.85)' : C.sub, lh: 1.12 }); }
+    // fila de apoyo: la cifra (de apoyo, no sola) y el dibujo; abajo, «Desliza»
+    const rowTop = y + 46, rowBottom = H - 150; const hasArt = !!(S.image || S.picto);
+    let bx = 0;
+    if (S.big) {
+      const bsz = fitRich(S.big, 120, 64, hasArt ? 540 : CK.w, 1, 'serif', 'portada cifra'); const bh = bsz.size * 1.12;
+      font('serifB', bsz.size); const bw = ctx.measureText(String(S.big).replace(/\*/g, '')).width;
+      ctx.fillStyle = C.amber; ctx.fillRect(CK.mx - 12, rowTop, bw + 44, bh); drawRich(Object.assign(bsz, { kind: 'serifB' }), CK.mx + 10, rowTop + 6, { color: C.ink, emColor: C.crimson });
+      let yb = rowTop + bh + 14;
+      if (S.big_label) { const bl = fitPlain(S.big_label, 'sansB', 32, 24, hasArt ? 520 : CK.w, 2, 'portada (etiqueta de la cifra)'); yb = drawRich(bl, CK.mx, yb, { color: dark ? 'rgba(255,255,255,0.8)' : C.note, lh: 1.15 }); }
+      if (yb > rowBottom) issue('overflow', 'La cifra de la portada baja demasiado: acorta el titular o la promesa');
+      bx = bw;
+    }
+    if (hasArt) {
+      const ah = rowBottom - rowTop; const aw = S.big ? Math.min(400, CK.w - bx - 80) : CK.w;
+      if (ah < 200) { if (!S.big) issue('overflow', 'No queda espacio para el dibujo de la portada'); }
+      else slideArt({ image: S.image, picto: S.picto, picto_max: S.big ? 380 : 460 }, { x: W - CK.mx - aw, y: rowTop, w: aw, h: ah }, 'cover', dark);
+    }
+    if (y > rowBottom) issue('overflow', 'El texto de la portada no cabe: acorta el titular o la promesa');
+    const cs = 36; const ch = cs * 1.6; chip(S.swipe || 'Desliza →', CK.mx, H - 46 - ch + 12, cs);
+  }
+  function cContext(S, i, n) {
+    paper(); slideTop(i, n, false); const foot = slideNote(S, false);
+    let y = kicker(S.kicker || 'Contexto', CK.top + 10);
+    const tl = fitRich(S.title || '', 100, 64, CK.w, 2, 'serif', 'contexto');
+    y = drawRich(tl, CK.mx, y, { lh: 1.02 }) + 28;
+    if (S.text) { const xl = fitRich(S.text, 52, 38, CK.w, 6, 'serif', 'contexto (texto)'); y = drawRich(xl, CK.mx, y, { lh: 1.2, color: C.ink }) + 10; }
+    if (S.facts && S.facts.length) {
+      y += 24; let x = CK.mx; const cs = 34, ch = cs * 1.6;
+      S.facts.forEach(f => { const w = chipW(f, cs); if (x + w > CK.mx + CK.w) { x = CK.mx; y += ch + 16; } chip(f, x, y, cs); x += w + 18; });
+      y += ch;
+    }
+    slideArt(S, { x: CK.mx, y: y + 40, w: CK.w, h: foot - y - 40 }, 'ctx' + i, false);
+    if (y > foot) issue('overflow', 'La lámina de contexto no cabe: acorta el texto');
+  }
+  function cStep(S, i, n) {
+    paper(); slideTop(i, n, false); const foot = slideNote(S, false);
+    let y = kicker(S.kicker, CK.top + 10);
+    const tl = fitRich(S.title || '', 84, 56, CK.w, 3, 'serif', `lámina ${i + 1}`);
+    y = drawRich(tl, CK.mx, y, { lh: 1.04 }) + 22;
+    if (S.text) { const xl = fitPlain(S.text, 'serif', 42, 32, CK.w, 3, `lámina ${i + 1} (texto)`); y = drawRich(xl, CK.mx, y, { lh: 1.18, color: C.sub }); }
+    if (S.items && S.items.length) y = cItems(S.items, y + 30, foot);
+    slideArt(S, { x: CK.mx, y: y + 36, w: CK.w, h: foot - y - 36 }, 'st' + i, false);
+    if (y > foot) issue('overflow', `La lámina ${i + 1} no cabe: acorta el titular o el texto`);
+  }
+  // lista numerada a mano: «qué significa para ti»
+  function cItems(items, y, foot) {
+    const sz = items.length > 3 ? 42 : 48;
+    const L2 = items.map(it => fitRich(typeof it === 'object' ? it.text : it, sz, 32, CK.w - 100, 3, 'serif', 'lista'));
+    const hs = L2.map(l => Math.max(l.lines.length * l.size * 1.14, 64));
+    const free = foot - y - hs.reduce((a, b) => a + b, 0);
+    const gap = Math.max(24, Math.min(70, free / Math.max(1, items.length)));
+    items.forEach((it, k) => {
+      const t = typeof it === 'object' ? it.text : it;
+      rc.circle(CK.mx + 30, y + 32, 60, R('it' + k + t, { fill: C.amberFill, fillStyle: 'solid', strokeWidth: 2 }));
+      font('sansB', 32); ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(k + 1), CK.mx + 30, y + 34); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      drawRich(L2[k], CK.mx + 92, y + 2, { lh: 1.14 }); y += hs[k] + gap;
+    });
+    if (y - gap > foot) issue('overflow', 'La lista no cabe en la lámina: menos puntos o más cortos');
+    return y - gap;
+  }
+  function cYou(S, i, n) { cStep(Object.assign({ kicker: 'Qué significa para ti' }, S), i, n); }
+  function cChecklist(S, i, n) {
+    paper(); slideTop(i, n, false); const foot = slideNote(S, false);
+    let y = kicker(S.kicker || 'Revisa lo tuyo', CK.top + 10);
+    const tl = fitRich(S.title || '', 80, 56, CK.w, 3, 'serif', 'lista para revisar');
+    y = drawRich(tl, CK.mx, y, { lh: 1.04 }) + 30;
+    const its = (S.items || []).map(it => (typeof it === 'object' ? Object.assign({}, it, { at: 0 }) : { text: it, at: 0 }));
+    elChecklist({ items: its, at: 0, show_all: true }, { x: CK.mx, y, w: CK.w, h: foot - y }, 1e4, 'chk' + i);
+  }
+  function cEnd(S, i, n) {
+    paper(); slideTop(i, n, false);
+    const cx = W / 2;
+    const ql = fitRich(S.question || '', 92, 58, CK.w, 3, 'serif', 'pregunta final');
+    const ll = S.line ? fitRich(S.line, 48, 34, CK.w, 2, 'serif', 'frase final') : null;
+    const save = S.save || 'Guárdalo para tenerlo a la mano'; const ss = fitSize(save, 'sansB', 42, CK.w - 170, 28);
+    const d = 240, isz = 84, bh = 112;
+    const hQ = ql.lines.length * ql.size * 1.04, hL = ll ? 20 + ll.lines.length * ll.size * 1.12 : 0;
+    const total = hQ + hL + 56 + bh + 70 + d + 28 + 90 + isz + 36 + (S.youtube === false ? 0 : 40);
+    const top = CK.top + 10, room = H - 90 - top;
+    if (total > room) issue('overflow', 'La lámina final no cabe: acorta la pregunta o la frase');
+    let y = top + Math.max(0, (room - total) / 2);
+    y = drawRich(ql, cx, y, { align: 'center', lh: 1.04 });
+    if (ll) y = drawRich(ll, cx, y + 20, { align: 'center', color: C.sub, lh: 1.12 });
+    // «Guárdalo»: caja ámbar con un marcador dibujado
+    y += 56; const bw = textW(save, 'sansB', ss) + 160, bx = cx - bw / 2;
+    rc.rectangle(bx, y, bw, bh, R('save' + save, { fill: C.amber, fillStyle: 'solid', strokeWidth: 2.4 }));
+    ctx.save(); ctx.translate(bx + 50, y + 26); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(42, 0); ctx.lineTo(42, 60); ctx.lineTo(21, 46); ctx.lineTo(0, 60); ctx.closePath(); ctx.fill(); ctx.restore();
+    txt(save, 'sansB', ss, bx + 120, y + bh / 2 + 2, C.ink, 'left', 'middle');
+    y += bh + 70;
+    const logo = IMG.__logo; const cy = y + d / 2;
+    if (logo) { ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, d / 2, 0, 7); ctx.clip(); ctx.drawImage(logo, cx - d / 2, cy - d / 2, d, d); ctx.restore(); }
+    ctx.save(); ctx.strokeStyle = C.amber; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(cx, cy, d / 2 + 6, 0, 7); ctx.stroke(); ctx.restore();
+    y += d + 28;
+    font('serifI', 64); ctx.fillStyle = C.crimson; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText('Síguenos en El Foco', cx, y); y += 90;
+    const gap = 50, tw = isz * 4 + gap * 3; ICONS.forEach(([nm, col], k) => icon(nm, col, cx - tw / 2 + k * (isz + gap), y, isz)); y += isz + 36;
+    if (S.youtube !== false) { font('sansB', 32); ctx.fillStyle = C.note; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(S.youtube || 'Versión completa en YouTube: El Foco', cx, y); }
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  }
+  const SLIDE = { cover: cCover, context: cContext, step: cStep, you: cYou, checklist: cChecklist, end: cEnd };
+  function slide(i) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.textAlign = 'left';
+    const k = Math.max(0, Math.min(SL.length - 1, Math.round(i))); const S = SL[k] || {};
+    const fn = SLIDE[S.type]; if (!fn) { paper(); issue('slide', `Tipo de lámina desconocido «${S.type}»`); return; }
+    fn(S, k, SL.length);
+  }
+
   // ---------- verificación ----------
   function verify() {
+    if (IS_C) { SL.forEach((_, i) => slide(i)); const out = { format: FMT, slides: SL.length, issues: ISSUES.slice(), gaps: [] }; out.ok = out.issues.length === 0; return out; }
     const out = { format: FMT, issues: [], gaps: [], scenes: SC.length };
     const thr = IS_V ? 4.5 : 5.5;   // v10: cambio visual cada 2-4 s
     SC.forEach(s => {
@@ -768,7 +939,7 @@
     return out;
   }
 
-  window.seek = t => (FMT.startsWith('thumb') ? thumb() : frame(t));
+  window.seek = t => (IS_C ? slide(t) : FMT.startsWith('thumb') ? thumb() : frame(t));
   window.verify = verify;
   window.DUR = P.dur;
   window.ENGINE_READY = (window.FONTS_LOADED || document.fonts.ready).then(() => Promise.all(Object.values(IMG).map(im => im.decode ? im.decode().catch(() => 0) : 0))).then(() => {

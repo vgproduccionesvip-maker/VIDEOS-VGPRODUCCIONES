@@ -5,6 +5,7 @@ Uso:
   python3 tools/build.py video --scenes data/scenes.json --timeline vertical/timeline.json --format v \
       --art art/ --out vertical/v.html [--subtitles auto|on|off]
   python3 tools/build.py thumb --scenes data/scenes.json --format thumb_v --art art/ --out thumbs/thumb_v.html
+  python3 tools/build.py carousel --scenes data/scenes.json --art art/ --out carrusel/carrusel.html   (v13; lo llama carousel.py)
 
 Escribe además <out>.events.json (efectos de sonido con su tiempo) y <out>.build.json (anclas resueltas,
 anclas faltantes, duración). Sale con código 2 si falta un ancla obligatoria.
@@ -177,6 +178,13 @@ def collect_images(scenes, art):
         th = (scenes.get('thumb') or {}).get(k) or {}
         if th.get('image'):
             names.add(th['image'])
+    for sl in (scenes.get('carousel') or {}).get('slides', []):     # v13: carrusel de foto
+        if isinstance(sl, dict):
+            if sl.get('image'):
+                names.add(sl['image'])
+            for v in (sl.get('visual') if isinstance(sl.get('visual'), list) else [sl.get('visual')]):
+                if isinstance(v, dict) and v.get('type') == 'image' and v.get('src'):
+                    names.add(v['src'])
     images = {'__logo': img_b64(os.path.join(BRAND, 'logo_el_foco_circulo.png'), 480)}
     for n in names:
         p = os.path.join(art, n)
@@ -343,15 +351,212 @@ def build_thumb(a):
     return 0
 
 
+# ---------- carrusel de foto 4:5 (v13) ----------
+TIME_KEYS = ('at', 'to_at', 'needle_at', 'draw_at', 'tilt_at')
+SLIDE_TYPES = ('cover', 'context', 'step', 'you', 'checklist', 'end')
+SOURCE_START = re.compile(r'^\s*(seg[uú]n|fuente|v[ií]a)\b', re.I)
+
+
+def plain(s):
+    return re.sub(r'\s+', ' ', str(s or '').replace('*', '').replace('\u00a0', ' ')).strip()
+
+
+def static_visual(v):
+    """En una foto no hay voz: todas las anclas van a 0 para que la gráfica salga completa."""
+    if isinstance(v, list):
+        return [static_visual(x) for x in v]
+    if isinstance(v, dict):
+        out = {}
+        for k, x in v.items():
+            out[k] = 0 if k in TIME_KEYS else static_visual(x)
+        return out
+    return v
+
+
+def visual_alt(v):
+    """Descripción corta de una gráfica para el texto alternativo."""
+    if not isinstance(v, dict):
+        return ''
+    t = v.get('type')
+    if t in ('bars', 'cells', 'split'):
+        vals = v.get('values') or v.get('items') or []
+        parts = [f"{plain(x.get('label'))}: {plain(x.get('display', x.get('value')))}" for x in vals if isinstance(x, dict)]
+        return 'Gráfica: ' + '; '.join(parts) + '.' if parts else ''
+    if t == 'counter':
+        num = f"{v.get('prefix', '')}{v.get('value')}{v.get('suffix', '')}"
+        return f"Cifra: {plain(num)}, {plain(v.get('label'))}."
+    if t == 'delta':
+        return (f"De {v.get('prefix', '')}{v.get('from')}{v.get('suffix', '')} ({plain(v.get('from_label'))}) a "
+                f"{v.get('prefix', '')}{v.get('to')}{v.get('suffix', '')} ({plain(v.get('to_label'))}).")
+    if t == 'gauge':
+        return f"Indicador: {plain(v.get('display'))}, {plain(v.get('label'))}."
+    if t == 'stat':
+        return f"{plain(v.get('text'))}. {plain(v.get('label'))}."
+    if t in ('boxes', 'checklist', 'list'):
+        its = v.get('items') or []
+        parts = [plain(x.get('title', x.get('text')) if isinstance(x, dict) else x) for x in its]
+        return 'Esquema: ' + ', '.join(p for p in parts if p) + '.'
+    if t == 'timeline':
+        pts = v.get('points') or []
+        return 'Línea de tiempo: ' + '; '.join(f"{plain(p.get('label'))}, {plain(p.get('sub'))}" for p in pts if isinstance(p, dict)) + '.'
+    if t == 'line':
+        return f"Gráfica de línea: {plain(v.get('label'))}."
+    return ''
+
+
+def slide_alt(sl, i, n, kind_name):
+    if sl.get('alt'):
+        return plain(sl['alt'])
+    head = f'Lámina {i + 1} de {n} de El Foco'
+    t = sl['type']
+    bits = []
+    if t == 'cover':
+        bits = [f'Portada, {kind_name}', plain(sl.get('who')), plain(sl.get('title')), plain(sl.get('promise'))]
+        if sl.get('big'):
+            bits.append(f"Cifra destacada: {plain(sl['big'])} {plain(sl.get('big_label'))}".strip())
+        bits.append('Desliza para ver más')
+    elif t == 'end':
+        bits = [plain(sl.get('question')), plain(sl.get('line')), 'Guárdalo. Síguenos en El Foco',
+                plain(sl.get('youtube') or 'Versión completa en YouTube')]
+    else:
+        bits = [plain(sl.get('kicker')), plain(sl.get('title')), plain(sl.get('text'))]
+        bits += [plain(x.get('text') if isinstance(x, dict) else x) for x in sl.get('items', [])]
+        bits += [plain(x) for x in sl.get('facts', [])]
+        vs = sl.get('visual') if isinstance(sl.get('visual'), list) else [sl.get('visual')]
+        bits += [visual_alt(v) for v in vs]
+        if sl.get('note'):
+            bits.append('Fuente: ' + plain(sl['note']))
+    txt = head + '. ' + ' '.join(b if b.endswith(('.', '?', '!', '…')) else b + '.' for b in bits if b)
+    return txt[:1000]
+
+
+def caption_text(cap, kind):
+    """Pie de foto: gancho con «desliza», quién es, los datos, pregunta, versión completa, fuentes y etiquetas."""
+    body = cap.get('body') or []
+    body = body if isinstance(body, list) else [body]
+    yt = cap.get('youtube') or ('Historia completa en YouTube: El Foco.' if kind in ('empresa', 'historia') else 'Versión completa en YouTube: El Foco.')
+    blocks = [cap.get('hook'), cap.get('who'), '\n'.join(body), cap.get('question'), yt,
+              cap.get('sources'), cap.get('disclaimer', 'No es asesoría financiera.'), cap.get('hashtags')]
+    return '\n\n'.join(plain(b) if '\n' not in str(b) else str(b).strip() for b in blocks if b)
+
+
+def check_carousel(car, slides):
+    """Reglas del encargo (0b.6, v13). Devuelve (errores, avisos)."""
+    err, warn = [], []
+    n = len(slides)
+    types = [s.get('type') for s in slides]
+    if not 4 <= n <= 8:
+        err.append(f'El carrusel lleva de 4 a 8 láminas (tiene {n})')
+    bad = [t for t in types if t not in SLIDE_TYPES]
+    if bad:
+        err.append(f'Tipos de lámina desconocidos: {bad}; usa {list(SLIDE_TYPES)}')
+    if types[:1] != ['cover']:
+        err.append('La lámina 1 debe ser la portada (type cover)')
+    if types[1:2] != ['context']:
+        err.append('La lámina 2 debe ser el contexto (type context: «¿Qué es…?» / «¿Qué era…?»)')
+    if types[-1:] != ['end']:
+        err.append('La última lámina debe ser la final (type end) con pregunta, «Guárdalo» y «Síguenos en El Foco»')
+    steps = types.count('step')
+    if not 3 <= steps <= 4:
+        warn.append(f'Lo normal son 3 o 4 pasos con dato (hay {steps})')
+    if n >= 5 and types[-2] not in ('you', 'checklist'):
+        warn.append('La penúltima debería ser «Qué significa para ti» (you) o, en explicadores, la lista para revisar (checklist)')
+    for i, s in enumerate(slides):
+        tag = f'lámina {i + 1} ({s.get("type")})'
+        title = plain(s.get('title') or s.get('question'))
+        if s.get('type') == 'cover':
+            for k in ('who', 'title', 'promise'):
+                if not s.get(k):
+                    err.append(f'{tag}: falta «{k}» (quién es, el conflicto en una frase y la promesa)')
+            if len(title.split()) < 6:
+                warn.append(f'{tag}: el titular «{title}» es corto; debe entenderse solo (quién + conflicto)')
+            if re.fullmatch(r'[\d\s.,%$€MmilUS-]+', plain(s.get('title'))):
+                err.append(f'{tag}: el titular no puede ser solo una cifra')
+        elif s.get('type') == 'context':
+            if not title.startswith('¿'):
+                warn.append(f'{tag}: el titular del contexto va como pregunta («¿Qué era Famsa?»)')
+            if not s.get('text'):
+                err.append(f'{tag}: falta el texto de contexto (dos líneas, con año y ciudad si es empresa)')
+            elif len(plain(s['text'])) > 260:
+                warn.append(f'{tag}: el contexto pasa de 260 caracteres; deja dos líneas')
+        elif s.get('type') in ('step', 'you', 'checklist'):
+            if s.get('type') != 'checklist' and len(title.split()) < 4:
+                err.append(f'{tag}: el titular «{title}» no es frase completa (sujeto, verbo y cifra; se lee sin voz)')
+            if SOURCE_START.match(title):
+                err.append(f'{tag}: la fuente va en la nota en letra chica, nunca como titular («{title}»)')
+            if s.get('type') == 'step':
+                has_num = bool(re.search(r'\d', title + ' ' + plain(s.get('text'))))
+                if not has_num and not s.get('visual'):
+                    warn.append(f'{tag}: el paso no trae dato (cifra en el titular, el texto o una gráfica)')
+                if (has_num or s.get('visual')) and not s.get('note') and not s.get('illustrative'):
+                    err.append(f'{tag}: tiene dato y no tiene nota de fuente')
+            if s.get('type') == 'checklist' and not s.get('items'):
+                err.append(f'{tag}: la lista para revisar no tiene puntos')
+        elif s.get('type') == 'end':
+            if '?' not in title:
+                err.append(f'{tag}: la lámina final abre con una pregunta para comentarios')
+    cap = car.get('caption') or {}
+    if not cap:
+        err.append('Falta carousel.caption (pie de foto)')
+    else:
+        if 'desliza' not in plain(cap.get('hook')).lower():
+            err.append('caption.hook: la primera línea lleva el conflicto y «desliza»')
+        if not cap.get('who'):
+            err.append('caption.who: falta la frase de quién es la empresa o qué es el tema')
+        if '?' not in plain(cap.get('question')):
+            err.append('caption.question: falta la pregunta para comentarios')
+        if not cap.get('sources'):
+            err.append('caption.sources: faltan las fuentes (van al final)')
+        if len(caption_text(cap, '')) > 2200:
+            err.append('El pie de foto pasa de 2,200 caracteres (límite de Instagram)')
+    return err, warn
+
+
+def build_carousel(a):
+    scenes = json.load(open(a.scenes, encoding='utf-8'))
+    car = scenes.get('carousel')
+    if not car:
+        print('scenes.json no tiene «carousel» (v13: el carrusel ya no sale de cuadros del video; ver tools/README.md)', file=sys.stderr)
+        return 2
+    slides = [dict(s) for s in car.get('slides', [])]
+    for s in slides:
+        if s.get('visual'):
+            vs = static_visual(s['visual'])
+            for v in (vs if isinstance(vs, list) else [vs]):
+                if isinstance(v, dict):
+                    v.setdefault('at', 0)
+            s['visual'] = vs
+    kind = car.get('kind') or ((scenes.get('thumb') or {}).get('v') or {}).get('kind') or 'noticia'
+    kind_name = {'noticia': 'La noticia', 'explicador': 'Explicado', 'empresa': 'Historia de empresa', 'historia': 'Historia del dinero'}.get(kind, kind)
+    err, warn = check_carousel(car, slides)
+    project = {'format': 'carousel', 'dur': 0.04, 'cover_end': 0, 'close_start': 1, 'scenes': [], 'kind': kind,
+               'badge': car.get('badge'), 'slides': slides}
+    out_dir = os.path.dirname(os.path.abspath(a.out))
+    os.makedirs(out_dir, exist_ok=True)
+    open(a.out, 'w', encoding='utf-8').write(html(project, collect_images(scenes, a.art)))
+    n = len(slides)
+    alts = [slide_alt(s, i, n, kind_name) for i, s in enumerate(car.get('slides', []))]
+    caption = caption_text(car.get('caption') or {}, kind)
+    json.dump(alts, open(os.path.join(out_dir, 'alt.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    open(os.path.join(out_dir, 'caption.txt'), 'w', encoding='utf-8').write(caption + '\n')
+    report = {'slides': n, 'types': [s.get('type') for s in slides], 'kind': kind, 'errors': err, 'warnings': warn,
+              'caption_chars': len(caption)}
+    json.dump(report, open(a.out + '.build.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(json.dumps(report, ensure_ascii=False, indent=1))
+    return 2 if err else 0
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('mode', choices=['video', 'thumb'])
+    ap.add_argument('mode', choices=['video', 'thumb', 'carousel'])
     ap.add_argument('--scenes', required=True)
     ap.add_argument('--timeline')
-    ap.add_argument('--format', required=True, choices=['h', 'v', 'thumb_h', 'thumb_v'])
+    ap.add_argument('--format', choices=['h', 'v', 'thumb_h', 'thumb_v'])
     ap.add_argument('--art', default='art')
     ap.add_argument('--out', required=True)
     ap.add_argument('--subtitles', default='auto', choices=['auto', 'on', 'off'])
     ap.add_argument('--variant', type=int, default=1, choices=[1, 2, 3], help='miniatura: 1 = thumb, 2-3 = thumb_alt (v12)')
     a = ap.parse_args()
-    sys.exit(build_video(a) if a.mode == 'video' else build_thumb(a))
+    if a.mode != 'carousel' and not a.format:
+        ap.error('--format es obligatorio en video y thumb')
+    sys.exit(build_carousel(a) if a.mode == 'carousel' else build_video(a) if a.mode == 'video' else build_thumb(a))
