@@ -1,0 +1,590 @@
+{
+ "brand": "EL FOCO · DONATIVOS DEDUCIBLES",
+ "tiles": [
+  "NOTARIO",
+  "OBJETO",
+  "CLÁUSULAS",
+  "REGISTRO",
+  "RFC",
+  "E.FIRMA",
+  "CONSTANCIA",
+  "SOLICITUD"
+ ],
+ "counters": {
+  "left": {
+   "label": "DEDUCIBLE PARA DON BETO",
+   "value": "$0"
+  },
+  "right": {
+   "label": "REQUISITOS",
+   "value": "0/8"
+  }
+ },
+ "ticker": "ANEXO 14: LISTA OFICIAL DE DONATARIAS  ·  FICHA 19/ISR (RMF 2026)  ·  TRÁMITE GRATUITO  ·  RESPUESTA EN MÁXIMO 3 MESES  ·  CONSTANCIA CON 6 MESES DE VIGENCIA  ·  DEDUCCIÓN HASTA 7 %  ·  GASTO DE ADMINISTRACIÓN MÁXIMO 5 %  ·  ",
+ "disclaimer": [
+  "Contenido educativo con ejemplos ilustrativos. No es asesoría fiscal.",
+  "Fuentes: SAT, ficha 19/ISR (DOF 29 dic 2025, mod. 17 jul 2026); LISR arts. 82 y 151; RLISR art. 138."
+ ],
+ "world": {
+  "home": {
+   "type": "comedor",
+   "label": "COMEDOR · A.C."
+  },
+  "lots": [
+   {
+    "type": "notaria",
+    "label": "NOTARÍA",
+    "step": "PASO 1"
+   },
+   {
+    "type": "registro",
+    "label": "REGISTRO PÚBLICO",
+    "step": "PASO 2"
+   },
+   {
+    "type": "gobierno",
+    "label": "AUTORIDAD",
+    "step": "PASO 3"
+   },
+   {
+    "type": "sat",
+    "label": "SAT",
+    "step": "PASO 4"
+   }
+  ],
+  "goal": "ANEXO 14"
+ },
+ "thumb": {
+  "title": [
+   "¿TU DONATIVO",
+   "ES *DEDUCIBLE*?"
+  ],
+  "sub": "4 PASOS PARA QUE UNA A.C. TE DÉ FACTURA",
+  "chip": "EXPLICADO"
+ },
+ "events": [
+  {
+   "at": "p01:^",
+   "do": "camera",
+   "target": "home",
+   "zoom": 1.0,
+   "dur": 0
+  },
+  {
+   "at": "p01:^",
+   "do": "actor",
+   "who": "presenter",
+   "x": -330,
+   "show": true,
+   "pose": "receipt",
+   "until": "p01:no es asi"
+  },
+  {
+   "at": "p01:^",
+   "do": "actor",
+   "who": "crowd",
+   "x": 300,
+   "show": true
+  },
+  {
+   "at": "p01:^",
+   "do": "label",
+   "text": "¿RECIBO DEDUCIBLE?",
+   "style": "blue"
+  },
+  {
+   "at": "p01:no es asi",
+   "do": "stamp",
+   "until": "p01:al final"
+  },
+  {
+   "at": "p01:no es asi",
+   "do": "label",
+   "text": "NO SIEMPRE",
+   "style": "blue"
+  },
+  {
+   "at": "p01:solo las que",
+   "do": "label",
+   "text": "SOLO SI EL SAT AUTORIZA",
+   "style": "gold"
+  },
+  {
+   "at": "p01:al final",
+   "do": "label",
+   "text": "4 PASOS · ¿CUÁNTO CUESTA?",
+   "style": "blue"
+  },
+  {
+   "at": "p01:al final",
+   "do": "pose",
+   "who": "presenter",
+   "pose": "point"
+  },
+  {
+   "at": "p03:^",
+   "do": "camera",
+   "target": "home",
+   "zoom": 1.0,
+   "dx": 40,
+   "dur": 0.8
+  },
+  {
+   "at": "p03:para dar",
+   "do": "camera",
+   "target": "map",
+   "dur": 1.3
+  },
+  {
+   "at": "p03:^",
+   "do": "actor",
+   "who": "crowd",
+   "show": false
+  },
+  {
+   "at": "p03:^",
+   "do": "label",
+   "text": "ASOCIACIÓN CIVIL · SIN FINES DE LUCRO",
+   "style": "blue"
+  },
+  {
+   "at": "p03:un comedor",
+   "do": "pop",
+   "text": "COMEDOR",
+   "sx": 250,
+   "sy": 660
+  },
+  {
+   "at": "p03:una escuela",
+   "do": "pop",
+   "text": "ESCUELA",
+   "sx": 540,
+   "sy": 640
+  },
+  {
+   "at": "p03:un refugio",
+   "do": "pop",
+   "text": "REFUGIO",
+   "sx": 830,
+   "sy": 660
+  },
+  {
+   "at": "p03:donataria autorizada",
+   "do": "label",
+   "text": "DONATARIA AUTORIZADA",
+   "style": "gold"
+  },
+  {
+   "at": "p03:anexo catorce",
+   "do": "goal"
+  },
+  {
+   "at": "p03:anexo catorce",
+   "do": "label",
+   "text": "ANEXO 14 · LISTA OFICIAL DEL SAT",
+   "style": "blue"
+  },
+  {
+   "at": "p05:^",
+   "do": "camera",
+   "target": "home",
+   "zoom": 1.0,
+   "dx": 80,
+   "dur": 1.0
+  },
+  {
+   "at": "p05:^",
+   "do": "actor",
+   "who": "beto",
+   "x": 290,
+   "show": true,
+   "pose": "hold"
+  },
+  {
+   "at": "p05:^",
+   "do": "label",
+   "text": "DON BETO · EJEMPLO ILUSTRATIVO",
+   "style": "blue"
+  },
+  {
+   "at": "p05:diez mil",
+   "do": "bills"
+  },
+  {
+   "at": "p05:diez mil",
+   "do": "label",
+   "text": "QUIERE DONAR $10,000",
+   "style": "gold"
+  },
+  {
+   "at": "p05:para que",
+   "do": "label",
+   "text": "¿LOS PUEDE DEDUCIR?",
+   "style": "blue"
+  },
+  {
+   "at": "p05:cuatro pasos",
+   "do": "label",
+   "text": "4 PASOS",
+   "style": "gold"
+  },
+  {
+   "at": "p06:^",
+   "do": "round",
+   "lot": 0,
+   "sigla": "ESCRITURA",
+   "label": "PASO 1 · LA ESCRITURA"
+  },
+  {
+   "at": "p06:^",
+   "do": "actor",
+   "who": "beto",
+   "show": false
+  },
+  {
+   "at": "p06:ante notario",
+   "do": "tile",
+   "i": 0
+  },
+  {
+   "at": "p06:ante notario",
+   "do": "label",
+   "text": "ANTE NOTARIO",
+   "style": "blue"
+  },
+  {
+   "at": "p06:un objeto",
+   "do": "tile",
+   "i": 1
+  },
+  {
+   "at": "p06:un objeto",
+   "do": "label",
+   "text": "OBJETO: ASISTENCIA O EDUCACIÓN",
+   "style": "blue"
+  },
+  {
+   "at": "p06:dos clausulas",
+   "do": "tile",
+   "i": 2
+  },
+  {
+   "at": "p06:dos clausulas",
+   "do": "label",
+   "text": "2 CLÁUSULAS",
+   "style": "gold"
+  },
+  {
+   "at": "p06:el patrimonio",
+   "do": "label",
+   "text": "EL PATRIMONIO, SOLO PARA SUS FINES",
+   "style": "blue"
+  },
+  {
+   "at": "p06:si cierra",
+   "do": "label",
+   "text": "SI CIERRA, PASA A OTRA DONATARIA",
+   "style": "blue"
+  },
+  {
+   "at": "p07:^",
+   "do": "round",
+   "lot": 1,
+   "sigla": "REGISTRO",
+   "label": "PASO 2 · EL REGISTRO"
+  },
+  {
+   "at": "p07:registro publico",
+   "do": "tile",
+   "i": 3
+  },
+  {
+   "at": "p07:registro publico",
+   "do": "label",
+   "text": "REGISTRO PÚBLICO",
+   "style": "blue"
+  },
+  {
+   "at": "p07:su rfc",
+   "do": "tile",
+   "i": 4
+  },
+  {
+   "at": "p07:su rfc",
+   "do": "label",
+   "text": "RFC + FIRMA ELECTRÓNICA",
+   "style": "gold"
+  },
+  {
+   "at": "p07:firma electronica",
+   "do": "tile",
+   "i": 5
+  },
+  {
+   "at": "p08:^",
+   "do": "round",
+   "lot": 2,
+   "sigla": "CONSTANCIA",
+   "label": "PASO 3 · LA CONSTANCIA"
+  },
+  {
+   "at": "p08:una autoridad",
+   "do": "label",
+   "text": "AUTORIDAD FEDERAL, ESTATAL O MUNICIPAL",
+   "style": "blue"
+  },
+  {
+   "at": "p08:certifica",
+   "do": "tile",
+   "i": 6
+  },
+  {
+   "at": "p08:certifica",
+   "do": "label",
+   "text": "CERTIFICA QUE SÍ DA EL SERVICIO",
+   "style": "gold"
+  },
+  {
+   "at": "p08:seis meses",
+   "do": "label",
+   "text": "VIGENCIA: 6 MESES O MÁS",
+   "style": "blue"
+  },
+  {
+   "at": "p09:^",
+   "do": "round",
+   "lot": 3,
+   "sigla": "19/ISR",
+   "label": "PASO 4 · LA SOLICITUD"
+  },
+  {
+   "at": "p09:se manda",
+   "do": "tile",
+   "i": 7
+  },
+  {
+   "at": "p09:se manda",
+   "do": "label",
+   "text": "PORTAL DEL SAT · FICHA 19/ISR",
+   "style": "blue"
+  },
+  {
+   "at": "p09:es gratis",
+   "do": "label",
+   "text": "¡GRATIS!",
+   "style": "gold"
+  },
+  {
+   "at": "p09:es gratis",
+   "do": "pose",
+   "who": "presenter",
+   "pose": "thumb"
+  },
+  {
+   "at": "p09:hasta tres",
+   "do": "label",
+   "text": "RESPUESTA: HASTA 3 MESES",
+   "style": "blue"
+  },
+  {
+   "at": "p09:$",
+   "do": "seal",
+   "text": "AUTORIZADA",
+   "sub": "ANEXO 14",
+   "until": "p11:no es para",
+   "dt": 0.05
+  },
+  {
+   "at": "p09:$",
+   "do": "check",
+   "lot": 3,
+   "dt": 0.05
+  },
+  {
+   "at": "p09:$",
+   "do": "badge",
+   "dt": 0.05
+  },
+  {
+   "at": "p09:$",
+   "do": "coins",
+   "dt": 0.1
+  },
+  {
+   "at": "p09:$",
+   "do": "counter",
+   "side": "left",
+   "value": "$10,000",
+   "dt": 0.2
+  },
+  {
+   "at": "p09:$",
+   "do": "label",
+   "text": "¡YA ES DONATARIA!",
+   "style": "gold",
+   "dt": 0.05
+  },
+  {
+   "at": "p09:$",
+   "do": "pose",
+   "who": "presenter",
+   "pose": "celebrate",
+   "dt": 0.05
+  },
+  {
+   "at": "p11:^",
+   "do": "camera",
+   "target": "map",
+   "dur": 1.2
+  },
+  {
+   "at": "p11:^",
+   "do": "label",
+   "text": "LO QUE NO TE DICEN",
+   "style": "gold"
+  },
+  {
+   "at": "p11:no es para",
+   "do": "card",
+   "lines": [
+    "NO ES",
+    "*PARA SIEMPRE*"
+   ],
+   "until": "p11:cada ano"
+  },
+  {
+   "at": "p11:cada ano",
+   "do": "card",
+   "lines": [
+    "CADA AÑO: *DECLARACIÓN*",
+    "+ INFORME DE TRANSPARENCIA"
+   ],
+   "until": "p11:y gasta"
+  },
+  {
+   "at": "p11:y gasta",
+   "do": "card",
+   "lines": [
+    "ADMINISTRACIÓN:",
+    "MÁXIMO *5 %* DE LOS DONATIVOS"
+   ],
+   "until": "p11:si no cumple"
+  },
+  {
+   "at": "p11:si no cumple",
+   "do": "card",
+   "lines": [
+    "SI NO CUMPLE,",
+    "*PIERDE* LA AUTORIZACIÓN"
+   ],
+   "until": "p11:y don beto"
+  },
+  {
+   "at": "p11:y don beto",
+   "do": "card",
+   "lines": [
+    "DON BETO DEDUCE HASTA EL *7 %*",
+    "DE LO QUE GANÓ EL AÑO ANTERIOR"
+   ],
+   "until": "p11:$",
+   "dt1": 0.3
+  },
+  {
+   "at": "p11:cada ano",
+   "do": "label",
+   "text": "CADA AÑO",
+   "style": "blue"
+  },
+  {
+   "at": "p11:y gasta",
+   "do": "label",
+   "text": "MÁX. 5 % EN ADMINISTRACIÓN",
+   "style": "blue"
+  },
+  {
+   "at": "p11:si no cumple",
+   "do": "label",
+   "text": "SI NO CUMPLE, LA PIERDE",
+   "style": "blue"
+  },
+  {
+   "at": "p11:y don beto",
+   "do": "label",
+   "text": "DEDUCES HASTA 7 %",
+   "style": "gold"
+  },
+  {
+   "at": "p13:^",
+   "do": "board",
+   "show": false
+  },
+  {
+   "at": "p13:^",
+   "do": "actor",
+   "who": "beto",
+   "x": 290,
+   "show": true,
+   "pose": "hold"
+  },
+  {
+   "at": "p13:^",
+   "do": "camera",
+   "target": "home",
+   "zoom": 0.9,
+   "dx": 60,
+   "dur": 1.0
+  },
+  {
+   "at": "p13:^",
+   "do": "bokeh"
+  },
+  {
+   "at": "p13:^",
+   "do": "card",
+   "lines": [
+    "BÚSCALA EN EL *ANEXO 14*",
+    "Y PIDE TU FACTURA"
+   ],
+   "until": "p13:ayudar con"
+  },
+  {
+   "at": "p13:ayudar con",
+   "do": "card",
+   "lines": [
+    "AYUDAR CON FACTURA",
+    "*TAMBIÉN TE AYUDA A TI*"
+   ],
+   "until": "p13:tu asociacion"
+  },
+  {
+   "at": "p13:tu asociacion",
+   "do": "bubble",
+   "lines": [
+    "¿TU ASOCIACIÓN",
+    "YA ES DONATARIA?"
+   ],
+   "sub": "TE LEO EN COMENTARIOS",
+   "until": "p14:^",
+   "dt1": -0.3
+  },
+  {
+   "at": "p13:tu asociacion",
+   "do": "pose",
+   "who": "presenter",
+   "pose": "present"
+  },
+  {
+   "at": "p14:^",
+   "do": "follow"
+  },
+  {
+   "at": "p14:^",
+   "do": "pose",
+   "who": "presenter",
+   "pose": "wave"
+  }
+ ],
+ "cover": {
+  "until": 1.4
+ }
+}
