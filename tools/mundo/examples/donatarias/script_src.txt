@@ -1,0 +1,15 @@
+#V|1|Gancho
+p01|Casi todos creen que cualquier asociación civil te da un recibo para deducir tu donativo. No es así: solo las que autoriza el SAT. Al final, los cuatro pasos para lograrlo, y cuánto cuesta.
+#V|2|Qué es
+p03|Una asociación civil es un grupo que se une sin fines de lucro: un comedor, una escuela, un refugio. Para dar recibos deducibles debe ser donataria autorizada, y aparecer en el Anexo catorce, la lista oficial del SAT.
+#V|3|Cómo funciona
+p05|Don Beto, nuestro ejemplo ilustrativo, quiere donar diez mil pesos al comedor de su colonia. Para que los deduzca, el comedor sigue cuatro pasos.
+p06|Paso uno: la escritura. Ante notario, con un objeto que la ley permite, como asistencia o educación, y dos cláusulas: el patrimonio solo sirve a sus fines y, si cierra, pasa a otra donataria.
+p07|Paso dos: el registro. La escritura se inscribe en el Registro Público, y la asociación saca su RFC y su firma electrónica.
+p08|Paso tres: la constancia. Una autoridad federal, estatal o municipal certifica que el comedor sí da el servicio, con seis meses de vigencia o más.
+p09|Paso cuatro: la solicitud. Se manda en el portal del SAT, con la ficha diecinueve. Es gratis, y el SAT tiene hasta tres meses para responder.
+#V|4|Lo que no te dicen
+p11|Lo que no te dicen: no es para siempre. Cada año presenta su declaración y su informe de transparencia, y gasta en administración máximo el cinco por ciento de los donativos. Si no cumple, la pierde. Y Don Beto deduce hasta el siete por ciento de lo que ganó el año anterior.
+#V|5|Gancho abierto
+p13|Antes de donar, búscala en el Anexo catorce y pide tu factura. Ayudar con factura también te ayuda a ti. ¿Tu asociación favorita ya es donataria? Te leo en comentarios.
+p14|Síguenos en El Foco.
