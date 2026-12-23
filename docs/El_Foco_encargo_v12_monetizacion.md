@@ -184,6 +184,8 @@ CARPETAS: proyecto /mnt/project-files/ (guiones en knowledge/claude/, marca en b
 14. **Noticias internacionales** (10 dic 2026): la búsqueda no se limita a México. Una noticia de fuera (Reserva Federal, inflación o empleo de EE. UU., aranceles, petróleo, China, mercados globales, empresas extranjeras) compite en la terna con las nacionales, siempre que se cuente por su efecto en México: peso, tasas de Banxico y crédito, precios, empleo, exportaciones o remesas (sección 4.2b).
 15. **Estilo v11** (14 dic 2026): gancho en forma de paradoja (4.0b), una idea y una cifra por escena con titular de 2 a 5 palabras, visuales animados que se arman con la voz, fuente en letra chica en cada escena con datos, cierre con una frase que se comparte (4.7 y 6) y textos de redes con la plantilla de 6 partes (8.6). Se replica la forma de explicar, **no la marca** de otras cuentas: nada de «in 90 seconds», su cuaderno ni su tipografía; El Foco conserva su etiqueta, colores y cierre.
 
+16. **Auditoría del guion** (22 dic 2026, vale desde la corrida del 23 dic): ningún video genera voz, se arma ni se programa sin pasar la auditoría de 4.6b, que compara cada afirmación con la fuente primaria. Nace del error del 22 dic (Volaris y Viva): se dijo «fusión» cuando el comunicado conjunto hablaba de un grupo con una controladora y dos aerolíneas independientes.
+
 Si hay conflicto: esta sección, después la sección 8 (publicación), después la 7 (voz y render), después la 6 (escenas), al final los textos del guion.
 
 ## 3. Orden de ejecución
@@ -191,14 +193,14 @@ Si hay conflicto: esta sección, después la sección 8 (publicación), después
 0. **Hora y entorno.** `TZ=America/Mexico_City date` para la fecha real. Si el repositorio REPO_MEDIOS ya está clonado en el directorio de trabajo, úsalo; si no, clónalo (con add_repo si hace falta). Lee `tools/README.md`: debe tener las secciones «Novedades v10» y «Novedades v11 · animado». Si falta la de v11, el motor v11 aún no está en `main`: avisa en el resumen y usa el encargo v10 (`knowledge/claude/El_Foco_encargo_v10_noticias_promocionables.md`). Instala lo que falte: `pip install --break-system-packages scipy soundfile pyloudnorm`; si `node -e "require('playwright')"` falla, `npm i -g playwright-core`. Carga con ToolSearch las herramientas de ElevenLabs (creative_list_voices, creative_create_flow, creative_generate_speech, creative_get_flow_run_status, creative_transcribe_audio, creative_generate_image, account_get_usage), Metricool y Buffer (sección 8.1).
 1. **Pre-vuelo de publicación** (sección 8.1). Nada se publica todavía.
 2. **Créditos.** `account_get_usage`: disponible = character_limit − character_count. Si no alcanza para el guion (≈ 4,400 caracteres × 1.2), no generes voz: entrega el guion y avisa. Dilo en el resumen.
-3. **Tema del día según el calendario (0b.1), noticia y guiones** (sección 4; en v12 con fases compartidas y propias, 0b.2), incluida la verificación previa (4.6), ANTES de cualquier voz.
+3. **Tema del día según el calendario (0b.1), noticia y guiones** (sección 4; en v12 con fases compartidas y propias, 0b.2), incluidas la verificación previa (4.6) y la **auditoría del guion (4.6b)**, ANTES de las escenas y de cualquier voz. Sin `auditoria.md` con resultado «APROBADA» no se pasa al paso 4.
 4. **Escenas** (sección 6): escribe `data/scenes.json` (modelo: `tools/examples/fed-peso-v11/`) y revísalo con la voz simulada (`fake_timeline.py` → `build.py` → `render.js verify`, mira la hoja de contacto con Read). Corrige hasta que `verify` salga sin problemas, salvo huecos que dependan de los tiempos reales.
 5. **Voz** (sección 7.1): un audio por fase, en paralelo, una sola toma. Descarga directa del MP3.
 6. **Voz maestra**: `master.py` por formato. Revisa `master_report.json`.
 7. **HTML real y verificación del motor**: `build.py` + `render.js verify`. Cero anclas faltantes, cero problemas, cero huecos. Revisa con Read `cuadro0.png` y las hojas de contacto.
 8. **Render, mezcla y verificación final**: primero el vertical (es el que más se publica), después el horizontal. `render.js video` → `mix.py` → `verify.py`. Revisa con Read el cuadro 0, dos cuadros de frases y el cierre de cada video.
 9. **Miniaturas** (sección 6.4; v12: tres variantes horizontales, 0b.3) y **carrusel** (0b.6).
-10. **Puerta, alojamiento y registro** (secciones 8.2 y 8.3).
+10. **Segunda vuelta de la auditoría** (4.6b, paso 5: titulares, portadas, miniaturas, carrusel, títulos y descripciones contra el guion auditado) y después **puerta, alojamiento y registro** (secciones 8.2 y 8.3).
 11. **Programación** (sección 8.4) y **verificación** (8.5).
 12. **Cierre** (sección 9).
 
@@ -284,6 +286,18 @@ c. Chequeo de jerga: términos usados, frase que explica cada uno y párrafo.
 d. Lectura de no experto: ¿qué pasó?, ¿en qué etapa está?, ¿por qué me importa?, ¿qué significa el término clave?, ¿qué no se sabe?, ¿qué sigue y cuándo? Lo que falte se agrega.
 e. Regenerar voz cuesta créditos: corrige todo antes.
 
+### 4.6b Auditoría del guion (obligatoria en cada video; decisión del dueño, 22 dic 2026)
+Se hace con el guion terminado y **antes de generar la voz, armar los videos o programar**. Vale para todos los tipos de video, para el segundo video del día (0b.10), para el carrusel y para cualquier versión rehecha. No es releer la tabla de 4.6: es volver a la fuente y buscar en qué se equivoca el guion.
+1. **Cada afirmación contra la fuente primaria.** Lista todas las afirmaciones de los dos guiones: cifras, fechas, nombres y cargos, y **qué tipo de operación o medida es**. Compara cada una con el comunicado oficial, el DOF, Banxico, el INEGI o la empresa. En operaciones entre empresas, el comunicado de las propias empresas; en leyes y reglas, el texto publicado en el DOF, con sus transitorios (a quién aplica, desde cuándo y qué queda fuera).
+2. **Dos fuentes por dato clave.** Al menos dos confiables, una de ellas la primaria cuando exista. Dos notas que copian el mismo cable cuentan como una.
+3. **Palabras con significado preciso.** «Fusión», «adquisición», «compra», «aprobado», «ley», «obligatorio», «desabasto», «quiebra» y parecidas solo se usan si la fuente primaria las usa para ese hecho. Si no, van las palabras del comunicado. Un titular de prensa no basta. Anota en la nota la frase de la fuente que respalda cada una.
+4. **Lo que no se confirma** se quita, o se dice como estimación nombrando a quien la hace («según…»). Nunca como hecho.
+5. **Todo dice lo mismo.** Titulares de escena (`headline_states` incluidos), portada, miniaturas y sus variantes, carrusel, pie de foto, texto alternativo, títulos, descripciones y etiquetas se comparan con el guion auditado: mismas cifras, mismos nombres, mismos verbos. Primera vuelta al escribirlos; segunda, sobre los archivos finales, antes de programar. Si el guion cambia, se repite en todos.
+6. **Nota de la auditoría.** Guarda `auditoria.md` en `/mnt/project-files/El_Foco/<yyyy-mm-dd>/` (o en la subcarpeta del segundo video), junto al video. Corta, con una tabla: `afirmación | fuente (organismo o medio, fecha, URL) | resultado` (confirmada / corregida / estimación atribuida / quitada). Debajo: palabras precisas revisadas, revisión de textos y portadas, y una última línea «Auditoría: APROBADA» o «NO APROBADA» con el motivo.
+7. **Error sin resolver: ese punto no se publica.** Se quita de todos los textos y se vuelve a revisar que el guion se entienda. Si el punto es el tema central, se cambia de tema; si ya no hay tiempo, no se genera voz ni se programa y se avisa al dueño.
+
+Si el sitio oficial no abre (hoy el entorno bloquea dof.gob.mx, gob.mx y diputados.gob.mx), busca con WebSearch limitado a ese dominio (`allowed_domains`: dof.gob.mx, gob.mx, el de la empresa) y anota «leído por extracto del buscador, no en la página». Si ni así aparece la primaria, el dato solo entra con la regla «Publicar sin esperar permiso» de 8.2: dos medios independientes y la atribución dicha. Esa regla no cubre el tipo de operación o medida: sin las palabras de la fuente primaria, se describe de forma neutral lo que pasó y no se usa el término preciso.
+
 ### 4.7 Estructura (v12: la de cada tipo está en 0b.8; lo de abajo detalla la NOTICIA)
 Las fases 1 a 4 de abajo son las compartidas. La «Fase 5 · Lo que te llevas» de abajo se reparte: en el vertical es la fase 5 «Gancho abierto» (0b.2) y en el horizontal va completa en la fase 7, después de «A fondo». La estructura E1-E5 del día (0b.4) cambia cómo se cuentan las fases 1 a 3.
 - **Fase 1 · Gancho** (8-12 s, 30-40 palabras): primera frase ≤ 12 palabras con la cifra o el cambio, su etapa («se anunció», «se negocia») y el «tú»; segunda frase con la paradoja o el giro (4.0b); tercera con la promesa que se cumple al final. Ejemplo (muestra del 9 dic): «Se anunció: desde enero, el salario mínimo sube diez punto cinco por ciento. Pero eso no quiere decir que vayas a vivir diez por ciento mejor. Al final te dejo tres preguntas para saber si a ti te alcanza.»
@@ -302,6 +316,7 @@ Español neutro con naturalidad mexicana, tono analítico y ágil. Sin paréntes
 
 ### 4.10 Archivos del guion
 - `data/script_src.txt` con el formato de `tools/README.md`: las fases compartidas llevan en `#V|N|Fase` y `#H|N|Fase` **el mismo texto y los mismos ids**; las propias de cada formato solo aparecen en su bloque (0b.2). Modelo de fases compartidas: `tools/README.md`, «Novedades v12».
+- `auditoria.md`: la nota de la auditoría del guion (4.6b).
 - `El_Foco_<fecha>_<tema>_guion.md`, en este orden: terna con puntajes (incluido «promocionable») y etapa real de la elegida; tres títulos (≤ 60 caracteres) y texto de miniatura; guion; ficha de datos (cifra, fuente, fecha y hora de publicación, marca); verificación previa; qué podría cambiar antes de publicar; recuento (palabras, frases, caracteres de voz) y suposiciones; al final, después de la voz, «Duración de la voz maestra» y palabras por segundo reales.
 
 ## 5. Ilustraciones
@@ -336,6 +351,7 @@ Desde v12 cada tarjeta lleva `kind` con el distintivo del tipo (0b.9) y hay tres
 ## 7. Voz, render y verificación
 
 ### 7.1 Voz (ElevenLabs)
+- **Antes de la primera llamada**: `auditoria.md` existe y termina en «Auditoría: APROBADA» (4.6b). Si no, no se genera voz.
 - Confirma con creative_list_voices (search «Bella») el voice_id premade hpp4J3VqNfWAUOO0d1Us.
 - **Un solo lienzo** (creative_create_flow «El Foco - <tema>»). Un audio por fase con el texto de esa fase (párrafos separados por línea en blanco), eleven_v4, sin voice_settings, generations_count 1. Lanza todas las fases (compartidas y propias de cada formato) en paralelo, una vez cada una. Nunca repitas una llamada para reintentar.
 - Lee el estado con creative_get_flow_run_status y descarga cada MP3 directo con `curl -sSfL -o vertical/audio/fN.mp3 "<content_url completo, con response-content-disposition>"`; comprueba código 200, tamaño > 0 y duración con ffprobe. Si la descarga responde 403 o el host está bloqueado, no generes más voz: entrega el guion y el paquete, y avisa que hay que activar «Allow network egress» en Settings > Capabilities.
@@ -376,11 +392,12 @@ b. Dos fuentes independientes (una primaria, o dos agencias o medios confiables 
 c. Rechequeo de vigencia: una búsqueda nueva sobre la noticia en los 60 minutos previos a programar. Si hay un cambio material (cifra oficial nueva, desmentido, reversión): borrador en las dos herramientas y explicación en el resumen.
 d. URL de medios válida (8.3).
 e. Hora al menos 90 minutos en el futuro y entre las 07:00 y las 21:59 locales.
-Si falla a o b: no crees nada y entrega el paquete con el motivo. c: borrador (Metricool draft true; Buffer saveToDraft true). d: modo paquete. e: siguiente mejor hora.
+f. **Auditoría del guion** (4.6b) aprobada, con la segunda vuelta hecha sobre los archivos y textos finales y la nota guardada junto al video.
+Si falla a, b o f: no crees nada y entrega el paquete con el motivo. c: borrador (Metricool draft true; Buffer saveToDraft true). d: modo paquete. e: siguiente mejor hora.
 **Publicar sin esperar permiso (decisión del dueño, 15 dic 2026).** Cuando el video queda listo y lo único que falta es el visto bueno del dueño, se programa en los horarios de siempre sin esperar su respuesta. El caso típico: la fuente primaria u oficial no abre (error del sitio o bloqueo del proxy del entorno) y solo hay notas de agencias o medios confiables. Se publica así cuando se cumple todo esto:
 - Al menos dos agencias o medios confiables e independientes (Reuters, AP, AFP, Bloomberg, EFE, o un medio mexicano de la lista de 4.2b) reportan lo mismo, y ninguna fuente lo contradice ni lo desmiente.
 - Las fuentes se atribuyen: en la voz («según Reuters y AFP…»), en la línea de fuente de las escenas con esas cifras y en las descripciones de las redes. Lo que solo dicen fuentes anónimas se presenta como reportado, nunca como hecho confirmado ni con vocabulario de una etapa más avanzada.
-- Las demás condiciones de la puerta (a, c, d, e y el resto de b) se cumplen.
+- Las demás condiciones de la puerta (a, c, d, e, f y el resto de b) se cumplen.
 El resumen de la sección 9 lo dice al inicio: qué se publicó así, por qué faltó la primaria, qué fuentes se usaron y qué dominio conviene permitir. Siguen siendo paradas duras, aunque nadie conteste: verificación técnica fallida (a), datos sin confirmar o fuentes que se contradicen (b), cambio material en el rechequeo (c, borrador) y falta de URL válida (d, paquete). Un tema que ya se programó desde otra tarea o hilo no se duplica: revisa antes las colas de Buffer y Metricool.
 
 ### 8.3 Alojamiento y registro
@@ -428,6 +445,7 @@ El resumen de la sección 9 lo dice al inicio: qué se publicó así, por qué f
 2. Envía el mensaje final con la herramienta de mensajes disponible (post_message, o SendUserMessage si es la que hay), adjuntando el guion, los dos MP4 y las dos miniaturas (attached_outputs con las rutas de `/mnt/project-files/`, o SendUserFile). Contenido, breve:
    - **Primero, la lista de revisión de 5-10 minutos** (v12, 0b.5): horas de cada publicación y cómo cancelarla (plannerUrl de Metricool, id de Buffer); tipo del día y estructura; los 3 títulos con sus 3 miniaturas horizontales; la primera frase (lo que se oye en los primeros 3 segundos); la lista de cifras con su fuente; si el tema es de política o dinero sensible, el aviso de anuncios limitados (revisar el ícono de monetización en YouTube Studio); y las tareas que solo él puede hacer (comentario fijado en el Short con el enlace al largo, video relacionado, lista por serie, responder comentarios en la primera hora). Si no hace nada, todo sale a su hora.
    - Si se publicó sin esperar permiso (8.2), dilo después de la lista: qué se publicó así, por qué faltó la primaria, qué fuentes se atribuyeron y qué dominio conviene permitir.
+   - **Auditoría del guion** (4.6b): una línea con cuántas afirmaciones se revisaron, qué se corrigió o se quitó, y lo que quedó sin fuente primaria. Adjunta `auditoria.md`.
    - Título del día, etapa real de la noticia y por qué se eligió (una línea), y la paradoja del gancho.
    - Visuales animados usados (tipos y cuántos) y la frase que se comparte.
    - **PROMOCIONABLE: sí / no** (y el motivo si es «no»), con el resultado del chequeo 4.6 b.
