@@ -1,0 +1,529 @@
+{
+ "brand": "CANAL DE PRUEBA · CUENTAS SEGURAS",
+ "tiles": [
+  "ENLACES",
+  "CLAVE",
+  "GESTOR",
+  "DISTINTAS",
+  "2 PASOS",
+  "CÓDIGO",
+  "SESIONES",
+  "CUENTAS"
+ ],
+ "counters": {
+  "left": {
+   "label": "CASAS PROTEGIDAS",
+   "value": "0"
+  },
+  "right": {
+   "label": "AVANCE",
+   "value": "0/8"
+  }
+ },
+ "ticker": "UNA CLAVE POR CUENTA  ·  GESTOR DE CONTRASEÑAS  ·  VERIFICACIÓN EN DOS PASOS  ·  CIERRA SESIONES VIEJAS  ·  NO COMPARTAS TU CÓDIGO  ·  ",
+ "disclaimer": [
+  "Contenido educativo con ejemplos ilustrativos.",
+  "Ejemplo de formato: aquí van las fuentes del video con su fecha."
+ ],
+ "world": {
+  "home": {
+   "type": "casa",
+   "label": "TUS CUENTAS"
+  },
+  "lots": [
+   {
+    "type": "panel",
+    "icon": "documento",
+    "color": "#3B4F8F",
+    "label": "CORREO",
+    "step": "PASO 1"
+   },
+   {
+    "type": "panel",
+    "icon": "candado",
+    "color": "#7A3E5C",
+    "label": "GESTOR",
+    "step": "PASO 2"
+   },
+   {
+    "type": "panel",
+    "icon": "telefono",
+    "color": "#2F7F86",
+    "label": "DOS PASOS",
+    "step": "PASO 3"
+   },
+   {
+    "type": "almacen",
+    "icon": "engrane",
+    "label": "LIMPIEZA",
+    "step": "PASO 4"
+   }
+  ],
+  "goal": "A SALVO"
+ },
+ "screen": [
+  [
+   "cuatro pasos",
+   "4 pasos"
+  ]
+ ],
+ "thumb": {
+  "title": [
+   "TU CONTRASEÑA",
+   "NO *ALCANZA*"
+  ],
+  "sub": "4 PASOS PARA CERRAR LA PUERTA",
+  "chip": "EXPLICADO",
+  "badge": "CUENTAS SEGURAS"
+ },
+ "cover": {
+  "until": 1.4
+ },
+ "events": [
+  {
+   "at": "p01:^",
+   "do": "camera",
+   "target": "home",
+   "zoom": 1.0,
+   "dur": 0
+  },
+  {
+   "at": "p01:^",
+   "do": "actor",
+   "who": "presenter",
+   "x": -330,
+   "show": true,
+   "pose": "finger"
+  },
+  {
+   "at": "p01:^",
+   "do": "actor",
+   "who": "crowd",
+   "x": 300,
+   "show": true
+  },
+  {
+   "at": "p01:^",
+   "do": "label",
+   "text": "¿BASTA UNA BUENA CONTRASEÑA?",
+   "style": "blue"
+  },
+  {
+   "at": "p01:y aun asi",
+   "do": "label",
+   "text": "NO SIEMPRE",
+   "style": "gold"
+  },
+  {
+   "at": "p01:si se filtra",
+   "do": "label",
+   "text": "UNA FILTRACIÓN ABRE TODAS",
+   "style": "blue"
+  },
+  {
+   "at": "p01:hoy cierras",
+   "do": "label",
+   "text": "CIÉRRALA EN 4 PASOS",
+   "style": "gold"
+  },
+  {
+   "at": "p01:hoy cierras",
+   "do": "pose",
+   "who": "presenter",
+   "pose": "point"
+  },
+  {
+   "at": "p01:larga",
+   "do": "label",
+   "text": "LARGA, RARA Y PERFECTA",
+   "style": "blue"
+  },
+  {
+   "at": "p01:abre todos",
+   "do": "label",
+   "text": "UNA ABRE LAS DEMÁS",
+   "style": "blue"
+  },
+  {
+   "at": "p02:perder esa",
+   "do": "label",
+   "text": "PIERDES LA CALLE ENTERA",
+   "style": "blue"
+  },
+  {
+   "at": "p02:^",
+   "do": "actor",
+   "who": "crowd",
+   "show": false
+  },
+  {
+   "at": "p02:^",
+   "do": "camera",
+   "target": "map",
+   "dur": 1.2
+  },
+  {
+   "at": "p02:^",
+   "do": "label",
+   "text": "TUS CUENTAS SON UNA CALLE",
+   "style": "blue"
+  },
+  {
+   "at": "p02:tu correo",
+   "do": "pop",
+   "text": "CORREO",
+   "sx": 200,
+   "sy": 640
+  },
+  {
+   "at": "p02:tu banco",
+   "do": "pop",
+   "text": "BANCO",
+   "sx": 430,
+   "sy": 680
+  },
+  {
+   "at": "p02:tus redes",
+   "do": "pop",
+   "text": "REDES",
+   "sx": 650,
+   "sy": 640
+  },
+  {
+   "at": "p02:tu celular",
+   "do": "pop",
+   "text": "CELULAR",
+   "sx": 880,
+   "sy": 680
+  },
+  {
+   "at": "p02:si una sola",
+   "do": "label",
+   "text": "UNA LLAVE PARA TODO: MALA IDEA",
+   "style": "gold"
+  },
+  {
+   "at": "p02:perder esa",
+   "do": "goal"
+  },
+  {
+   "at": "p03:^",
+   "do": "round",
+   "lot": 0,
+   "sigla": "CORREO",
+   "label": "PASO 1"
+  },
+  {
+   "at": "p03:es la casa",
+   "do": "label",
+   "text": "LA CASA PRINCIPAL",
+   "style": "blue"
+  },
+  {
+   "at": "p03:ahi llegan",
+   "do": "label",
+   "text": "AHÍ LLEGAN LOS ENLACES",
+   "style": "blue"
+  },
+  {
+   "at": "p03:enlaces",
+   "do": "tile",
+   "i": 0
+  },
+  {
+   "at": "p03:una clave",
+   "do": "tile",
+   "i": 1
+  },
+  {
+   "at": "p03:una clave",
+   "do": "label",
+   "text": "CLAVE ÚNICA",
+   "style": "gold"
+  },
+  {
+   "at": "p03:una clave",
+   "do": "counter",
+   "side": "left",
+   "value": "1"
+  },
+  {
+   "at": "p03:que no uses",
+   "do": "label",
+   "text": "NO LA REPITAS EN OTRO LADO",
+   "style": "blue"
+  },
+  {
+   "at": "p04:^",
+   "do": "round",
+   "lot": 1,
+   "sigla": "GESTOR",
+   "label": "PASO 2"
+  },
+  {
+   "at": "p04:es una caja",
+   "do": "label",
+   "text": "UNA CAJA FUERTE DE CLAVES",
+   "style": "blue"
+  },
+  {
+   "at": "p04:crea",
+   "do": "tile",
+   "i": 2
+  },
+  {
+   "at": "p04:una clave distinta",
+   "do": "tile",
+   "i": 3
+  },
+  {
+   "at": "p04:una clave distinta",
+   "do": "label",
+   "text": "UNA DISTINTA POR CUENTA",
+   "style": "gold"
+  },
+  {
+   "at": "p04:una clave distinta",
+   "do": "counter",
+   "side": "left",
+   "value": "2"
+  },
+  {
+   "at": "p04:tu solo",
+   "do": "label",
+   "text": "TÚ MEMORIZAS UNA",
+   "style": "blue"
+  },
+  {
+   "at": "p04:de varias",
+   "do": "label",
+   "text": "LARGA, DE VARIAS PALABRAS",
+   "style": "blue"
+  },
+  {
+   "at": "p05:^",
+   "do": "round",
+   "lot": 2,
+   "sigla": "2 PASOS",
+   "label": "PASO 3"
+  },
+  {
+   "at": "p05:activa",
+   "do": "tile",
+   "i": 4
+  },
+  {
+   "at": "p05:activa",
+   "do": "label",
+   "text": "ACTIVA LA VERIFICACIÓN",
+   "style": "blue"
+  },
+  {
+   "at": "p05:asi aunque",
+   "do": "label",
+   "text": "AUNQUE TENGAN TU CLAVE",
+   "style": "blue"
+  },
+  {
+   "at": "p05:el codigo",
+   "do": "tile",
+   "i": 5
+  },
+  {
+   "at": "p05:el codigo",
+   "do": "label",
+   "text": "LES FALTA EL CÓDIGO",
+   "style": "gold"
+  },
+  {
+   "at": "p05:el codigo",
+   "do": "counter",
+   "side": "left",
+   "value": "3"
+  },
+  {
+   "at": "p06:^",
+   "do": "round",
+   "lot": 3,
+   "sigla": "LIMPIEZA",
+   "label": "PASO 4"
+  },
+  {
+   "at": "p06:abre la",
+   "do": "label",
+   "text": "REVISA TUS DISPOSITIVOS",
+   "style": "blue"
+  },
+  {
+   "at": "p06:cierra los",
+   "do": "tile",
+   "i": 6
+  },
+  {
+   "at": "p06:cierra los",
+   "do": "label",
+   "text": "CIERRA LOS QUE NO CONOCES",
+   "style": "blue"
+  },
+  {
+   "at": "p06:borra las",
+   "do": "tile",
+   "i": 7
+  },
+  {
+   "at": "p06:borra las",
+   "do": "label",
+   "text": "BORRA CUENTAS VIEJAS",
+   "style": "gold"
+  },
+  {
+   "at": "p06:borra las",
+   "do": "counter",
+   "side": "left",
+   "value": "4"
+  },
+  {
+   "at": "p06:de dispositivos",
+   "do": "label",
+   "text": "CELULARES, COMPUTADORAS, TELES",
+   "style": "blue"
+  },
+  {
+   "at": "p07:cuatro casas",
+   "do": "label",
+   "text": "4 CASAS, 4 CERRADURAS",
+   "style": "gold"
+  },
+  {
+   "at": "p07:y nadie serio",
+   "do": "label",
+   "text": "CUIDADO CON LAS LLAMADAS",
+   "style": "blue"
+  },
+  {
+   "at": "p07:^",
+   "do": "camera",
+   "target": "map",
+   "dur": 1.2
+  },
+  {
+   "at": "p07:^",
+   "do": "check",
+   "lot": 3
+  },
+  {
+   "at": "p07:^",
+   "do": "seal",
+   "text": "4 DE 4",
+   "sub": "8/8",
+   "until": "p07:ojo"
+  },
+  {
+   "at": "p07:^",
+   "do": "coins"
+  },
+  {
+   "at": "p07:^",
+   "do": "label",
+   "text": "¡CALLE PROTEGIDA!",
+   "style": "gold"
+  },
+  {
+   "at": "p07:^",
+   "do": "badge",
+   "text": "CALLE PROTEGIDA"
+  },
+  {
+   "at": "p07:ojo",
+   "do": "card",
+   "lines": [
+    "NINGÚN PASO",
+    "TE HACE *INVENCIBLE*"
+   ],
+   "until": "p07:y nadie serio"
+  },
+  {
+   "at": "p07:ojo",
+   "do": "label",
+   "text": "OJO CON ESTO",
+   "style": "blue"
+  },
+  {
+   "at": "p07:y nadie serio",
+   "do": "card",
+   "lines": [
+    "¿TE PIDEN TU CÓDIGO?",
+    "*CUELGA*"
+   ],
+   "until": "p07:$"
+  },
+  {
+   "at": "p07:si te lo",
+   "do": "label",
+   "text": "NUNCA DES TU CÓDIGO",
+   "style": "gold"
+  },
+  {
+   "at": "p08:^",
+   "do": "board",
+   "show": false
+  },
+  {
+   "at": "p08:^",
+   "do": "camera",
+   "target": "home",
+   "zoom": 0.9,
+   "dx": 60,
+   "dur": 1.0
+  },
+  {
+   "at": "p08:^",
+   "do": "bokeh"
+  },
+  {
+   "at": "p08:^",
+   "do": "card",
+   "lines": [
+    "UNA LLAVE",
+    "*POR PUERTA*"
+   ],
+   "until": "p08:y una segunda"
+  },
+  {
+   "at": "p08:y una segunda",
+   "do": "card",
+   "lines": [
+    "UNA SEGUNDA LLAVE",
+    "*PARA LA PRINCIPAL*"
+   ],
+   "until": "p08:cual paso"
+  },
+  {
+   "at": "p08:cual paso",
+   "do": "bubble",
+   "lines": [
+    "¿CUÁL PASO",
+    "TE FALTA?"
+   ],
+   "sub": "COMENTA «LLAVE»",
+   "until": "p09:^",
+   "dt1": -0.3
+  },
+  {
+   "at": "p08:cual paso",
+   "do": "pose",
+   "who": "presenter",
+   "pose": "present"
+  },
+  {
+   "at": "p09:^",
+   "do": "follow"
+  },
+  {
+   "at": "p09:^",
+   "do": "pose",
+   "who": "presenter",
+   "pose": "wave"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "channel": {"name": "NOMBRE DEL CANAL", "tagline": "Frase corta del canal", "handle": "@cuenta", "logo": null},
+ "voice": {"provider": "ElevenLabs", "voice_id": "hpp4J3VqNfWAUOO0d1Us", "voice_name": "Bella", "model_id": "eleven_v4", "tempo": 1.25},
+ "presenter": {"skin": "#D9A27A", "hair": "#3A2418", "hair_style": "corto", "jacket": "#7A3E9D", "tie": "#E2C27A", "glasses": false, "pants": "#1B2146"},
+ "second": {"skin": "#C98E64", "shirt": "#2F7F86", "holds": "nada"},
+ "coin": "$"
+}
