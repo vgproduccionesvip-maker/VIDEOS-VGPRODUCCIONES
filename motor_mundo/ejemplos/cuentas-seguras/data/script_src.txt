@@ -1,0 +1,14 @@
+#V|1|Gancho
+p01|Tu contraseña puede ser larga, rara y perfecta, y aun así no alcanzar. Si se filtra en un sitio, abre todos los demás. Hoy cierras esa puerta en cuatro pasos.
+#V|2|Mapa
+p02|Piensa en tus cuentas como una calle: tu correo, tu banco, tus redes, tu celular. Si una sola llave abre todas las casas, perder esa llave es perder la calle entera.
+#V|3|Rondas
+p03|Paso uno: el correo. Es la casa principal, porque ahí llegan los enlaces para cambiar las demás contraseñas. Ponle una clave única, que no uses en ningún otro lado.
+p04|Paso dos: el gestor. Es una caja fuerte que crea y recuerda una clave distinta para cada cuenta. Tú solo memorizas una, larga, de varias palabras.
+p05|Paso tres: la segunda llave. Activa la verificación en dos pasos. Así, aunque alguien tenga tu clave, le falta el código que está en tu celular.
+p06|Paso cuatro: la limpieza. Abre la lista de dispositivos conectados, cierra los que no reconoces y borra las cuentas que ya no usas.
+#V|4|Resultado
+p07|Mira la calle ahora: cuatro casas, cuatro cerraduras distintas. Ojo: ningún paso te hace invencible. Y nadie serio te pide tu código por teléfono; si te lo piden, cuelga.
+#V|5|Llamado
+p08|Una llave por puerta, y una segunda llave para la principal. ¿Cuál paso te falta? Escribe la palabra llave en los comentarios.
+p09|Síguenos para el próximo.
