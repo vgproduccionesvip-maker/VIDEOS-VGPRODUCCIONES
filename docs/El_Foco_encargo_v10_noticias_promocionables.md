@@ -1,19 +1,19 @@
 # Encargo v10 · El Foco · la noticia del día en ≤ 90 segundos, promocionable
 
-Versión del 9 de diciembre de 2026. Sustituye al encargo v9 (y a v8, v7, v6 y v4): **no hace falta leer ninguno de ellos**. Todo lo necesario está aquí y en `tools/README.md` del repositorio (sección «Novedades v10»).
+Versión del 9 de diciembre de 2026, ampliada el 10 de diciembre de 2026 con **noticias internacionales** (decisión 14 y sección 4.2b) y con **nombres de políticos permitidos por transparencia** (decisión 5b y sección 4.0). Sustituye al encargo v9 (y a v8, v7, v6 y v4): **no hace falta leer ninguno de ellos**. Todo lo necesario está aquí y en `tools/README.md` del repositorio (sección «Novedades v10»).
 
-Qué es: cada día, a las 5:00 (hora de la Ciudad de México), sin nadie atento, se elige la noticia económica o de negocios más relevante del día anterior para México que se pueda contar **desde el bolsillo de quien la ve**, se escribe **un solo guion de 80-89 segundos** (nunca más de 90) en **modo promocionable** (sección 4.0), se genera **una sola voz**, y con ella el motor fijo del repositorio produce los dos videos (vertical y horizontal) y las dos miniaturas. Se dejan programadas cinco publicaciones: YouTube (video y Short) por Metricool; Instagram, TikTok y Facebook por Buffer.
+Qué es: cada día, a las 5:00 (hora de la Ciudad de México), sin nadie atento, se elige la noticia económica o de negocios más relevante del día anterior, **de México o del mundo**, que se pueda contar **desde su efecto en México y en el bolsillo de quien la ve**, se escribe **un solo guion de 80-89 segundos** (nunca más de 90), que puede nombrar a políticos e instituciones por transparencia (sección 4.0), se genera **una sola voz**, y con ella el motor fijo del repositorio produce los dos videos (vertical y horizontal) y las dos miniaturas. Se dejan programadas cinco publicaciones: YouTube (video y Short) por Metricool; Instagram, TikTok y Facebook por Buffer.
 
 Por qué cambió (datos de la prueba pagada en TikTok del 8 dic 2026, 118 MXN): el video con portada oscura y texto enorme retuvo 56 % a 2 s; los que arrancaban en papel claro con texto chico, 16-38 %. La vista completa fue de 0.3-1 % en videos de 1:50 a 3:00. Cuatro anuncios se rechazaron por «contenido político»: textos o audio que nombraban al gobierno, la jefa de Estado, el Senado, el Congreso, partidos o votaciones.
 
 ## 1. Parámetros y datos fijos
 
 ```
-TEMA: vacío = la noticia principal de ayer (horario CDMX). Si el mensaje de la tarea trae tema, úsalo con las mismas reglas.
+TEMA: vacío = la noticia principal de ayer (horario CDMX), nacional o internacional con efecto en México (4.2b). Si el mensaje de la tarea trae tema, o si /mnt/project-files/El_Foco/tema_prioritario.md trae un tema con la fecha de hoy, úsalo con las mismas reglas (puerta 8.2 incluida).
 FORMATO: ambos (vertical | horizontal)
 MODO_PUBLICACION: programar (borrador | paquete). Publicar directo si pasa la puerta (sección 8.2).
 DURACION: 80-89 s por video, tope duro 90 s (los dos formatos usan la misma voz).
-MODO_PROMOCIONABLE: sí (sección 4.0). Solo el dueño puede pedir un día «no promocionable» en el mensaje de la tarea.
+NOMBRES_POLITICOS: sí por transparencia (sección 4.0, 10 dic 2026). Solo el dueño puede pedir «sin nombres» para un video (en el mensaje de la tarea o en tema_prioritario.md); entonces se aplica la lista de 4.0 y el video queda promocionable.
 DECLARAR_IA_EN_PLATAFORMAS: sí
 REPO_MEDIOS: vgproduccionesvip-maker/videos-vgproducciones (público). Medios en media/<yyyy-mm-dd>/. Motor en tools/. Registro de temas en registro/temas.md.
 METRICOOL: marca «elfocodeldinero», blogId 8460813, zona America/Mexico_City (−06:00), plan Starter. Solo YouTube; respaldo de las otras tres redes.
@@ -30,7 +30,7 @@ CARPETAS: proyecto /mnt/project-files/ (guiones en knowledge/claude/, marca en b
 3. **Una noticia por día**: un vertical y un horizontal. Sin Shorts extra.
 4. **Voz a 1.25x, fija** (4 dic 2026): se acelera con ffmpeg atempo dentro de `master.py`. Ni más ni menos.
 5. **Duración** (9 dic 2026; sustituye la del 7 dic): los dos videos duran 80-89 s, **nunca más de 90 s**. Es la misma narración en los dos formatos. Menos datos, una sola idea bien contada.
-5b. **Modo promocionable** (9 dic 2026): ni el audio ni el texto en pantalla ni los textos de redes nombran gobiernos, funcionarios, legisladores, partidos, votaciones ni elecciones (sección 4.0). La noticia se cuenta por su efecto en el bolsillo.
+5b. **Nombres por transparencia** (10 dic 2026; sustituye el modo promocionable obligatorio del 9 dic): el audio, el texto en pantalla y los textos de redes pueden nombrar a políticos, funcionarios, legisladores, el Congreso, el Senado, partidos y presidentes de bancos centrales cuando quién decidió es parte de la noticia, salvo que el dueño pida «sin nombres» para ese video. La noticia se sigue contando por su efecto en el bolsillo y con equilibrio. Un video que nombra a alguien de la lista de 4.0 queda «PROMOCIONABLE: no» (las plataformas lo rechazan como anuncio político), pero se publica orgánico igual.
 6. **Diseño cuaderno** con el motor fijo de `tools/` (papel rayado claro, titulares serif con palabra clave en itálica carmesí, gráficas a mano con rough.js, acento ámbar). Etiqueta fija «El Foco» arriba a la izquierda. Sin marca de «Generado con IA» dentro del video.
 7. **Portada «golpe»** (9 dic 2026; sustituye la portada clara del 7 dic): del cuadro 0 al final de la primera frase (máx. 3 s) se ve la tarjeta de alto contraste de la miniatura (fondo de color, 2-4 palabras enormes, cifra en chip ámbar). La pone el motor con `"cover": {"hook": true}`; se verifica.
 8. **Subtítulos por frase en el vertical** (8 dic 2026; antes estaban prohibidos): bloques de hasta 5 palabras con la palabra activa en carmesí, en la banda inferior segura. El horizontal no lleva subtítulos.
@@ -39,6 +39,7 @@ CARPETAS: proyecto /mnt/project-files/ (guiones en knowledge/claude/, marca en b
 11. **Reparto de publicación** (7 dic 2026): YouTube por Metricool; Instagram, TikTok y Facebook por Buffer, con Metricool como respaldo automático red por red. Nunca la misma red por las dos herramientas.
 12. **Declaración de IA** en cada plataforma (sección 8).
 13. **Temas con debate**: equilibrio obligatorio; el video explica, no toma partido ni recomienda comprar, vender o votar.
+14. **Noticias internacionales** (10 dic 2026): la búsqueda no se limita a México. Una noticia de fuera (Reserva Federal, inflación o empleo de EE. UU., aranceles, petróleo, China, mercados globales, empresas extranjeras) compite en la terna con las nacionales, siempre que se cuente por su efecto en México: peso, tasas de Banxico y crédito, precios, empleo, exportaciones o remesas (sección 4.2b).
 
 Si hay conflicto: esta sección, después la sección 8 (publicación), después la 7 (voz y render), después la 6 (escenas), al final los textos del guion.
 
@@ -62,26 +63,29 @@ Si una herramienta imprescindible falta (ElevenLabs o búsqueda web), avisa qué
 
 ## 4. Noticia y guion
 
-### 4.0 Modo promocionable (regla dura, 9 dic 2026)
-Por qué: TikTok prohíbe en anuncios y en «Promocionar» todo contenido político, que para su política incluye **hacer referencia** a funcionarios ejecutivos, legislativos o judiciales en activo, candidatos o partidos, y abogar a favor o en contra de resultados, procesos o propuestas legislativas, judiciales o ejecutivas (Política, gobiernos y elecciones, actualizada en julio de 2026). Meta trata «Economía» como tema social en México: un anuncio que la analice o debata necesita autorización y «Pagado por»; nombrar a una figura política o su cargo también. Google (YouTube) trata como anuncio electoral en México todo lo que mencione un partido, coalición, funcionario electo actual o candidato. Lo orgánico sí puede hablar de política en TikTok y YouTube, pero Instagram deja de recomendar a quien no te sigue lo que considera político. Por eso el video del día se hace promocionable por diseño.
+### 4.0 Nombres de políticos y promoción pagada (cambio del 10 dic 2026)
+**Regla vigente**: por transparencia, el video puede nombrar a quien decidió (nombre y cargo), a instituciones políticas, partidos y presidentes de bancos centrales, de México o de otros países, con atribución y sin juicios de valor. La lista de abajo ya no prohíbe: sirve para (1) decidir la línea PROMOCIONABLE del resumen (si el video usa cualquiera de esos términos, «PROMOCIONABLE: no», y el motivo) y (2) los videos en que el dueño pida «sin nombres», donde sí es regla dura. Siguen vigentes siempre: sin juicios de valor sobre una política pública, sin llamados a apoyar u oponerse a una medida y «No disfrazar» (abajo).
 
-**Lista roja** (no va en audio, texto en pantalla, portada, miniatura, títulos ni textos de redes de Instagram, TikTok y Facebook):
+Por qué importa para la promoción: TikTok prohíbe en anuncios y en «Promocionar» todo contenido político, que para su política incluye **hacer referencia** a funcionarios ejecutivos, legislativos o judiciales en activo, candidatos o partidos, y abogar a favor o en contra de resultados, procesos o propuestas legislativas, judiciales o ejecutivas (Política, gobiernos y elecciones, actualizada en julio de 2026). Meta trata «Economía» como tema social en México: un anuncio que la analice o debata necesita autorización y «Pagado por»; nombrar a una figura política o su cargo también. Google (YouTube) trata como anuncio electoral en México todo lo que mencione un partido, coalición, funcionario electo actual o candidato. Lo orgánico sí puede hablar de política en TikTok y YouTube, pero Instagram deja de recomendar a quien no te sigue lo que considera político. Por eso un video con nombres no se puede promocionar; el dueño decidió (10 dic 2026) priorizar la transparencia.
+
+**Lista roja** (lo que impide promocionar; regla dura solo en videos «sin nombres»: entonces no va en audio, texto en pantalla, portada, miniatura, títulos ni textos de redes de Instagram, TikTok y Facebook):
 - Nombres o cargos de personas del gobierno: presidenta/presidente, secretario(a), gobernador(a), senador(a), diputado(a), legislador(a), ministro(a), juez(a), alcalde(sa), «jefa de Estado», ni de otros países (Trump, la Casa Blanca, el Senado de EE. UU.).
 - Instituciones de decisión política: gobierno (federal, estatal o de otro país), Congreso, Senado, Cámara, comisión legislativa, Palacio Nacional, «la mañanera», tribunales y la Corte.
 - Partidos, coaliciones, votaciones, elecciones, referendos, reformas «aprobadas por» alguien, iniciativas de ley, campañas.
 - Juicios de valor sobre una política pública («acierto», «fracaso», «error del gobierno»), llamados a apoyar u oponerse a una medida.
 - Datos de la historia política (sexenios, nombres de expresidentes, votaciones pasadas como la de 1998).
 
-**Lo que sí se puede** (y es como se cuenta la noticia):
+**Cómo contarla sin nombres** (obligatorio en videos «sin nombres»; útil siempre que el nombre no aporte):
 - La decisión en voz pasiva y con su etapa real: «se anunció», «se propuso», «se publicó», «ya aplica desde…», «se negocia». Quién la tomó va solo en la descripción de YouTube.
 - El efecto en el bolsillo: precios, sueldos, crédito, ahorro, empleo, impuestos que pagas, empresas y productos que conoces. «Si ganas el mínimo…», «si tienes un crédito…», «si compras en…».
+- Bancos centrales y organismos técnicos de otros países (Reserva Federal, Banco Central Europeo, FMI, OCDE, Oficina de Estadísticas Laborales de EE. UU.) se nombran como instituciones, igual que el Banco de México: «la Reserva Federal, el banco central de Estados Unidos, subió su tasa». Su presidente(a), sus miembros y las presiones o peticiones de gobiernos o políticos sobre ellos se pueden nombrar por transparencia, con atribución (es lista roja: el video queda «PROMOCIONABLE: no»).
 - Datos de fuentes técnicas: INEGI, Banco de México, encuestas de analistas, bancos, organizaciones civiles, empresas, cámaras empresariales y medios. Se atribuyen igual («según el INEGI», «un banco estima»).
 - Empresas, mercados, productos, comercio exterior descrito como hechos económicos («los autos que México vende a Estados Unidos pagan un arancel de…»), sin nombrar a quien lo decidió.
 - Equilibrio: las dos caras se cuentan como efectos («a quién le conviene» / «a quién le cuesta»), no como posturas de partidos o funcionarios.
 
 **No disfrazar.** Nunca se esquiva la revisión con faltas de ortografía, siglas inventadas, emojis, asteriscos, apodos o «ya sabes quién»: es evasión de las reglas de anuncios, puede costar la cuenta publicitaria y el texto sigue diciendo lo mismo. La salida es contar otra cosa (el efecto), no esconder la misma.
 
-**Si la noticia no se puede contar sin la lista roja** (el centro es una votación, una declaración de un funcionario, una elección, una reforma en el Congreso): baja su puntaje «promocionable» (4.2). Si aun así gana, se hace con las reglas de siempre (precisión y equilibrio primero) y el resumen dice «PROMOCIONABLE: no» con el motivo. No se promociona.
+**Si la noticia no se puede contar sin la lista roja** (el centro es una votación, una declaración de un funcionario, una elección, una reforma en el Congreso): baja su puntaje «promocionable» (4.2). Si gana, o si el guion nombra a alguien de la lista por transparencia, se hace con las reglas de siempre (precisión y equilibrio primero) y el resumen dice «PROMOCIONABLE: no» con el motivo. No se promociona.
 
 ### 4.0b Gancho y retención (lo que el video debe cumplir)
 - Segundos 0-3: la portada «golpe» (sección 2.7) y la primera frase, que se entiende sola, de 12 palabras o menos, con la cifra o el cambio y algo que toca a quien ve («tu sueldo», «lo que pagas»). La voz arranca en el cuadro 0.
@@ -94,11 +98,20 @@ Por qué: TikTok prohíbe en anuncios y en «Promocionar» todo contenido polít
 Lee `registro/temas.md` del repositorio (fuente única) y contrasta con getScheduledPosts (Metricool) y list_posts (Buffer) de hoy −14 a +14 días y con los guiones del proyecto de los últimos 14 días (`knowledge/claude/*-noticias-<fecha>.md`). Temas vetados = todos los de los últimos 14 días, aunque traigan otro ángulo o un dato nuevo. Anota en el guion los vetados y las candidatas descartadas.
 
 ### 4.2 Elegir la noticia
-- Búsquedas en paralelo con la fecha real: economía de México, empresas, mercados, política económica, comercio exterior e internacional con efecto en México. Fuentes de partida: Reuters, Bloomberg Línea, El Economista, El Financiero, Expansión, Banxico, INEGI, SHCP, DOF, Conasami, SEC, comunicados de empresas.
+- Búsquedas en paralelo con la fecha real, en dos bloques: **México** (economía, empresas, mercados, política económica, comercio exterior) e **internacional con efecto en México** (Reserva Federal y otros bancos centrales, datos de EE. UU., aranceles y comercio, petróleo, China, mercados globales, grandes empresas extranjeras). Fuentes de partida: Reuters, AP, Bloomberg, Bloomberg Línea, CNBC, Financial Times, El Economista, El Financiero, Expansión, Banxico, INEGI, SHCP, DOF, Conasami, Reserva Federal, SEC, comunicados de empresas.
 - **Vigencia**: del día anterior (horario CDMX) o de las últimas 24 h; 48 h si sigue en desarrollo. El buscador mezcla años: abre cada nota y confirma día, mes Y año en la página. Descarta páginas sin fecha o de otro año.
-- Terna de 6 a 10 candidatas de al menos cuatro medios, calificadas de 1 a 5 en: vigencia, efecto en el bolsillo, relevancia para México, datos verificables, dos caras serias, explicable en 85 segundos y **promocionable** (se cuenta sin la lista roja de 4.0; vale doble). Gana la de mayor puntaje; en empate, la que tenga documento primario.
-- Descarta: delitos, tragedias, acusaciones contra personas, rumores, notas de una sola fuente, deportes, encuestas electorales, salud, el precio del dólar o la bolsa «del día» como tema central, y audiencias, comparecencias o declaraciones de funcionarios como tema central.
+- Terna de 6 a 10 candidatas de al menos cuatro medios, con **al menos 2 internacionales** si las hubo ese día (sección 4.2b), calificadas de 1 a 5 en: vigencia, efecto en el bolsillo, relevancia para México, datos verificables, dos caras serias, explicable en 85 segundos y **promocionable** (se cuenta sin la lista roja de 4.0; vale doble). Gana la de mayor puntaje; en empate, la que tenga documento primario.
+- Descarta: delitos, tragedias, acusaciones contra personas, rumores, notas de una sola fuente, deportes, encuestas electorales, salud, el precio del dólar o la bolsa «del día» como tema central (como efecto de otra noticia sí entra, con cifra y hora de la fuente), y audiencias, comparecencias o declaraciones de funcionarios como tema central.
 - Rigor: dos fuentes independientes como mínimo, una primaria u oficial leída completa. Cada cifra, fecha y nombre con fuente; si no se confirma, no se usa. Si dos fuentes discrepan, usa una, atribúyela y anota la otra.
+
+### 4.2b Noticias internacionales (10 dic 2026)
+- **Puente a México obligatorio**: una noticia de fuera entra a la terna solo si una fuente respalda al menos un canal concreto de efecto en México: tipo de cambio, tasas de Banxico y crédito, precios o inflación, exportaciones y empleo, remesas, gasolina. Sin ese puente con fuente, «relevancia para México» vale 1. En el guion, el puente aparece a más tardar en la fase 2 y el ejemplo en pesos es de un hogar en México.
+- **Fuentes**: la primaria es el documento oficial del organismo (comunicado de la Reserva Federal en federalreserve.gov, dato oficial del país, comunicado de la empresa), más un medio internacional (Reuters, AP, Bloomberg, CNBC, FT) y un medio mexicano que explique el efecto aquí (El Economista, El Financiero, Expansión, Bloomberg Línea). Las cifras del efecto en México se toman de fuente mexicana: tasa objetivo y tipo de cambio FIX de Banxico (con fecha), encuestas de analistas atribuidas.
+- **Red**: antes de calificar, prueba con curl si abre la primaria de cada candidata internacional. Hoy el entorno deja leer www.federalreserve.gov, www.banxico.org.mx y www.inegi.org.mx (más elevenlabsusercontent.com). Si el proxy bloquea la primaria de una candidata, su «datos verificables» vale 1 y el resumen dice qué dominio habría que permitir; no se usa una secundaria en su lugar (8.2).
+- **Lo que sigue en México se cuenta como expectativa**: una decisión futura de Banxico va como «Banxico decide el <fecha>; según <encuesta o banco>, la mayoría espera…», nunca «Banxico bajará / subirá». La fecha sale del calendario oficial de Banxico.
+- **Vocabulario**: la primera vez, «la Reserva Federal, el banco central de Estados Unidos»; tasas en «puntos porcentuales» o «un cuarto de punto», no «puntos base»; cifras en dólares solo si se traducen a pesos o a un efecto en pesos.
+- **Vigencia**: una decisión de banco central o un dato mayor de fuera puede contarse hasta 48 h después si el efecto en México sigue en desarrollo (reacción del peso, decisión de Banxico próxima).
+- Las decisiones de un banco central ya anunciadas son etapa 7 («subió», «bajó», «la dejó igual», «ya aplica»).
 
 ### 4.3 Etapa real de la noticia (regla dura)
 Escala: 1 rumor o reporte de un medio · 2 conversaciones o negociación · 3 propuesta formal · 4 acuerdo anunciado oficialmente por las partes · 5 firmado · 6 publicado oficialmente (DOF, gaceta) · 7 en vigor. La fija la fuente oficial, no el titular de un medio.
@@ -109,7 +122,7 @@ Error que no se repite (7 dic 2026, etapa 2): portada «El acuerdo de aranceles 
 
 ### 4.4 Equilibrio y marcas
 - Cada afirmación lleva en la ficha una marca: oficial, reportado (con medio), declaración (por cargo), estimación (banco o analista; nunca cifra oficial) u opinión (columna). En la narración se nota: «según el gobierno…», «el diario X reportó, sin confirmación oficial…», «un banco estima…».
-- Las dos caras más fuertes con la misma extensión (±1 frase) y el mismo tono, atribuidas a fuentes técnicas (banco, analistas, organización civil, cámara empresarial, sindicato descrito como «trabajadores organizados»). Separa lo que se sabe, lo que se discute y lo que no se sabe. Sin veredicto, ironía ni adjetivos cargados. Funcionarios y legisladores no se nombran (4.0); en la descripción de YouTube sí se dice quién decidió, por cargo.
+- Las dos caras más fuertes con la misma extensión (±1 frase) y el mismo tono, atribuidas a fuentes técnicas (banco, analistas, organización civil, cámara empresarial, sindicato descrito como «trabajadores organizados»). Separa lo que se sabe, lo que se discute y lo que no se sabe. Sin veredicto, ironía ni adjetivos cargados. Funcionarios y legisladores se pueden nombrar, con cargo y atribución (4.0), salvo en videos «sin nombres»; en la descripción de YouTube siempre se dice quién decidió.
 
 ### 4.5 Para un público no experto
 - Menos datos, mejor explicados: máximo 3-4 cifras en el video.
@@ -121,7 +134,7 @@ Error que no se repite (7 dic 2026, etapa 2): portada «El acuerdo de aranceles 
 
 ### 4.6 Verificación previa (obligatoria antes de la voz; va al archivo de guion)
 a. Tabla de afirmaciones: frase → fuente (medio, fecha, URL) → marca. Relee la fuente de cada cifra y fecha.
-b. Chequeo promocionable: busca en el guion, los titulares, la portada, la miniatura y los textos de Instagram, TikTok y Facebook cada término de la lista roja (4.0) y anota «limpio» o la corrección.
+b. Chequeo promocionable: busca en el guion, los titulares, la portada, la miniatura y los textos de Instagram, TikTok y Facebook cada término de la lista roja (4.0) y anota «limpio» o qué términos aparecen (eso da «PROMOCIONABLE: no»). En videos «sin nombres», corrige hasta que salga limpio.
 b2. Chequeo de etapa: etapa y prueba; revisa uno por uno títulos, texto de miniatura, portada, gancho, titulares, descripciones y textos de redes («ok» o corrección).
 c. Chequeo de jerga: términos usados, frase que explica cada uno y párrafo.
 d. Lectura de no experto: ¿qué pasó?, ¿en qué etapa está?, ¿por qué me importa?, ¿qué significa el término clave?, ¿qué no se sabe?, ¿qué sigue y cuándo? Lo que falte se agrega.
@@ -156,13 +169,13 @@ El esquema completo está en `tools/README.md`. Reglas de contenido:
 2. **Cada escena tiene un visual** que explique la frase: `bars` para comparar cifras, `counter` o `stat` para la cifra protagonista, `timeline` para fechas, `boxes` (`flow`) para mecanismos de dinero, `boxes` (`compare`) para dos caras o «antes / después» (las `lines` pueden llevar su propia ancla), `list` para lecciones y etapas, `picto` cuando no hay dato. Nunca un titular solo.
 3. El visual entra pronto: su `at` en la primera frase de la escena, no al final.
 4. Titulares de máximo 6 palabras con la palabra clave entre asteriscos; `headline_v` si en el vertical no cabe en 3 líneas.
-5. Solo cifras que se dicen en la narración. Ningún texto en pantalla ni nota de fuente usa la lista roja (4.0): en las notas van medios, INEGI, Banxico, bancos u organizaciones, nunca «Gobierno», «Senado», «comisión legislativa» o cargos. Escenas con datos con `note` (fuente y fecha, máximo 2 líneas).
+5. Solo cifras que se dicen en la narración. En las notas de fuente van el medio u organismo que publicó el dato (medios, INEGI, Banxico, bancos, organizaciones, o la dependencia oficial si es la fuente); en videos «sin nombres», nunca «Gobierno», «Senado», «comisión legislativa» o cargos. Escenas con datos con `note` (fuente y fecha, máximo 2 líneas).
 6. Portada: `"cover": {"hook": true, "title": …, "line": …, "picto": …}`. Con `hook` el motor pinta la tarjeta `thumb.v` / `thumb.h` como portada «golpe» hasta el fin de la primera frase: por eso el texto de la miniatura tiene que decir lo mismo que la primera frase (la cifra en `big`). `title` y `line` quedan como respaldo.
-7. Cierre: `close.line` con la idea principal (con su etapa) y `close.sources` con medios y fechas (sin lista roja). No hay escena para el párrafo «Síguenos en El Foco»: ahí entra la tarjeta de cierre.
+7. Cierre: `close.line` con la idea principal (con su etapa) y `close.sources` con medios y fechas (sin lista roja en videos «sin nombres»). No hay escena para el párrafo «Síguenos en El Foco»: ahí entra la tarjeta de cierre.
 8. Sin personas reales identificables, logotipos de empresas ni marcas.
 
 ### 6.4 Miniaturas
-En `scenes.json` → `thumb.h` y `thumb.v`: `text` de 2 a 4 palabras (vocabulario de la etapa real), `big` la cifra o fecha central (máximo 8 caracteres), `sub` «tema · desde cuándo» (sin lista roja), `picto` (o `image`) y `theme`: `ink` por defecto, `crimson` para pérdidas o alertas, `teal` para crecimiento, `amber` o `paper` para variar si el día anterior usó el mismo. No repitas el mismo `theme` y `picto` dos días seguidos. Genera con `build.py thumb` + `render.js thumb` (JPG menor de 2 MB) y revisa cada una con Read reducida a 320 px de ancho: el texto principal debe leerse.
+En `scenes.json` → `thumb.h` y `thumb.v`: `text` de 2 a 4 palabras (vocabulario de la etapa real), `big` la cifra o fecha central (máximo 8 caracteres), `sub` «tema · desde cuándo» (sin lista roja en videos «sin nombres»), `picto` (o `image`) y `theme`: `ink` por defecto, `crimson` para pérdidas o alertas, `teal` para crecimiento, `amber` o `paper` para variar si el día anterior usó el mismo. No repitas el mismo `theme` y `picto` dos días seguidos. Genera con `build.py thumb` + `render.js thumb` (JPG menor de 2 MB) y revisa cada una con Read reducida a 320 px de ancho: el texto principal debe leerse.
 
 ## 7. Voz, render y verificación
 
@@ -207,7 +220,7 @@ c. Rechequeo de vigencia: una búsqueda nueva sobre la noticia en los 60 minutos
 d. URL de medios válida (8.3).
 e. Hora al menos 90 minutos en el futuro y entre las 07:00 y las 21:59 locales.
 Si falla a o b: no crees nada y entrega el paquete con el motivo. c: borrador (Metricool draft true; Buffer saveToDraft true). d: modo paquete. e: siguiente mejor hora.
-Excepción: si la fuente primaria no abre por un error del sitio oficial, solo el dueño puede autorizar por mensaje usar la secundaria; sin esa autorización, paquete.
+Excepción: si la fuente primaria no abre por un error del sitio oficial, solo el dueño puede autorizar por mensaje usar la secundaria; sin esa autorización, paquete. Un bloqueo del proxy del entorno cuenta igual que un error del sitio: no se publica sin la primaria, y el resumen dice qué dominio permitir.
 
 ### 8.3 Alojamiento y registro
 1. Copia a `media/<yyyy-mm-dd>/` del repositorio los MP4 del día (`El_Foco_<fecha>_<tema>_vertical.mp4`, `_horizontal.mp4`) y las dos miniaturas; cada archivo < 100 MB.
@@ -224,7 +237,7 @@ Excepción: si la fuente primaria no abre por un error del sitio oficial, solo e
   `{"autoPublish":true,"descendants":[],"draft":false,"firstCommentText":"","hasNotReadNotes":false,"media":["<URL del MP4>"],"videoThumbnailUrl":"<URL de la miniatura horizontal>","mediaAltText":[],"providers":[{"network":"youtube"}],"publicationDate":{"dateTime":"2026-12-09T16:00:00","timezone":"America/Mexico_City"},"shortener":false,"smartLinkData":{"ids":[]},"text":"<descripción>","youtubeData":{"title":"<≤ 60 caracteres>","type":"video","privacy":"public","tags":["5 a 8 etiquetas"],"category":"NEWS_POLITICS","madeForKids":false,"isAiGeneratedContent":true}}`
   A: type «video» con descripción completa (sección 8.6). Si la miniatura da error, programa UNA vez sin ella y avisa que hay que subirla en YouTube Studio. B: type «short», sin videoThumbnailUrl, descripción breve con #Shorts.
 - **C, D y E (Buffer)**, forma común: `{"channelId":"<de list_channels>","schedulingType":"automatic","mode":"customScheduled","dueAt":"2026-12-09T12:00:00-06:00","text":"<texto>","assets":[{"video":{"url":"<URL del MP4 vertical>","metadata":{"thumbnailOffset":1000}}}],"metadata":{…}}`. dueAt con desfase −06:00 y posterior a currentTime. Nunca addToQueue, shareNext ni shareNow.
-  - Textos de C, D y E: sin lista roja (4.0), porque son el texto del anuncio si se promociona. Fuentes solo como medios u organismos técnicos con fecha.
+  - Textos de C, D y E: pueden nombrar a quien decidió (4.0); en videos «sin nombres», sin lista roja, porque son el texto del anuncio si se promociona. Fuentes con medio u organismo y fecha.
   - C TikTok: texto ≤ 300 caracteres (gancho, una frase, 4-5 hashtags); metadata `{"tiktok":{"title":"<título corto>","isAiGenerated":true}}`; thumbnailOffset 1000.
   - D Instagram: metadata `{"instagram":{"type":"reel","shouldShareToFeed":true,"isAiGenerated":true}}`; thumbnailOffset 1000; texto con gancho, cifra o decisión, fuentes con fecha, «No es asesoría financiera.» y «Narración e ilustraciones generadas con IA», 3-5 hashtags.
   - E Facebook: metadata `{"facebook":{"type":"reel"}}` (el vertical ya dura 90 s o menos); mismo texto que Instagram. Si Buffer rechaza «reel», UNA vez con `{"facebook":{"type":"post"}}` tras confirmar con list_posts que no se creó.
