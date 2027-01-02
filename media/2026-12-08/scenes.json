@@ -1,0 +1,1005 @@
+{
+ "cover": {
+  "title": "Seguros médicos: *aún no* es ley",
+  "line": "Seguros de gastos médicos · Diputados y Senado · corte 8 dic 2026, 05:40",
+  "picto": "document"
+ },
+ "close": {
+  "line": "Aprobada por diputados, *pendiente* en el Senado.",
+  "sources": "Fuentes: Canal del Congreso (1 dic 2026), Infobae (3 dic 2026), Expansión (4 dic 2026), El Imparcial (5 dic 2026), La Silla Rota, SDP Noticias y Proceso (7 dic 2026), La Razón (8 dic 2026)."
+ },
+ "scenes": [
+  {
+   "pid": "p01",
+   "headline": "Seguros médicos: *aún no* es ley",
+   "headline_states": [
+    {
+     "at": "si tienes un seguro",
+     "text": "¿Cambia lo que *pagas*?"
+    }
+   ],
+   "chip": "Pendiente en el Senado",
+   "chip_at": "y qué falta",
+   "note": "Fuentes: Canal del Congreso (1 dic 2026); SDP Noticias y La Silla Rota (7 dic 2026).",
+   "visual": {
+    "type": "timeline",
+    "at": "los diputados",
+    "points": [
+     {
+      "label": "1 dic",
+      "sub": "Diputados: aprobada por unanimidad",
+      "at": "los diputados"
+     },
+     {
+      "label": "7 dic",
+      "sub": "El Senado aplaza la discusión",
+      "at": "el siete de diciembre"
+     },
+     {
+      "label": "¿?",
+      "sub": "Falta la votación del Senado",
+      "at": "y qué falta"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p02",
+   "headline": "Lo que vas a *entender*",
+   "visual": {
+    "type": "list",
+    "at": "^",
+    "items": [
+     {
+      "text": "Qué es una *prima*",
+      "at": "qué es una prima"
+     },
+     {
+      "text": "Qué dicen las *aseguradoras*",
+      "at": "por qué las aseguradoras"
+     },
+     {
+      "text": "Qué responden los *diputados*",
+      "at": "también, qué responden"
+     },
+     {
+      "text": "Qué se sabe y qué *no*",
+      "at": "y qué se sabe"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p03",
+   "headline": "¿Qué cubre este *seguro*?",
+   "visual": {
+    "type": "picto",
+    "at": "^",
+    "name": "bill",
+    "label": "Cuentas grandes de hospital, como una cirugía"
+   }
+  },
+  {
+   "pid": "p03",
+   "at": "en los últimos años",
+   "headline": "Quejas por *aumentos*",
+   "visual": {
+    "type": "picto",
+    "at": "en los últimos años",
+    "name": "up",
+    "label": "Aumentos muy altos al renovar"
+   }
+  },
+  {
+   "pid": "p04",
+   "headline": "Lo que *pide* la reforma",
+   "visual": {
+    "type": "list",
+    "at": "^",
+    "items": [
+     {
+      "text": "Justificar cada *aumento*",
+      "at": "^"
+     },
+     {
+      "text": "Elegir médico y *hospital*",
+      "at": "que puedas elegir"
+     },
+     {
+      "text": "Precios *públicos* en hospitales",
+      "at": "y que los hospitales"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p04",
+   "at": "hoy está aprobada",
+   "headline": "¿En qué *etapa* está?",
+   "visual": {
+    "type": "boxes",
+    "mode": "compare",
+    "at": "hoy está aprobada",
+    "items": [
+     {
+      "title": "Diputados",
+      "lines": [
+       "Ya la aprobaron"
+      ],
+      "style": "teal",
+      "at": "hoy está aprobada"
+     },
+     {
+      "title": "Senado",
+      "lines": [
+       "Pendiente"
+      ],
+      "style": "crimson",
+      "at": "pendiente en el senado"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p05",
+   "headline": "Unos *15 millones* con seguro",
+   "headline_states": [
+    {
+     "at": "muchas lo reciben",
+     "text": "Por el *trabajo* o por tu cuenta"
+    },
+    {
+     "at": "el precio suele",
+     "text": "Sube con la *edad*"
+    }
+   ],
+   "note": "Declaración del diputado Carlos Hernández Mirón (Morena), vía Canal del Congreso, 1 dic 2026.",
+   "visual": {
+    "type": "counter",
+    "at": "unos quince millones",
+    "value": 15,
+    "from": 0,
+    "decimals": 0,
+    "suffix": " millones",
+    "label": "personas con este seguro, según un diputado"
+   }
+  },
+  {
+   "pid": "p33",
+   "headline": "Las quejas llegan al *Congreso*",
+   "headline_states": [
+    {
+     "at": "según el presidente",
+     "text": "*Dos años* de trabajo"
+    }
+   ],
+   "visual": {
+    "type": "picto",
+    "at": "^",
+    "name": "document",
+    "label": "Reforma trabajada en la Cámara de Diputados"
+   }
+  },
+  {
+   "pid": "p16",
+   "headline": "*Unanimidad* en Diputados",
+   "headline_states": [
+    {
+     "at": "toca cinco leyes",
+     "text": "Toca *cinco* leyes"
+    }
+   ],
+   "note": "Fuente: Canal del Congreso, 1 dic 2026.",
+   "visual": {
+    "type": "stat",
+    "at": "^",
+    "text": "1 dic",
+    "label": "Aprobada por unanimidad en la Cámara de Diputados"
+   }
+  },
+  {
+   "pid": "p17",
+   "headline": "Lo que *pide*",
+   "visual": {
+    "type": "list",
+    "at": "^",
+    "items": [
+     {
+      "text": "Justificar cada *aumento*",
+      "at": "^"
+     },
+     {
+      "text": "Elegir médico y *hospital*",
+      "at": "segundo"
+     },
+     {
+      "text": "Hospitales con precios *públicos*",
+      "at": "tercero"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p18",
+   "headline": "*Portabilidad*: cambiarte sin perder",
+   "visual": {
+    "type": "boxes",
+    "mode": "flow",
+    "at": "^",
+    "items": [
+     {
+      "title": "Aseguradora A",
+      "lines": [
+       "Tu antigüedad"
+      ],
+      "at": "^"
+     },
+     {
+      "title": "Cambio",
+      "lines": [
+       "Sin perderla"
+      ],
+      "style": "amber",
+      "at": "sin perder"
+     },
+     {
+      "title": "Aseguradora B",
+      "lines": [
+       "La conservas"
+      ],
+      "style": "teal",
+      "at": "a eso se le llama"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p18",
+   "at": "y obligaría",
+   "headline": "Cuenta *diaria* en el hospital",
+   "headline_states": [
+    {
+     "at": "para mayores",
+     "text": "Mayores de *60*: respetar antigüedad"
+    }
+   ],
+   "visual": {
+    "type": "picto",
+    "at": "y obligaría",
+    "name": "document",
+    "label": "Estado de cuenta cada día de internamiento"
+   }
+  },
+  {
+   "pid": "p34",
+   "headline": "Quejas más *rápidas*",
+   "visual": {
+    "type": "picto",
+    "at": "^",
+    "name": "scale",
+    "label": "Trámite especial ante la Condusef"
+   },
+   "headline_states": [
+    {
+     "at": "la comisión que defiende",
+     "text": "Condusef: defiende *usuarios*"
+    },
+    {
+     "at": "la idea es",
+     "text": "Resolver quejas más *rápido*"
+    }
+   ]
+  },
+  {
+   "pid": "p19",
+   "headline": "En el *Senado*",
+   "headline_states": [
+    {
+     "at": "hoy está aprobada",
+     "text": "Aún *no* es ley"
+    }
+   ],
+   "note": "Fuentes: Infobae (3 dic 2026); SDP Noticias y La Silla Rota (7 dic 2026).",
+   "visual": {
+    "type": "timeline",
+    "at": "^",
+    "points": [
+     {
+      "label": "Después",
+      "sub": "Pasa al Senado",
+      "at": "^"
+     },
+     {
+      "label": "2 dic",
+      "sub": "Escuchar a aseguradoras",
+      "at": "el dos de diciembre"
+     },
+     {
+      "label": "7 dic",
+      "sub": "Comisiones aplazan",
+      "at": "el siete de diciembre"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p06",
+   "headline": "La *prima*: lo que pagas",
+   "visual": {
+    "type": "boxes",
+    "mode": "flow",
+    "at": "^",
+    "items": [
+     {
+      "title": "Tu prima",
+      "lines": [
+       "Pago cada año"
+      ],
+      "at": "^"
+     },
+     {
+      "title": "Fondo común",
+      "lines": [
+       "Muchos ponen poco"
+      ],
+      "style": "amber",
+      "at": "muchos ponen poco"
+     },
+     {
+      "title": "Cubre",
+      "lines": [
+       "A quien se enferma"
+      ],
+      "style": "teal",
+      "at": "a los pocos"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p20",
+   "headline": "Como una *cooperación*",
+   "headline_states": [
+    {
+     "at": "si las reparaciones",
+     "text": "Si sube el costo, sube la *cuota*"
+    },
+    {
+     "at": "con el seguro",
+     "text": "Con el seguro, sube la *prima*"
+    },
+    {
+     "at": "nadie decide solo",
+     "text": "Depende de *todo* el grupo"
+    }
+   ],
+   "visual": {
+    "type": "picto",
+    "at": "^",
+    "name": "house",
+    "label": "Cooperación de vecinos para el edificio"
+   }
+  },
+  {
+   "pid": "p07",
+   "headline": "La *red médica*",
+   "visual": {
+    "type": "picto",
+    "at": "^",
+    "name": "handshake",
+    "label": "Hospitales con descuento por convenio"
+   },
+   "headline_states": [
+    {
+     "at": "la asociación que las agrupa",
+     "text": "Sin red, menos *descuentos*"
+    }
+   ]
+  },
+  {
+   "pid": "p07",
+   "at": "y estima alzas",
+   "headline": "Alza estimada: *24 a 52 %*",
+   "note": "Estimación de la AMIS, no es cifra oficial. Vía Expansión (4 dic 2026) y El Imparcial (5 dic 2026).",
+   "visual": {
+    "type": "bars",
+    "at": "y estima alzas",
+    "values": [
+     {
+      "label": "Estimación baja",
+      "value": 24,
+      "display": "24 %",
+      "style": "amber",
+      "at": "veinticuatro"
+     },
+     {
+      "label": "Estimación alta",
+      "value": 52,
+      "display": "52 %",
+      "style": "crimson",
+      "at": "cincuenta y dos"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p21",
+   "headline": "La *red médica*",
+   "headline_states": [
+    {
+     "at": "a cambio de recibir",
+     "text": "Más pacientes, mejor *precio*"
+    },
+    {
+     "at": "es como comprar",
+     "text": "Como comprar al *mayoreo*"
+    }
+   ],
+   "visual": {
+    "type": "picto",
+    "at": "^",
+    "name": "handshake",
+    "label": "Hospitales y médicos en convenio"
+   }
+  },
+  {
+   "pid": "p22",
+   "headline": "Sin red, menos *descuentos*",
+   "headline_states": [
+    {
+     "at": "y estima alzas",
+     "text": "Estimación: *24 a 52 %*"
+    },
+    {
+     "at": "es una estimación",
+     "text": "No es cifra *oficial*"
+    }
+   ],
+   "note": "Estimación de la AMIS, no es cifra oficial. Vía Expansión (4 dic 2026) y El Imparcial (5 dic 2026).",
+   "visual": {
+    "type": "bars",
+    "at": "^",
+    "values": [
+     {
+      "label": "Estimación baja",
+      "value": 24,
+      "display": "24 %",
+      "style": "amber",
+      "at": "veinticuatro"
+     },
+     {
+      "label": "Estimación alta",
+      "value": 52,
+      "display": "52 %",
+      "style": "crimson",
+      "at": "cincuenta y dos"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p08",
+   "headline": "Prima de *20 mil* pesos",
+   "note": "Ejemplo simplificado con números redondos sobre la estimación de la AMIS.",
+   "visual": {
+    "type": "bars",
+    "at": "^",
+    "values": [
+     {
+      "label": "Hoy",
+      "value": 20000,
+      "display": "20,000",
+      "style": "ref",
+      "at": "una prima de veinte"
+     },
+     {
+      "label": "Con 24 % más",
+      "value": 24800,
+      "display": "24,800",
+      "style": "amber",
+      "at": "pagarías"
+     },
+     {
+      "label": "Con 52 % más",
+      "value": 30400,
+      "display": "30,400",
+      "style": "crimson",
+      "at": "treinta mil"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p37",
+   "headline": "El cálculo de *una parte*",
+   "visual": {
+    "type": "boxes",
+    "mode": "compare",
+    "at": "^",
+    "items": [
+     {
+      "title": "Industria",
+      "lines": [
+       "Publicó una estimación"
+      ],
+      "style": "amber",
+      "at": "^"
+     },
+     {
+      "title": "Gobierno y Congreso",
+      "lines": [
+       "Sin estimación oficial"
+      ],
+      "style": "grey",
+      "at": "no encontramos"
+     }
+    ]
+   },
+   "headline_states": [
+    {
+     "at": "por eso conviene",
+     "text": "Cálculo de *una* de las partes"
+    }
+   ]
+  },
+  {
+   "pid": "p23",
+   "headline": "El precio depende de *más*",
+   "headline_states": [
+    {
+     "at": "por eso nadie",
+     "text": "Nadie sabe hoy *tu* precio"
+    }
+   ],
+   "visual": {
+    "type": "list",
+    "at": "^",
+    "items": [
+     {
+      "text": "Costos de los *hospitales*",
+      "at": "por ejemplo"
+     },
+     {
+      "text": "Edad de los *asegurados*",
+      "at": "la edad"
+     },
+     {
+      "text": "Inflación *médica*",
+      "at": "también la inflación"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p10",
+   "headline": "A favor: frenar *abusos*",
+   "visual": {
+    "type": "boxes",
+    "mode": "compare",
+    "at": "^",
+    "items": [
+     {
+      "title": "Aumentos",
+      "lines": [
+       "Con explicación"
+      ],
+      "style": "teal",
+      "at": "^"
+     },
+     {
+      "title": "Hospital",
+      "lines": [
+       "Sin cobros sorpresa"
+      ],
+      "style": "teal",
+      "at": "ni un cobro"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p11",
+   "headline": "En contra: pólizas más *caras*",
+   "visual": {
+    "type": "list",
+    "at": "^",
+    "items": [
+     {
+      "text": "Pólizas que *suben*",
+      "at": "^"
+     },
+     {
+      "text": "Gente sin *seguro*",
+      "at": "algunas personas"
+     },
+     {
+      "text": "Revisar la libre *elección*",
+      "at": "piden revisar"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p12",
+   "headline": "Lo que *sigue*",
+   "note": "Fuentes: Infobae (3 dic 2026); La Razón (8 dic 2026).",
+   "visual": {
+    "type": "timeline",
+    "at": "^",
+    "points": [
+     {
+      "label": "Presidenta",
+      "sub": "Las quejas son legítimas",
+      "at": "^"
+     },
+     {
+      "label": "También",
+      "sub": "Escuchar a las aseguradoras",
+      "at": "y pidió escuchar"
+     },
+     {
+      "label": "10 dic",
+      "sub": "Límite, según Morena en el Senado",
+      "at": "jueves diez"
+     },
+     {
+      "label": "Si cambia",
+      "sub": "Regresa a los diputados",
+      "at": "si el senado"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p24",
+   "headline": "Primera *postura*",
+   "visual": {
+    "type": "boxes",
+    "mode": "compare",
+    "at": "quienes votaron",
+    "items": [
+     {
+      "title": "Aumentos",
+      "lines": [
+       "Con explicación"
+      ],
+      "style": "teal",
+      "at": "buscan que nadie"
+     },
+     {
+      "title": "Hospital",
+      "lines": [
+       "Sin cobros sorpresa"
+      ],
+      "style": "teal",
+      "at": "ni un cobro"
+     }
+    ]
+   },
+   "headline_states": [
+    {
+     "at": "quienes votaron",
+     "text": "Postura 1: frenar *abusos*"
+    }
+   ]
+  },
+  {
+   "pid": "p25",
+   "headline": "Votación *unánime*",
+   "headline_states": [
+    {
+     "at": "y dicen que la portabilidad",
+     "text": "Portabilidad: más *competencia*"
+    },
+    {
+     "at": "porque podrías",
+     "text": "Cambiarte sin *perder*"
+    }
+   ],
+   "visual": {
+    "type": "picto",
+    "at": "^",
+    "name": "people",
+    "label": "Todos los partidos a favor"
+   }
+  },
+  {
+   "pid": "p35",
+   "headline": "Contratos *privados*",
+   "visual": {
+    "type": "boxes",
+    "mode": "compare",
+    "at": "^",
+    "items": [
+     {
+      "title": "Diputado del PT",
+      "lines": [
+       "Sin dinero público"
+      ],
+      "style": "teal",
+      "at": "^"
+     },
+     {
+      "title": "Diputado del PAN",
+      "lines": [
+       "Repartir mejor costos"
+      ],
+      "style": "teal",
+      "at": "y un diputado"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p26",
+   "headline": "Segunda *postura*",
+   "visual": {
+    "type": "picto",
+    "at": "^",
+    "name": "down",
+    "label": "Algunas personas se quedarían sin seguro"
+   },
+   "headline_states": [
+    {
+     "at": "las aseguradoras dicen",
+     "text": "Pólizas que *subirían*"
+    },
+    {
+     "at": "y algunas personas",
+     "text": "Gente sin *seguro*"
+    }
+   ]
+  },
+  {
+   "pid": "p26",
+   "at": "su asociación estima",
+   "headline": "Hasta *2.3 millones* sin seguro",
+   "note": "Estimación de la AMIS, no es cifra oficial. Vía Expansión, 4 dic 2026.",
+   "visual": {
+    "type": "bars",
+    "at": "su asociación estima",
+    "values": [
+     {
+      "label": "Estimación baja",
+      "value": 1.23,
+      "display": "1.2 millones",
+      "style": "ref",
+      "at": "uno punto dos"
+     },
+     {
+      "label": "Estimación alta",
+      "value": 2.3,
+      "display": "2.3 millones",
+      "style": "crimson",
+      "at": "dos punto tres"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p27",
+   "headline": "*Tres* vigilantes",
+   "visual": {
+    "type": "list",
+    "at": "^",
+    "items": [
+     {
+      "text": "Tres vigilantes a la *vez*",
+      "at": "^"
+     },
+     {
+      "text": "Revisar libre *elección* y Profeco",
+      "at": "piden revisar"
+     },
+     {
+      "text": "Más gente en hospitales *públicos*",
+      "at": "y advierten"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p28",
+   "headline": "Sabido, discutido y *desconocido*",
+   "visual": {
+    "type": "list",
+    "at": "^",
+    "items": [
+     {
+      "text": "Se sabe: pendiente en el *Senado*",
+      "at": "^"
+     },
+     {
+      "text": "Se discute: ¿*cambiarla*?",
+      "at": "lo que se discute"
+     },
+     {
+      "text": "No se sabe: qué *cambios*",
+      "at": "lo que no se sabe"
+     },
+     {
+      "text": "Ni cuándo se *vota*",
+      "at": "tampoco se sabe"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p29",
+   "headline": "Lo que *sigue*",
+   "headline_states": [
+    {
+     "at": "es el último día",
+     "text": "Último día de *sesiones*"
+    },
+    {
+     "at": "él dijo que habría",
+     "text": "Cambios, sin *detalle*"
+    },
+    {
+     "at": "la presidenta aclaró",
+     "text": "No salió del *gobierno*"
+    }
+   ],
+   "note": "Fuentes: La Razón (8 dic 2026); Proceso (7 dic 2026); Infobae (3 dic 2026).",
+   "visual": {
+    "type": "picto",
+    "at": "^",
+    "name": "calendar",
+    "label": "Último día del periodo de sesiones"
+   },
+   "chip": "Jueves 10 dic",
+   "chip_at": "el límite es"
+  },
+  {
+   "pid": "p30",
+   "headline": "Dos *caminos*",
+   "headline_states": [
+    {
+     "at": "el presidente de la cámara",
+     "text": "Cambios de fondo: *difícil*"
+    },
+    {
+     "at": "por eso los próximos",
+     "text": "Días *clave*"
+    }
+   ],
+   "visual": {
+    "type": "boxes",
+    "mode": "compare",
+    "at": "^",
+    "items": [
+     {
+      "title": "Sin cambios",
+      "lines": [
+       "Pasa a la presidenta"
+      ],
+      "style": "teal",
+      "at": "^"
+     },
+     {
+      "title": "Con cambios",
+      "lines": [
+       "Regresa a diputados"
+      ],
+      "style": "crimson",
+      "at": "si la cambia"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p14",
+   "headline": "Tres *ideas*",
+   "visual": {
+    "type": "list",
+    "at": "^",
+    "items": [
+     {
+      "text": "Aprobada en Diputados, aún no es *ley*",
+      "at": "uno"
+     },
+     {
+      "text": "Tu prima = costo de *todos*",
+      "at": "dos"
+     },
+     {
+      "text": "El Senado *decide*",
+      "at": "tres"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p31",
+   "headline": "Lo que te *llevas*",
+   "visual": {
+    "type": "list",
+    "at": "^",
+    "items": [
+     {
+      "text": "Aprobada en Diputados, aún no es *ley*",
+      "at": "uno"
+     },
+     {
+      "text": "Tu prima = costo de *todos*",
+      "at": "dos"
+     },
+     {
+      "text": "Y los descuentos de la *red*",
+      "at": "y también"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p32",
+   "headline": "Dos lecturas *serias*",
+   "headline_states": [
+    {
+     "at": "las dos se apoyan",
+     "text": "Problemas *reales*"
+    }
+   ],
+   "visual": {
+    "type": "boxes",
+    "mode": "compare",
+    "at": "^",
+    "items": [
+     {
+      "title": "Lectura 1",
+      "lines": [
+       "Frena abusos"
+      ],
+      "style": "teal",
+      "at": "una dice"
+     },
+     {
+      "title": "Lectura 2",
+      "lines": [
+       "Encarece pólizas"
+      ],
+      "style": "crimson",
+      "at": "otra que"
+     }
+    ]
+   }
+  },
+  {
+   "pid": "p36",
+   "headline": "Falta el *Senado*",
+   "headline_states": [
+    {
+     "at": "si la cambia",
+     "text": "Con cambios, otra *votación*"
+    },
+    {
+     "at": "mientras tanto",
+     "text": "Tu póliza: reglas de *hoy*"
+    }
+   ],
+   "visual": {
+    "type": "picto",
+    "at": "^",
+    "name": "calendar",
+    "label": "Límite mencionado: 10 dic"
+   }
+  }
+ ],
+ "thumb": {
+  "h": {
+   "text": "Aún *no* es ley",
+   "big": "10 dic",
+   "sub": "Seguros de gastos médicos · Senado",
+   "picto": "document",
+   "theme": "amber"
+  },
+  "v": {
+   "text": "Seguro médico: *pendiente*",
+   "big": "10 dic",
+   "sub": "Reforma · Diputados y Senado",
+   "picto": "document",
+   "theme": "amber"
+  }
+ }
+}
